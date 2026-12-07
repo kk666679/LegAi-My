@@ -35,7 +35,6 @@ Thumbs.db
 docs/architecture/evidence/
 
 # External/local-only artifacts
-pgai/
 query
 .env.local
 .kilocodemodes
