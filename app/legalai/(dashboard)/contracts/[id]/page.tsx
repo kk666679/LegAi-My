@@ -4,7 +4,7 @@ import * as React from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { trpcReact } from "@/clients";
+import { apiClient } from "@/clients";
 import { DashboardShell } from "@/components/lawmate/DashboardShell";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -55,8 +55,8 @@ export default function ContractDetailPage() {
     if (tabParam) setActiveTab(tabParam);
   }, [tabParam]);
 
-  const contract = trpcReact.contracts.getById.useQuery(id, { staleTime: 30_000 });
-  const analyzeMutation = trpcReact.contracts.analyzeWithAI.useMutation();
+  const contract = apiClient.contracts.getById.useQuery(id, { staleTime: 30_000 });
+  const analyzeMutation = apiClient.contracts.analyzeWithAI.useMutation();
   const loading = contract.isLoading;
   const failed = contract.isError;
 

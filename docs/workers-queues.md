@@ -55,13 +55,13 @@ All workers use the default BullMQ retry policy:
 
 ```bash
 # Real-time queue depth
-curl http://localhost:3001/health/queue
+curl http://localhost:8000/health/queue
 
 # Prometheus metrics
-curl http://localhost:3001/metrics
+curl http://localhost:8000/metrics
 
 # SSE live event stream
-curl -N http://localhost:3001/api/events/stream
+curl http://localhost:8000/v1/agent-runs/<run-id>
 ```
 
 ---

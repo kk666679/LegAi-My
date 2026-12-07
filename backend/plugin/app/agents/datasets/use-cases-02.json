@@ -1,0 +1,92 @@
+[
+  {
+    "id": "uc1",
+    "title": "Solicitor attempting to enforce exclusive appointment clause in articles",
+    "scenario": "A solicitor drafts the articles of association of a company and inserts a clause providing that he shall act as the company’s solicitor for all legal matters and may only be removed for misconduct. The company subsequently ceases to retain him.",
+    "question": "Can the solicitor sue the company for breach of the articles?",
+    "application_of_law": "Under Eley v Positive Government Security Life Assurance Co Ltd, the articles constitute a contract among members inter se. A solicitor seeking to enforce rights in his capacity as solicitor is treated as an outsider and acquires no contractual rights merely through the articles. Accordingly, the clause is unenforceable against the company.",
+    "outcome": "The solicitor cannot enforce the clause.",
+    "jurisdiction": "England (persuasive in Malaysia)",
+    "source_case": "Eley v Positive Government Security Life Assurance Co Ltd"
+  },
+  {
+    "id": "uc2",
+    "title": "Member attempting court proceedings despite arbitration clause in articles",
+    "scenario": "A member of an association disputes the refusal to register his sheep in the flock book and seeks an injunction to restrain his expulsion. The articles require disputes between the association and its members to be resolved through arbitration.",
+    "question": "Can the member proceed with court action instead of arbitration?",
+    "application_of_law": "Under Hickman v Kent or Romney Marsh Sheep-Breeders' Association, the articles form a binding contract between the company and its members. Where the dispute falls within the arbitration clause, the member is bound to arbitrate.",
+    "outcome": "Court proceedings are stayed and the dispute is referred to arbitration.",
+    "jurisdiction": "England (persuasive in Malaysia)",
+    "source_case": "Hickman v Kent or Romney Marsh Sheep-Breeders' Association"
+  },
+  {
+    "id": "uc3",
+    "title": "Director relying on arbitration clause when sued by company",
+    "scenario": "A company sues one of its directors for repayment of money allegedly paid improperly to him. The director, who is also a shareholder, invokes an arbitration clause contained in the articles.",
+    "question": "Can the director enforce the arbitration clause?",
+    "application_of_law": "Under Beattie v E & F Beattie Ltd, articles bind members only in their capacity as members. The claim concerns the director’s conduct in his role as director rather than his rights as a member. Consequently, he cannot rely on the arbitration clause.",
+    "outcome": "The director cannot enforce the arbitration clause.",
+    "jurisdiction": "England (persuasive in Malaysia)",
+    "source_case": "Beattie v E & F Beattie Ltd"
+  },
+  {
+    "id": "uc4",
+    "title": "Member seeking to compel directors to purchase shares under articles",
+    "scenario": "A shareholder wishes to transfer his shares. Article 11 provides that the directors shall purchase the shares equally at fair value. The directors refuse to comply.",
+    "question": "Can the shareholder enforce Article 11 against the directors?",
+    "application_of_law": "Under Rayfield v Hands, the articles may regulate obligations between members inter se. Although the obligation is imposed on directors, they are bound because they are also members of the company.",
+    "outcome": "The directors are compelled to acquire the shares at fair value.",
+    "jurisdiction": "England (persuasive in Malaysia)",
+    "source_case": "Rayfield v Hands"
+  },
+  {
+    "id": "uc5",
+    "title": "Non-member lessor attempting to appoint director under articles",
+    "scenario": "A lessor of property, who is not a shareholder, relies on Article 77 of the lessee company’s articles, which purports to give the lessor power to appoint a director. The lessor unilaterally appoints itself as director.",
+    "question": "Is the appointment valid?",
+    "application_of_law": "Under Malayan Banking Ltd v Raffles Hotel Ltd, articles do not confer enforceable contractual rights on outsiders. Since the lessor is not a member and no separate agreement exists, the lessor lacks standing to enforce the provision.",
+    "outcome": "The appointment is invalid and has no legal effect.",
+    "jurisdiction": "Singapore (strongly persuasive in Malaysia)",
+    "source_case": "Malayan Banking Ltd v Raffles Hotel Ltd"
+  },
+  {
+    "id": "uc6",
+    "title": "Director claiming indemnity under articles without separate contract",
+    "scenario": "Former directors seek indemnity for legal costs incurred in defending proceedings brought against them by the company. The articles contain an indemnity provision, but the directors have no written employment agreement or appointment letter incorporating the provision.",
+    "question": "Can the directors enforce the indemnity clause in the articles?",
+    "application_of_law": "Under Perdana Petroleum Berhad v Tengku Dato' Ibrahim Petra, articles are not automatically binding between a company and its directors. The indemnity provision must be expressly or impliedly incorporated into the directors’ contractual arrangements. Mere inclusion in the articles is insufficient.",
+    "outcome": "The directors cannot enforce the indemnity provision.",
+    "jurisdiction": "Malaysia",
+    "source_case": "Perdana Petroleum Berhad v Tengku Dato' Ibrahim Petra"
+  },
+  {
+    "id": "uc7",
+    "title": "Auditor attempting to enforce rights under articles",
+    "scenario": "An auditor claims that the company’s articles confer certain rights or protections upon auditors. The company disputes the claim.",
+    "question": "Can the auditor enforce provisions contained in the articles?",
+    "application_of_law": "Under John & Ors v PriceWaterhouse (a firm) & Anor, the articles constitute a contract between the company and its members, not between the company and auditors. Auditors are therefore treated as outsiders.",
+    "outcome": "The auditor cannot enforce the articles.",
+    "jurisdiction": "England (persuasive in Malaysia)",
+    "source_case": "John & Ors v PriceWaterhouse (a firm) & Anor"
+  },
+  {
+    "id": "uc8",
+    "title": "Director appointed on the footing of the articles — implied incorporation",
+    "scenario": "A director accepts appointment with the understanding that the articles will govern his rights and obligations. The articles contain an indemnity clause, and the director later seeks to rely on it.",
+    "question": "Can the indemnity clause be treated as incorporated into the director’s contract?",
+    "application_of_law": "Under Globalink Telecommunications Ltd v Wilmbury Ltd & Ors, articles may be incorporated into a director’s contract either expressly or by implication where the appointment is accepted ‘on the footing of the articles’. Only limited evidence may be required to establish implied incorporation.",
+    "outcome": "The indemnity clause may be enforceable if the court finds implied incorporation from the surrounding circumstances.",
+    "jurisdiction": "England (persuasive in Malaysia)",
+    "source_case": "Globalink Telecommunications Ltd v Wilmbury Ltd & Ors"
+  },
+  {
+    "id": "uc9",
+    "title": "Company secretary advising directors on indemnity protection",
+    "scenario": "Directors assume that the indemnity clause in the company’s constitution automatically protects them from liability. The company secretary is asked to advise on the legal position.",
+    "question": "What advice should the company secretary provide?",
+    "application_of_law": "Under Perdana Petroleum and related authorities, constitutional indemnity provisions are not automatically enforceable by directors. The company secretary should advise that such protections must be incorporated into directors’ employment contracts or letters of appointment.",
+    "outcome": "Directors require a separate contractual basis to enforce indemnity rights, and the company secretary should facilitate incorporation into appointment documents.",
+    "jurisdiction": "Malaysia",
+    "source_case": "Perdana Petroleum Berhad v Tengku Dato' Ibrahim Petra & 3 Ors"
+  }
+]

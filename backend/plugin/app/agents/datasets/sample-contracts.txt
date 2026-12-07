@@ -1,0 +1,15 @@
+Sample Malaysia Employment Contract
+
+Parties:
+Employer: ABC Sdn Bhd, KL
+Employee: [REDACTED-NAME], IC: [REDACTED-IC]
+
+Clause 1: Termination - Either party may terminate with 1 month notice. No reason required.
+
+Clause 2: Confidentiality - Employee shall not disclose trade secrets for 2 years post-employment.
+
+Clause 3: Jurisdiction - Governed by laws of Malaysia. Disputes in KL High Court.
+
+Clause 4: PDPA Compliance - Personal data handled per PDPA 2010.
+
+Signed: 1 Jan 2025

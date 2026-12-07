@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { BookOpen, Search } from "lucide-react";
-import { trpcReact } from "@/clients";
+import { apiClient } from "@/clients";
 import { DashboardShell } from "@/components/lawmate/DashboardShell";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -19,7 +19,7 @@ export default function ResearchPage() {
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
 
-  const searchMutation = trpcReact.agents.retrieve.useMutation();
+  const searchMutation = apiClient.agents.retrieve.useMutation();
 
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();

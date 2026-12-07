@@ -43,7 +43,11 @@ export const legalRetrieveTool = toolDefinition({
     })),
   }),
 }).server(async ({ query, court, topK }) => {
-  const result = await trpcServer.agents.retrieve({ query, court, topK })
+  const result = await fetch(`/v1/matters/${matterId}/search`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query, limit: topK }),
+  }).then((response) => response.json());
   return result
 })
 ```
@@ -52,9 +56,9 @@ export const legalRetrieveTool = toolDefinition({
 
 ## Tool catalogue
 
-Each row below maps a tool to its tRPC procedure, BullMQ worker, and doc page.
+Each row below maps a tool to its REST procedure, BullMQ worker, and doc page.
 
-| Tool | tRPC procedure | Worker | Reference |
+| Tool | REST procedure | Worker | Reference |
 |------|----------------|--------|-----------|
 | `legal_retrieve` | `agents.retrieve` | `legal-retrieval` | [agent-api.md](agent-api.md#agentsretrieve) |
 | `legal_analyse` | `agents.analyse` | `legal-analysis` | [agent-api.md](agent-api.md#agentsanalyse) |
@@ -74,7 +78,7 @@ Each row below maps a tool to its tRPC procedure, BullMQ worker, and doc page.
 ## Adding a new tool
 
 1. Define schema + server impl in `backend/src/tools/index.ts`.
-2. Register the matching tRPC procedure in `backend/src/trpc/routers/`.
+2. Add the matching route in `backend/plugin/app/main.py` and forward it through `app/api/v1/[...path]/route.ts`.
 3. Add the queue + worker under `backend/queues/` and `workers/`.
 4. Mirror the tool in `.openclaw/tools/` so the gateway can dispatch to it.
 5. Add a slash command (optional) in `.openclaw/commands.yml`.

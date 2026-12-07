@@ -1,0 +1,57 @@
+# CRIMINAL LAW SEED DATASET (Malaysian)
+
+DOCUMENT TYPE: BRIEF
+
+Section: HELD:
+The prosecution bears the burden of proving every element of the offence beyond reasonable doubt. The accused need only raise a reasonable doubt to secure an acquittal at the end of the prosecution case.
+
+Section: Ratio:
+Where the prosecution fails to establish a prima facie case at the close of its case, the court must acquit and discharge the accused without calling for a defence: section 173(f) Criminal Procedure Code.
+
+Section: FACTS:
+The accused is charged with trafficking in dangerous drugs under section 39B of the Dangerous Drugs Act 1952. The prosecution relies on presumptions under sections 37 and 37A of the Act. The accused was found in possession of 500 grams of methamphetamine.
+
+Section: ISSUES:
+(1) Whether the prosecution has established a prima facie case of trafficking.
+(2) Whether the statutory presumption of trafficking under section 37A is rebutted.
+(3) Whether the mandatory death penalty under section 39B is constitutional.
+
+Section: DECISION:
+Possession of a quantity exceeding the threshold in the Second Schedule triggers the presumption of trafficking under section 37A. The accused must rebut the presumption on a balance of probabilities. The mandatory death penalty under section 39B was amended by the Dangerous Drugs (Amendment) Act 2023 to give courts discretion in certain circumstances.
+
+---
+
+Criminal Law Brief (Sample)
+
+Citation: [2021] 3 MLJ 450 (Federal Court)
+Court: Federal Court of Malaysia
+Area of Law: Criminal Law — Drug Trafficking
+
+1. Applicable Statutes
+- Dangerous Drugs Act 1952, s 39B: Trafficking — mandatory death penalty (subject to 2023 amendment)
+- Dangerous Drugs Act 1952, s 37: Presumption of possession
+- Dangerous Drugs Act 1952, s 37A: Presumption of trafficking
+- Penal Code, s 34: Common intention
+- Criminal Procedure Code, s 173(f): Acquittal at close of prosecution case
+- Evidence Act 1950, s 101–103: Burden of proof
+
+2. Elements of Trafficking
+2.1 Possession: Actual or constructive; knowledge of the nature of the drug.
+2.2 Trafficking: Offer to sell, sell, give, deliver, dispatch, transport, or distribute.
+2.3 Quantity: Exceeds threshold in Second Schedule — presumption of trafficking applies.
+
+3. Standard of Proof
+3.1 Prosecution: Beyond reasonable doubt for all elements.
+3.2 Accused rebutting presumption: Balance of probabilities.
+3.3 Prima facie case: Maximum evaluation standard — Balachandran v PP [2005] 2 MLJ 301.
+
+4. Key Authorities
+- PP v Dato' Seri Anwar Ibrahim [1999] 1 MLJ 321 (Federal Court) — standard of proof
+- Balachandran v PP [2005] 2 MLJ 301 (Federal Court) — prima facie standard
+- PP v Chia Leong Foo [2000] 6 MLJ 705 (High Court) — constructive possession
+- Muhammed Hassan v PP [1998] 2 MLJ 273 (Federal Court) — knowledge element
+
+5. Relief Sought
+Acquittal and discharge; alternatively, conviction for lesser offence of possession under s 12(2).
+
+Prepared: 2025-06-01

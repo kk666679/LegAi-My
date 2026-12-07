@@ -20,7 +20,7 @@ import { SettingsPage } from "../_components/settings-page";
 import { SettingsSection } from "../_components/settings-section";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import { trpcReact } from "@/clients";
+import { apiClient } from "@/clients";
 import { useAuth } from "@/components/auth-provider";
 
 type Role = "admin" | "lawyer" | "paralegal" | "viewer";
@@ -43,12 +43,12 @@ export function UsersSettings() {
   const { user } = useAuth();
   const isAdmin = user?.role === "admin";
 
-  const { data: backendUsers = [], isLoading, refetch } = trpcReact.auth.listUsers.useQuery(
+  const { data: backendUsers = [], isLoading, refetch } = apiClient.auth.listUsers.useQuery(
     { limit: 50 },
     { enabled: isAdmin, staleTime: 10_000 },
   );
-  const setRole = trpcReact.auth.setRole.useMutation();
-  const utils = trpcReact.useUtils();
+  const setRole = apiClient.auth.setRole.useMutation();
+  const utils = apiClient.useUtils();
 
   const [query, setQuery] = React.useState("");
   const [inviteOpen, setInviteOpen] = React.useState(false);

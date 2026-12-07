@@ -24,7 +24,7 @@ import {
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Plus, FileText, Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { trpcReact } from "@/clients";
+import { apiClient } from "@/clients";
 
 const CONTRACT_TYPES = [
   { value: "MSA", label: "Master Services Agreement" },
@@ -83,16 +83,16 @@ export function CreateContractDialog({
   const [autoRenew, setAutoRenew] = useState(false);
   const [renewalNoticeDays, setRenewalNoticeDays] = useState(30);
   const [content, setContent] = useState("");
-  const clientsQuery = trpcReact.clients.list.useQuery(
+  const clientsQuery = apiClient.clients.list.useQuery(
     { search: clientSearch || undefined, limit: 25 },
     { enabled: open, retry: false },
   );
-  const mattersQuery = trpcReact.matters.list.useQuery(
+  const mattersQuery = apiClient.matters.list.useQuery(
     { search: clientSearch || undefined, limit: 25 },
     { enabled: open, retry: false },
   );
-  const createContract = trpcReact.contracts.create.useMutation();
-  const utils = trpcReact.useUtils();
+  const createContract = apiClient.contracts.create.useMutation();
+  const utils = apiClient.useUtils();
 
   const submit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();

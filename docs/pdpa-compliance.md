@@ -42,7 +42,7 @@ Consent preferences are stored per user in the `UserConsent` table and cached in
 
 ```typescript
 // Set consent
-POST /trpc/agents.setConsent
+POST /api/agents.setConsent
 {
   userId: "user-123",
   allowLLM: true,      // Allow sending data to LLM

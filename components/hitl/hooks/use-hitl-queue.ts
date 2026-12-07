@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import type { HITLFilters, HITLRequest, HITLSort, HITLStats } from "../types";
-import { trpcReact, type RouterOutputs } from "@/clients";
+import { apiClient, type RouterOutputs } from "@/clients";
 
 type HITLActionStatus = "pending" | "approved" | "rejected" | "executed" | "cancelled";
 type HITLListAction = RouterOutputs["hitl"]["listAll"]["actions"][number];
@@ -74,7 +74,7 @@ export function useHITLQueue(options: UseHITLQueueOptions = {}): UseHITLQueueRes
   const defaultPendingScope = scope === "inbox" || scope === "assigned" || scope === "team";
   const queryStatus = selectedStatus ?? (defaultPendingScope ? "pending" : undefined);
 
-  const queueQuery = trpcReact.hitl.listAll.useQuery(
+  const queueQuery = apiClient.hitl.listAll.useQuery(
     {
       ...(queryStatus ? { status: queryStatus } : {}),
       ...(domainFilter ? { agentName: domainFilter } : {}),
@@ -82,24 +82,24 @@ export function useHITLQueue(options: UseHITLQueueOptions = {}): UseHITLQueueRes
     },
     { enabled: !isEscalations && (!isHistory || !!historyStatus), staleTime: 30_000 }
   );
-  const escalationQuery = trpcReact.hitl.listPending.useQuery(
+  const escalationQuery = apiClient.hitl.listPending.useQuery(
     { limit: 20 },
     { enabled: isEscalations, staleTime: 30_000 }
   );
   const historyQueryOptions = { enabled: isHistory && !historyStatus && !emptyHistoryFilter, staleTime: 30_000 };
-  const approvedHistoryQuery = trpcReact.hitl.listAll.useQuery(
+  const approvedHistoryQuery = apiClient.hitl.listAll.useQuery(
     { status: "approved", limit: 20 },
     historyQueryOptions
   );
-  const rejectedHistoryQuery = trpcReact.hitl.listAll.useQuery(
+  const rejectedHistoryQuery = apiClient.hitl.listAll.useQuery(
     { status: "rejected", limit: 20 },
     historyQueryOptions
   );
-  const executedHistoryQuery = trpcReact.hitl.listAll.useQuery(
+  const executedHistoryQuery = apiClient.hitl.listAll.useQuery(
     { status: "executed", limit: 20 },
     historyQueryOptions
   );
-  const cancelledHistoryQuery = trpcReact.hitl.listAll.useQuery(
+  const cancelledHistoryQuery = apiClient.hitl.listAll.useQuery(
     { status: "cancelled", limit: 20 },
     historyQueryOptions
   );
@@ -109,7 +109,7 @@ export function useHITLQueue(options: UseHITLQueueOptions = {}): UseHITLQueueRes
     executedHistoryQuery,
     cancelledHistoryQuery,
   ];
-  const statsQuery = trpcReact.hitl.stats.useQuery(undefined, { staleTime: 30_000 });
+  const statsQuery = apiClient.hitl.stats.useQuery(undefined, { staleTime: 30_000 });
 
   const historyActions = React.useMemo(() => {
     return historyQueries

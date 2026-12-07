@@ -26,14 +26,12 @@ jobs:
       - name: Test
         run: npm run test:autoclaw
       - name: Build
-        env:
-          NEXT_PUBLIC_TRPC_URL: /api/trpc
         run: npm run build
       - name: i18n detection accuracy
         run: npm run i18n:eval
 
   backend:
-    name: Backend (Express/tRPC)
+    name: Backend (FastAPI)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

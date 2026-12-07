@@ -4,7 +4,7 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { Swords, Plus, Search } from "lucide-react";
 import Link from "next/link";
-import { trpcReact } from "@/clients";
+import { apiClient } from "@/clients";
 import { DashboardShell } from "@/components/lawmate/DashboardShell";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -21,7 +21,7 @@ import { DebateNavigation } from "./_components/debate-navigation";
 export default function DebatePage() {
   const router = useRouter();
 
-  const { data, isLoading, isError, error, refetch } = trpcReact.debate.list.useQuery({ limit: 20 });
+  const { data, isLoading, isError, error, refetch } = apiClient.debate.list.useQuery({ limit: 20 });
   const [search, setSearch] = React.useState("");
 
   const debates = data ?? [];

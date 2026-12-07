@@ -9,7 +9,7 @@ order: 1
 The frontend chat interface at `/legalai` connects to the backend via two paths:
 
 1. **Streaming SSE** — `POST /api/chat` for real-time token streaming (route: `app/api/chat/route.ts`)
-2. **tRPC** — `agents.*` procedures for structured agent calls
+2. **REST** — `agents.*` procedures for structured agent calls
 
 ---
 
@@ -52,24 +52,24 @@ const { messages, sendMessage, status } = useChat({
 
 ---
 
-## tRPC client
+## FastAPI chat client
 
 ```typescript
-// components/trpc-client.tsx
-import { createTRPCReact } from "@trpc/react-query"
-import type { AppRouter } from "@/types/trpc"
-
-export const trpc = createTRPCReact<AppRouter>()
+// POST to the Next.js relay, which forwards to FastAPI RAG.
+const response = await fetch("/api/chat", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    matterId: "<matter-uuid>",
+    messages: [{ role: "user", content: "Summarise the applicable law" }],
+  }),
+});
 ```
 
 Usage in a component:
 
 ```typescript
-const { data, isLoading } = trpc.agents.retrieve.useQuery({
-  query: "wrongful dismissal constructive dismissal",
-  court: "HC",
-  topK: 5,
-})
+const data = await response.json();
 ```
 
 ---
@@ -99,8 +99,12 @@ const legalRetrieveTool = toolDefinition({
     })),
   }),
 }).server(async ({ query, court, topK }) => {
-  // Delegates to BullMQ legal-retrieval worker via tRPC
-  const result = await trpcServer.agents.retrieve({ query, court, topK })
+  // Delegate to the matter-scoped FastAPI search endpoint.
+  const result = await fetch(`/v1/matters/${matterId}/search`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query, limit: topK }),
+  }).then((response) => response.json());
   return result
 })
 ```

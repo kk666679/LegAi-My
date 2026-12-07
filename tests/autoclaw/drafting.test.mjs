@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 process.env.DATABASE_URL ??= 'postgresql://test:test@localhost:5432/test?schema=public';
 
-const drafting = await import('../../backend/src/trpc/routers/drafting.ts');
+const drafting = await import('../../backend/src/REST/routers/drafting.ts');
 
 test('searchLomCatalog returns exact-match hits first for known act number', () => {
   const hits = drafting.searchLomCatalog('884');

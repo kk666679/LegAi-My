@@ -10,7 +10,7 @@ This file provides context and instructions for AI assistants (like Claude) work
 
 - **pgVector** for semantic retrieval over Malaysian legal corpora
 - **12 BullMQ workers** (agent swarm) for retrieval, analysis, drafting, validation, audit, privacy, debate, monitoring, indexing, testing, and orchestration
-- **tRPC** for type‑safe API communication
+- **REST** for type‑safe API communication
 - **Ollama** for local LLM inference (llama3.1) and embeddings (mxbai‑embed‑large)
 - **Next.js 16** frontend with React 19, Tailwind CSS 4, and Radix UI
 - **Prisma 7** for database ORM (PostgreSQL)
@@ -24,11 +24,11 @@ The platform covers matter management, contract intelligence, legal research, hu
 ```mermaid
 flowchart TB
     subgraph Frontend["Next.js 16 Frontend (port 3000)"]
-        UI["/legalai/* · /dashboard/* · tRPC React Query"]
+        UI["/legalai/* · /dashboard/* · REST React Query"]
     end
 
-    subgraph Backend["Express + tRPC (port 3001)"]
-        API["12 tRPC Routers · RBAC · Session Auth · Provenance"]
+    subgraph Backend["FastAPI (port 8000)"]
+        API["12 REST Routers · RBAC · Session Auth · Provenance"]
     end
 
     subgraph Queue["BullMQ / Redis"]
@@ -69,7 +69,7 @@ flowchart TB
         O2["mxbai-embed"]
     end
 
-    UI -->|tRPC over HTTP| API
+    UI -->|REST over HTTP| API
     API -->|BullMQ jobs| Queue
     Queue --> Workers
     Workers -->|Prisma ORM| P
@@ -127,7 +127,7 @@ All steps are tracked with **Provenance** (who, what, why, data, model, tools, r
 | Layer | Technology |
 |-------|------------|
 | **Frontend** | Next.js 16, React 19, TanStack Query, Tailwind CSS 4, Radix UI, Framer Motion |
-| **Backend** | Express 5, tRPC 11, Prisma 7, Node.js ≥22 |
+| **Backend** | FastAPI, REST 11, Prisma 7, Node.js ≥22 |
 | **AI / LLM** | Ollama (llama3.1, mxbai‑embed‑large), AI SDK, TanStack AI |
 | **Vector DB** | pgVector (PostgreSQL) — 1536‑dim |
 | **Queue** | BullMQ 6 (Redis) — 11 queues, flow producer, dead‑letter |
@@ -141,7 +141,7 @@ All steps are tracked with **Provenance** (who, what, why, data, model, tools, r
 ## 📂 Key Directories
 
 - `src/` – main application source
-  - `server/` – Express backend + tRPC routers
+  - `server/` – FastAPI plugin backend + REST routers
   - `workers/` – BullMQ worker implementations (one per queue)
   - `queue/` – queue definitions and job types
   - `db/` – Prisma client and schema
@@ -195,14 +195,14 @@ All steps are tracked with **Provenance** (who, what, why, data, model, tools, r
    ```bash
    npm run dev
    ```
-   This launches: Redis, all 11 workers, Express/tRPC backend, and Next.js concurrently.
+   This launches: Redis, all 11 workers, FastAPI backend, and Next.js concurrently.
 
 ---
 
 ## 🧪 Development Workflow
 
 - **Frontend** – edit pages/components in `pages/` and `components/`; hot‑reload enabled.
-- **Backend** – tRPC routers in `src/server/routers/`; Express setup in `src/server/index.ts`.
+- **Backend** – FastAPI routes in `backend/plugin/app/main.py`; services in `backend/plugin/app/services/`.
 - **Workers** – each worker is in `src/workers/`; queue definitions in `src/queue/`.
 - **Database** – use Prisma Studio to browse data:
   ```bash
@@ -314,7 +314,7 @@ LLM_MODEL=llama3.1
 EMBED_MODEL=mxbai-embed-large
 SESSION_SECRET=change-me-in-production
 OPENAI_API_KEY=sk-...   # optional, for GPT-4o
-PORT=3001
+PORT=8000
 ```
 
 ---
@@ -342,11 +342,11 @@ PORT=3001
 
 | Endpoint | Purpose |
 |----------|---------|
-| `http://localhost:3001/health` | Overall health |
-| `http://localhost:3001/health/queue` | Queue status (active/waiting/failed) |
-| `http://localhost:3001/health/ollama` | Ollama connectivity |
-| `http://localhost:3001/metrics` | Prometheus metrics |
-| `http://localhost:3001/audit` | Audit log viewer |
+| `http://localhost:8000/health` | Overall health |
+| `http://localhost:8000/health/queue` | Queue status (active/waiting/failed) |
+| `http://localhost:8000/health/ollama` | Ollama connectivity |
+| `http://localhost:8000/metrics` | Prometheus metrics |
+| `http://localhost:8000/audit` | Audit log viewer |
 
 ---
 
@@ -355,10 +355,10 @@ PORT=3001
 | Issue | Fix |
 |-------|-----|
 | DB connection error | Check `docker compose logs postgres`; verify `DATABASE_URL`. |
-| Queues not processing | `curl localhost:3001/health/queue`; ensure Redis is up; restart workers. |
+| Queues not processing | `curl localhost:8000/health/queue`; ensure Redis is up; restart workers. |
 | Ollama models missing | `ollama ps`; run `ollama pull llama3.1 && ollama pull mxbai-embed-large`. |
 | Slow first response | Cold start – subsequent requests are faster. |
-| tRPC 401 | Session expired – re‑authenticate. |
+| REST 401 | Session expired – re‑authenticate. |
 | Build failure with `setRawMode EIO` | Codespace TTY issue – build likely succeeded if `✓ Compiled successfully` appears. |
 | `radix-ui` not found | Use `@radix-ui/react-*` scoped packages, not `radix-ui`. |
 

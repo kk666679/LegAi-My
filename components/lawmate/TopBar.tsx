@@ -43,7 +43,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { CommandPalette } from "@/components/lawmate/CommandPalette";
 import { useAuth } from "@/components/auth-provider";
-import { trpcReact } from "@/clients";
+import { apiClient } from "@/clients";
 import { useTranslation } from "@/i18n/hooks/use-translation";
 import { AdminGate } from "@/components/shared/PermissionGate";
 import {
@@ -84,7 +84,7 @@ export function TopBar({ onMenu }: TopBarProps) {
 
   // Live count of unacknowledged high-severity alerts for the
   // notification indicator (real data, no fabricated counts).
-  const alerts = trpcReact.matters.getAlerts.useQuery(
+  const alerts = apiClient.matters.getAlerts.useQuery(
     { limit: 50 },
     { refetchInterval: 60_000 },
   );

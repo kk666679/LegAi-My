@@ -1,8 +1,8 @@
 /**
  * Client-side drafting helpers for the Drafting Studio.
  *
- * These are the same transparent heuristics the `drafting` tRPC router runs
- * server-side (see backend/src/trpc/routers/drafting.ts). They exist so the
+ * These are the same transparent heuristics the drafting REST endpoint runs
+ * server-side. They exist so the
  * Quality and Citations tabs stay useful while a draft is still an unsaved
  * local session — once the draft is persisted the server result wins.
  *

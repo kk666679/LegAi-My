@@ -1,20 +1,17 @@
 import type { NextRequest } from "next/server";
 
 /**
- * Origin of the Express backend, for server-side relays only.
+ * Origin of the FastAPI plugin backend, for server-side relays only.
  *
- * Deliberately does NOT fall back to NEXT_PUBLIC_TRPC_URL: that variable is the
- * *browser-facing* URL. With the Fly topology it is "/api/trpc", which would
- * resolve to a relative, unfetchable target from inside a route handler.
+ * Deliberately uses the server-side backend origin only.
  */
 export const BACKEND_ORIGIN = (
   process.env.BACKEND_URL
-  || process.env.TRPC_BACKEND_URL?.replace(/\/trpc\/?$/, "")
-  || "http://localhost:3001"
+  || "http://localhost:8000"
 ).replace(/\/$/, "");
 
 /**
- * Header relay for the Next.js -> Express hops.
+ * Header relay for the Next.js -> FastAPI hops.
  *
  * The browser always reaches the backend through one of these route handlers
  * (or through Caddy, which sets the header itself). Node's fetch does not add

@@ -4,7 +4,7 @@ import * as React from "react";
 import { useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Plus, Upload, Filter, X, Clock, Star, CalendarClock, ShieldAlert, BarChart3, Briefcase, PauseCircle, CheckCircle2, Archive } from "lucide-react";
-import { trpcReact } from "@/clients";
+import { apiClient } from "@/clients";
 import { DashboardShell } from "@/components/lawmate/DashboardShell";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -71,10 +71,10 @@ export default function MattersPage() {
     cursor: getParam("cursor") ?? undefined,
   };
 
-  const { data, isLoading, isError, error, refetch } = trpcReact.matters.list.useQuery(filters);
+  const { data, isLoading, isError, error, refetch } = apiClient.matters.list.useQuery(filters);
 
-  const stats = trpcReact.matters.stats.useQuery(undefined, { staleTime: 30_000 });
-  const attention = trpcReact.matters.getAttentionRequired.useQuery(undefined, { staleTime: 30_000 });
+  const stats = apiClient.matters.stats.useQuery(undefined, { staleTime: 30_000 });
+  const attention = apiClient.matters.getAttentionRequired.useQuery(undefined, { staleTime: 30_000 });
 
   const matters = data?.matters ?? [];
   const nextCursor = data?.nextCursor;
@@ -111,7 +111,7 @@ export default function MattersPage() {
 
   const handleCreateMatter = async (data: { clientId: string; title: string; matterType: string; priority: string; jurisdiction: string; court?: string; caseNumber?: string; description?: string; assignedTo?: string; deadlineAt?: string }) => {
     try {
-      await trpcReact.matters.create.mutateAsync(data);
+      await apiClient.matters.create.mutateAsync(data);
       refetch();
       setCreateOpen(false);
     } catch (err) {

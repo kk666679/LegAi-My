@@ -4,7 +4,7 @@ import * as React from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { CheckCircle2, XCircle, Clock, Filter, X, AlertTriangle } from "lucide-react";
 import Link from "next/link";
-import { trpcReact } from "@/clients";
+import { apiClient } from "@/clients";
 import { DashboardShell } from "@/components/lawmate/DashboardShell";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -50,14 +50,14 @@ export default function HITLPage() {
     cursor: getParam("cursor") ?? undefined,
   };
 
-  const { data, isLoading, isError, error, refetch } = trpcReact.hitl.listAll.useQuery({
+  const { data, isLoading, isError, error, refetch } = apiClient.hitl.listAll.useQuery({
     matterId: filters.matterId,
     agentName: filters.agentName,
     status: filters.status as (typeof STATUSES)[number] | undefined,
     limit: filters.limit,
     cursor: filters.cursor,
   });
-  const stats = trpcReact.hitl.stats.useQuery(undefined, { staleTime: 30_000 });
+  const stats = apiClient.hitl.stats.useQuery(undefined, { staleTime: 30_000 });
 
   const actions = data?.actions ?? [];
   const nextCursor = data?.nextCursor;

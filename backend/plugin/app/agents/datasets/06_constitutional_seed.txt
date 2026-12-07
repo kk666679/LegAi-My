@@ -1,0 +1,55 @@
+# CONSTITUTIONAL LAW SEED DATASET (Malaysian)
+
+DOCUMENT TYPE: BRIEF
+
+Section: HELD:
+The Federal Constitution is the supreme law of Malaysia. Any law inconsistent with it is void to the extent of the inconsistency.
+
+Section: Ratio:
+Article 4(1) establishes constitutional supremacy. Fundamental liberties under Part II (Articles 5–13) may only be restricted by law and only to the extent permitted by the Constitution.
+
+Section: FACTS:
+A detainee challenges the legality of detention without trial under the Security Offences (Special Measures) Act 2012 (SOSMA). The detainee alleges violation of Article 5 (liberty of person) and Article 5(3) (right to counsel).
+
+Section: ISSUES:
+(1) Whether detention under SOSMA violates Article 5 of the Federal Constitution.
+(2) Whether the right to counsel under Article 5(3) is absolute or subject to restriction.
+(3) Whether judicial review lies against executive detention orders.
+
+Section: DECISION:
+Article 5 guarantees liberty of person but permits detention under law. SOSMA detention is lawful if procedural requirements are met. The right to counsel under Article 5(3) is not absolute and may be deferred for national security reasons. Judicial review under O.53 Rules of Court 2012 remains available to challenge procedural irregularities.
+
+---
+
+Constitutional Law Brief (Sample)
+
+Citation: [2019] 4 MLJ 1 (Federal Court)
+Court: Federal Court of Malaysia
+Area of Law: Constitutional Law — Fundamental Liberties
+
+1. Applicable Constitutional Provisions
+- Article 4(1): Supremacy of the Constitution
+- Article 5(1): No person shall be deprived of his personal liberty save in accordance with law
+- Article 5(3): Right to be informed of grounds of arrest and right to counsel
+- Article 8(1): Equality before the law
+- Article 10(1): Freedom of speech, assembly, and association
+- Article 11(1): Freedom of religion
+
+2. Judicial Review — O.53 Rules of Court 2012
+2.1 Leave requirement: Applicant must obtain leave of the High Court.
+2.2 Grounds: Illegality, irrationality (Wednesbury unreasonableness), procedural impropriety.
+2.3 Remedies: Certiorari (quash), Mandamus (compel), Prohibition (restrain), Declaration.
+
+3. Key Authorities
+- Government of Malaysia v Loh Wai Kong [1979] 2 MLJ 33 (Federal Court) — Article 5 scope
+- Mohamad Ezam bin Mohd Nor v Ketua Polis Negara [2002] 4 MLJ 449 (Federal Court) — ISA detention
+- Sivarasa Rasiah v Badan Peguam Malaysia [2010] 2 MLJ 333 (Federal Court) — proportionality test
+- Semenyih Jaya Sdn Bhd v Pentadbir Tanah Daerah Hulu Langat [2017] 3 MLJ 561 (Federal Court) — judicial power
+
+4. Limitation Period
+Judicial review application must be filed promptly and in any event within 3 months of the decision: O.53 r.3(6) Rules of Court 2012.
+
+5. Relief Sought
+Certiorari to quash the detention order; Declaration that detention is unconstitutional; Habeas corpus under Article 5(2).
+
+Prepared: 2025-06-01

@@ -53,7 +53,7 @@ export function CitationValidator({
   useEffect(() => {
     if (citations.length === 0) return;
 
-    // Mock API call to tRPC ai.validateCitation
+    // Mock API call to REST ai.validateCitation
     setLoading(true);
     const mockResults: CitationValidation[] = citations.map(citation => ({
       citation,

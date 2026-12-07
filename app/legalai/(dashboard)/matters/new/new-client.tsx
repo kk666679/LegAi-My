@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import Link from "next/link";
 import { ConflictCard, type MatterConflict } from "@/components/matters";
-import { trpcReact } from "@/clients";
+import { apiClient } from "@/clients";
 
 const PRACTICE_AREAS = ["Corporate", "Commercial", "Employment", "Litigation", "Property", "Family", "Criminal", "IP", "Tax"];
 const BILLING_ARRANGEMENTS = ["hourly", "fixed", "contingency", "retainer", "pro-bono"];
@@ -25,17 +25,17 @@ export function NewMatterPage() {
   const [billing, setBilling] = React.useState("hourly");
   const [conflict, setConflict] = React.useState<MatterConflict | null>(null);
   const [checkingConflicts, setCheckingConflicts] = React.useState(false);
-  const conflictQuery = trpcReact.clients.conflictCheck.useQuery(
+  const conflictQuery = apiClient.clients.conflictCheck.useQuery(
     { name: clientName },
     { enabled: false, retry: false },
   );
-  const createClient = trpcReact.clients.create.useMutation();
-  const createMatter = trpcReact.matters.create.useMutation();
-  const listClients = trpcReact.clients.list.useQuery(
+  const createClient = apiClient.clients.create.useMutation();
+  const createMatter = apiClient.matters.create.useMutation();
+  const listClients = apiClient.clients.list.useQuery(
     { search: clientName, limit: 5 },
     { enabled: false, retry: false },
   );
-  const utils = trpcReact.useUtils();
+  const utils = apiClient.useUtils();
 
   const runConflictCheck = async () => {
     if (!clientName.trim()) { toast.error("Enter a client name first"); return; }

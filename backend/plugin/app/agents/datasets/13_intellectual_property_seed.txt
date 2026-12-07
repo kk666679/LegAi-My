@@ -1,0 +1,62 @@
+# INTELLECTUAL PROPERTY SEED DATASET (Malaysian)
+
+DOCUMENT TYPE: BRIEF
+
+Section: HELD:
+Intellectual property rights in Malaysia are governed by the Trade Marks Act 2019, Copyright Act 1987, Patents Act 1983, and Industrial Designs Act 1996. Registration confers statutory rights; copyright subsists automatically upon creation without registration.
+
+Section: Ratio:
+Passing off protects unregistered trade marks and goodwill. The three elements of passing off are: (1) goodwill or reputation in the plaintiff's mark; (2) misrepresentation by the defendant; and (3) damage or likelihood of damage to the plaintiff's goodwill: Reckitt & Colman Products Ltd v Borden Inc [1990] 1 All ER 873 (applied in Malaysia).
+
+Section: FACTS:
+A company has used the mark "LEGALAI" in Malaysia for legal software services since 2020. A competitor began using the mark "LEGAL-AI" for identical services in 2024. The plaintiff applies for an injunction and damages for trade mark infringement and passing off.
+
+Section: ISSUES:
+(1) Whether the registered trade mark "LEGALAI" is infringed by "LEGAL-AI".
+(2) Whether the elements of passing off are established.
+(3) What remedies are available.
+
+Section: DECISION:
+The marks are confusingly similar. Use of "LEGAL-AI" for identical services infringes the registered mark under section 54 of the Trade Marks Act 2019. The elements of passing off are established. An injunction, delivery up, and damages (or account of profits at the plaintiff's election) are granted.
+
+---
+
+Intellectual Property Brief (Sample)
+
+Citation: [2023] 4 MLJ 500 (High Court)
+Court: High Court of Malaya — Intellectual Property Division
+Area of Law: Intellectual Property — Trade Mark Infringement and Passing Off
+
+1. Applicable Statutes
+- Trade Marks Act 2019, s 54: Infringement of registered trade mark
+- Trade Marks Act 2019, s 70: Well-known marks
+- Copyright Act 1987, s 3: Definition of copyright works
+- Copyright Act 1987, s 36: Infringement of copyright
+- Patents Act 1983, s 58: Infringement of patent
+- Industrial Designs Act 1996, s 32: Infringement of registered design
+
+2. Trade Mark Infringement (s 54 TMA 2019)
+2.1 Identical mark + identical goods/services: Infringement without proof of confusion.
+2.2 Identical/similar mark + identical/similar goods: Infringement if likelihood of confusion.
+2.3 Identical/similar mark + dissimilar goods: Infringement if mark has reputation and use takes unfair advantage.
+
+3. Passing Off
+3.1 Goodwill: Plaintiff must establish reputation in Malaysia.
+3.2 Misrepresentation: Defendant's use likely to deceive the public.
+3.3 Damage: Actual or likely damage to plaintiff's goodwill.
+
+4. Copyright
+4.1 Subsistence: Automatic upon creation of original literary, artistic, musical, or dramatic work.
+4.2 Duration: Life of author + 50 years (literary/artistic); 50 years from publication (sound recordings).
+4.3 Infringement: Reproduction, communication to public, or adaptation without licence.
+
+5. Key Authorities
+- Reckitt & Colman Products Ltd v Borden Inc [1990] 1 All ER 873 (persuasive — passing off)
+- Mesuma Sports Sdn Bhd v Majlis Sukan Negara Malaysia [2015] 9 MLJ 591 (High Court)
+- Tohtonku Sdn Bhd v Superace (M) Sdn Bhd [1992] 2 MLJ 63 (Supreme Court)
+- Public Bank Bhd v Berjaya Times Square Sdn Bhd [2012] 3 MLJ 1 (Court of Appeal)
+
+6. Relief Sought
+Injunction restraining infringement; Delivery up and destruction of infringing goods; Damages or account of profits; Costs.
+
+Prepared: 2025-06-01

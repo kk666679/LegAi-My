@@ -51,7 +51,7 @@ import { RecentActivityFeed } from "@/components/dashboard/RecentActivityFeed";
 import type { UsageSummary, ActivityItem, SavedResearchItem } from "@/components/dashboard/types";
 import { toDashboardSavedItems, toDashboardActivity } from "@/app/legalai/(dashboard)/research/_components/legalai-dashboard-adapters";
 import { DashboardStateBoundary } from "@/components/dashboard/DashboardState";
-import { trpcReact } from "@/clients";
+import { apiClient } from "@/clients";
 import { useAuth } from "@/components/auth-provider";
 import { PermissionGate } from "@/components/shared/PermissionGate";
 import { PageHeader } from "@/components/shared/PageHeader";
@@ -70,7 +70,7 @@ const DOC_TYPE_LABEL: Record<string, string> = Object.fromEntries(
 );
 
 // ─────────────────────────────────────────────────────────────
-// Local types mirroring the tRPC output shapes. trpcReact is
+// Local types mirroring the REST output shapes. apiClient is
 // intentionally typed as `any` upstream (see clients.ts), so
 // we narrow the shapes we actually consume here.
 // ─────────────────────────────────────────────────────────────
@@ -281,42 +281,42 @@ export default function DashboardHomePage() {
   useEffect(() => setNow(new Date()), []);
 
   // Real workspace data — no fabricated metrics.
-  const me = trpcReact.auth.me.useQuery(undefined, { staleTime: 60_000 });
-  const mattersStats = trpcReact.matters.stats.useQuery(undefined, {
+  const me = apiClient.auth.me.useQuery(undefined, { staleTime: 60_000 });
+  const mattersStats = apiClient.matters.stats.useQuery(undefined, {
     staleTime: 30_000,
   });
-  const mattersList = trpcReact.matters.list.useQuery(
+  const mattersList = apiClient.matters.list.useQuery(
     { limit: 5 },
     { staleTime: 30_000 },
   );
-  const docsStats = trpcReact.documents.stats.useQuery(undefined, {
+  const docsStats = apiClient.documents.stats.useQuery(undefined, {
     staleTime: 30_000,
   });
-  const docsList = trpcReact.documents.list.useQuery(
+  const docsList = apiClient.documents.list.useQuery(
     { limit: 5 },
     { staleTime: 30_000 },
   );
-  const attention = trpcReact.matters.getAttentionRequired.useQuery(
+  const attention = apiClient.matters.getAttentionRequired.useQuery(
     undefined,
     { staleTime: 30_000 },
   );
-  const alerts = trpcReact.matters.getAlerts.useQuery(
+  const alerts = apiClient.matters.getAlerts.useQuery(
     { limit: 10 },
     { staleTime: 30_000 },
   );
-  const pendingActions = trpcReact.hitl.listPending.useQuery(
+  const pendingActions = apiClient.hitl.listPending.useQuery(
     { limit: 5 },
     { staleTime: 30_000 },
   );
-  const queueHealth = trpcReact.agents.queueHealth.useQuery(undefined, {
+  const queueHealth = apiClient.agents.queueHealth.useQuery(undefined, {
     staleTime: 60_000,
     refetchInterval: 120_000,
   });
-  const creditUsage = trpcReact.subscription.getCreditUsage.useQuery(undefined, {
+  const creditUsage = apiClient.subscription.getCreditUsage.useQuery(undefined, {
     staleTime: 60_000,
     refetchInterval: 120_000,
   });
-  const logs = trpcReact.agents.getAuditLogs.useQuery(
+  const logs = apiClient.agents.getAuditLogs.useQuery(
     { limit: 8 },
     { staleTime: 30_000 },
   );

@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Plus } from "lucide-react";
 import { toast } from "sonner";
-import { trpcReact, type RouterOutputs } from "@/clients";
+import { apiClient, type RouterOutputs } from "@/clients";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -22,13 +22,13 @@ export function AllDeadlinesPage() {
   const [title, setTitle] = React.useState("");
   const [description, setDescription] = React.useState("");
   const [dueDate, setDueDate] = React.useState("");
-  const mattersQuery = trpcReact.matters.list.useInfiniteQuery(
+  const mattersQuery = apiClient.matters.list.useInfiniteQuery(
     { limit: 100 },
     { getNextPageParam: (lastPage: MatterListPage) => lastPage.nextCursor },
   );
-  const addEvent = trpcReact.matters.addEvent.useMutation();
-  const updateMatter = trpcReact.matters.update.useMutation();
-  const utils = trpcReact.useUtils();
+  const addEvent = apiClient.matters.addEvent.useMutation();
+  const updateMatter = apiClient.matters.update.useMutation();
+  const utils = apiClient.useUtils();
 
   React.useEffect(() => {
     if (mattersQuery.hasNextPage && !mattersQuery.isFetchingNextPage) {

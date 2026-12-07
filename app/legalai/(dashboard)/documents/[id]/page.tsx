@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { trpcReact } from "@/clients";
+import { apiClient } from "@/clients";
 import { DashboardShell } from "@/components/lawmate/DashboardShell";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -44,10 +44,10 @@ export default function DocumentDetailPage() {
   const id = params.id as string;
   const [activeTab, setActiveTab] = React.useState("preview");
 
-  const document = trpcReact.documents.getById.useQuery(id, { staleTime: 30_000 });
-  const quality = trpcReact.drafting.quality.useQuery({ draftId: id }, { enabled: !!id, staleTime: 30_000 });
-  const evidence = trpcReact.drafting.listEvidence.useQuery({ draftId: id }, { enabled: !!id, staleTime: 30_000 });
-  const citations = trpcReact.drafting.listCitations?.useQuery?.({ draftId: id }, { enabled: !!id, staleTime: 30_000 }) ?? { data: undefined, isLoading: false };
+  const document = apiClient.documents.getById.useQuery(id, { staleTime: 30_000 });
+  const quality = apiClient.drafting.quality.useQuery({ draftId: id }, { enabled: !!id, staleTime: 30_000 });
+  const evidence = apiClient.drafting.listEvidence.useQuery({ draftId: id }, { enabled: !!id, staleTime: 30_000 });
+  const citations = apiClient.drafting.listCitations?.useQuery?.({ draftId: id }, { enabled: !!id, staleTime: 30_000 }) ?? { data: undefined, isLoading: false };
 
   const loading = document.isLoading;
   const failed = document.isError;

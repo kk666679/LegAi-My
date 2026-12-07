@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { trpcReact } from "@/clients";
+import { apiClient } from "@/clients";
 import type {
   DocumentFilters,
   DocumentSort,
@@ -78,7 +78,7 @@ export function useDocumentsList(options: UseDocumentsListOptions = {}): UseDocu
   const sortBy = sort?.key === "name" ? "title" : (sort?.key ?? "updatedAt") as "createdAt" | "updatedAt" | "title";
   const sortOrder = sort?.direction ?? "desc";
 
-  const { data: listData, isLoading: listLoading, error: listError } = trpcReact.documents.list.useQuery(
+  const { data: listData, isLoading: listLoading, error: listError } = apiClient.documents.list.useQuery(
     {
       ...(search ? { search } : {}),
       ...(filters?.status?.[0] ? { status: filters.status[0] } : {}),
@@ -90,7 +90,7 @@ export function useDocumentsList(options: UseDocumentsListOptions = {}): UseDocu
     { staleTime: 30_000 },
   );
 
-  const { data: statsData, isLoading: statsLoading } = trpcReact.documents.stats.useQuery(undefined, { staleTime: 30_000 });
+  const { data: statsData, isLoading: statsLoading } = apiClient.documents.stats.useQuery(undefined, { staleTime: 30_000 });
 
   React.useEffect(() => {
     if (listLoading || statsLoading) {

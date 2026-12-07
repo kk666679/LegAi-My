@@ -9,7 +9,7 @@
 
 **The Legal AI Operating Platform for your legal team.**
 
-Combines pgVector RAG, a 12-worker BullMQ agent swarm, tRPC, Ollama, and Next.js 16 into a single production-ready platform covering matter management, contract intelligence, legal research, HITL agent control, AI governance, and executive analytics.
+Combines pgVector RAG, a 12-worker BullMQ agent swarm, REST, Ollama, and Next.js 16 into a single production-ready platform covering matter management, contract intelligence, legal research, HITL agent control, AI governance, and executive analytics.
 
 ---
 
@@ -18,11 +18,11 @@ Combines pgVector RAG, a 12-worker BullMQ agent swarm, tRPC, Ollama, and Next.js
 ```
 ┌─────────────────────────────────────────────────────────┐
 │  Next.js 16 Frontend  (port 3000)                       │
-│  /legalai/*  ·  /dashboard/*  ·  tRPC React Query       │
+│  /legalai/*  ·  /dashboard/*  ·  REST React Query       │
 └────────────────────┬────────────────────────────────────┘
-                     │ tRPC over HTTP
+                     │ REST over HTTP
 ┌────────────────────▼────────────────────────────────────┐
-│  Express + tRPC Backend  (port 3001)                    │
+│  FastAPI Backend  (port 8000)                    │
 │  12 routers  ·  RBAC  ·  Session auth  ·  Provenance   │
 └──────┬──────────────────────────┬───────────────────────┘
        │ BullMQ jobs              │ Prisma ORM
@@ -74,7 +74,7 @@ node scripts/seed_legal_documents.mjs
 npm run dev
 ```
 
-`npm run dev` starts: Redis, all 11 workers, the Express/tRPC backend, and Next.js concurrently.
+`npm run dev` starts: Redis, all 11 workers, the FastAPI backend, and Next.js concurrently.
 
 ---
 
@@ -83,12 +83,12 @@ npm run dev
 | Service | URL |
 |---|---|
 | Frontend | http://localhost:3000 |
-| Backend tRPC | http://localhost:3001/trpc |
-| Health | http://localhost:3001/health |
-| Queue health | http://localhost:3001/health/queue |
-| Ollama health | http://localhost:3001/health/ollama |
-| Prometheus metrics | http://localhost:3001/metrics |
-| Audit logs | http://localhost:3001/audit |
+| Backend REST | http://localhost:8000/api |
+| Health | http://localhost:8000/health |
+| Queue health | http://localhost:8000/health/queue |
+| Ollama health | http://localhost:8000/health/ollama |
+| Prometheus metrics | http://localhost:8000/metrics |
+| Audit logs | http://localhost:8000/audit |
 | OpenClaw gateway | http://localhost:3002 |
 | Prisma Studio | `npm run db:studio` |
 
@@ -256,7 +256,7 @@ AI models are restricted by data class:
 # Development
 npm run dev              # Full stack: Redis + workers + backend + Next.js
 npm run dev:next         # Next.js only (port 3000)
-npm run api:dev          # Backend only (port 3001)
+npm run api:dev          # Backend only (port 8000)
 
 # Workers
 npm run workers:all      # All 11 legal workers concurrently
@@ -327,7 +327,7 @@ ENCRYPTION_KEY=change-me-at-least-32-random-characters-long
 OPENAI_API_KEY=sk-...
 
 # Backend
-PORT=3001
+PORT=8000
 ```
 
 ---
@@ -337,7 +337,7 @@ PORT=3001
 | Layer | Technology |
 |---|---|
 | Frontend | Next.js 16, React 19, TanStack Query, Tailwind CSS 4, Radix UI, Framer Motion |
-| Backend | Express 5, tRPC 11, Prisma 7, Node.js ≥22 |
+| Backend | FastAPI, REST 11, Prisma 7, Node.js ≥22 |
 | AI / LLM | Ollama (llama3.1, mxbai-embed-large), AI SDK, TanStack AI |
 | Vector DB | pgVector (PostgreSQL) — 1536-dimension embeddings |
 | Queue | BullMQ 6 (Redis) — 11 queues, flow producer, dead-letter |
@@ -375,10 +375,10 @@ Seed data and evaluation sets under `datasets/`:
 | Symptom | Fix |
 |---|---|
 | DB connection error | `docker compose logs postgres` — check `DATABASE_URL` |
-| Queues stuck / not processing | `curl localhost:3001/health/queue` — check Redis connection |
+| Queues stuck / not processing | `curl localhost:8000/health/queue` — check Redis connection |
 | Ollama models missing | `ollama ps` — run `ollama pull llama3.1 && ollama pull mxbai-embed-large` |
 | Slow first response | Model cold start — subsequent requests are faster |
-| tRPC 401 errors | Session token missing or expired — re-authenticate |
+| REST 401 errors | Session token missing or expired — re-authenticate |
 | Build fails: `setRawMode EIO` | Codespace TTY issue — build succeeded if `✓ Compiled successfully` appears |
 | `radix-ui` module not found | Use `@radix-ui/react-*` scoped packages, not `radix-ui` |
 

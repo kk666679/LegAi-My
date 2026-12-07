@@ -1,0 +1,129 @@
+name: legal-agents
+
+services:
+  db:
+    image: timescale/timescaledb-ha:pg17
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/home/postgres/pgdata/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  pgbouncer:
+    image: edoburu/pgbouncer:latest
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/postgres
+      POOL_MODE: transaction
+      MAX_CLIENT_CONN: 200
+      DEFAULT_POOL_SIZE: 20
+      AUTH_TYPE: scram-sha-256
+    ports:
+      - "6432:5432"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  vectorizer-worker:
+    image: timescale/pgai-vectorizer-worker:latest
+    env_file:
+      - .env.local
+      - .env.example
+    environment:
+      PGAI_VECTORIZER_WORKER_DB_URL: postgres://postgres:postgres@db:5432/postgres
+      OLLAMA_HOST: http://ollama:11434
+    command: ["--poll-interval", "5s"]
+    depends_on:
+      db:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+
+  ollama:
+    image: ollama/ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    env_file:
+      - .env.local
+      - .env.example
+    environment:
+      # Docker-internal overrides (safe defaults for local compose). .env.local can
+      # still supply non-docker secrets/config (TGI, Ollama key, app settings).
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@db:5432/postgres
+      DATABASE_URL_SYNC: postgresql+psycopg://postgres:postgres@db:5432/postgres
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      OLLAMA_HOST: http://ollama:11434
+      RETRIEVAL_BACKEND: pg
+      APP_ENV: development
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8000/health >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.worker
+    env_file:
+      - .env.local
+      - .env.example
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@db:5432/postgres
+      DATABASE_URL_SYNC: postgresql+psycopg://postgres:postgres@db:5432/postgres
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      OLLAMA_HOST: http://ollama:11434
+      RETRIEVAL_BACKEND: pg
+      APP_ENV: development
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # Model serving (configure in production; placeholders for local wiring)
+  # TGI/vLLM endpoints are configured via .env.local (TGI_BOLT_URL/TGI_SUPER_URL or TGI_SMALL_URL/TGI_LARGE_URL).
+  # tgi-small:
+  #   image: ghcr.io/huggingface/text-generation-inference:latest
+  #   command: --model-id nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB
+  # tgi-large:
+  #   image: ghcr.io/huggingface/text-generation-inference:latest
+  #   command: --model-id nvidia/NVIDIA-Nemotron-3-Super-120B-A12B
+
+volumes:
+  pgdata:
+  ollama:

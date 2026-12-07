@@ -41,8 +41,8 @@ Access points after startup:
 |---------|-----|
 | Frontend | http://localhost:3000 |
 | LAW MATE Chat | http://localhost:3000/legalai |
-| tRPC API | http://localhost:3001/trpc |
-| tRPC Playground | http://localhost:3001/trpc/playground |
+| REST API | http://localhost:8000/api |
+| REST Playground | http://localhost:8000/api/playground |
 | OpenClaw Gateway | http://localhost:3002 |
 | Ollama | http://localhost:11434 |
 
@@ -65,7 +65,7 @@ Services defined in `docker-compose.yml`:
 | `postgres` | `pgvector/pgvector:pg16` | 5432 |
 | `redis` | `redis:7-alpine` | 6379 |
 | `ollama` | `ollama/ollama` | 11434 |
-| `backend` | local build | 3001 |
+| `backend` | local build | 8000 |
 
 ---
 
@@ -125,10 +125,10 @@ node scripts/seed_vector_index.mjs --requireApproval --collection=federal-court
 ## Health checks
 
 ```bash
-curl http://localhost:3001/health           # System status
-curl http://localhost:3001/health/db        # Database connectivity
-curl http://localhost:3001/health/queue     # Queue job counts
-curl http://localhost:3001/health/ollama    # Ollama model list
+curl http://localhost:8000/health           # System status
+curl http://localhost:8000/health/db        # Database connectivity
+curl http://localhost:8000/health/queue     # Queue job counts
+curl http://localhost:8000/health/ollama    # Ollama model list
 ```
 
 ---
@@ -142,5 +142,5 @@ curl http://localhost:3001/health/ollama    # Ollama model list
 | Ollama models missing | Models not pulled | `ollama pull mxbai-embed-large && ollama pull llama3.1` |
 | Slow first indexing run | NER + embedding models downloading (~1.2GB) | Wait; check `docker compose logs` |
 | `vector` column type error | pgVector extension not installed | `CREATE EXTENSION IF NOT EXISTS vector;` in psql |
-| tRPC 404 | Backend not running | `npm --prefix backend run start:dev` |
+| REST 404 | Backend not running | `npm --prefix backend run start:dev` |
 | Credibility score below 90 | LLM model changed or index stale | Run `/eval` then re-seed if needed |

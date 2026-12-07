@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useParams } from "next/navigation";
-import { trpcReact } from "@/clients";
+import { apiClient } from "@/clients";
 import { DashboardShell } from "@/components/lawmate/DashboardShell";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -18,7 +18,7 @@ export default function DebateDetailPage() {
   const params = useParams();
   const jobId = params.jobId as string;
 
-  const { data, isLoading, isError, error, refetch } = trpcReact.debate.getById.useQuery(jobId);
+  const { data, isLoading, isError, error, refetch } = apiClient.debate.getById.useQuery(jobId);
 
   if (isLoading) {
     return (

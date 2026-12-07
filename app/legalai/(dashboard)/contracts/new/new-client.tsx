@@ -9,7 +9,7 @@ import { ContractTemplateLibrary, DEFAULT_CONTRACT_TEMPLATES, type ContractTempl
 import { toast } from "sonner";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { trpcReact } from "@/clients";
+import { apiClient } from "@/clients";
 
 export function NewContractClient() {
   const router = useRouter();
@@ -17,8 +17,8 @@ export function NewContractClient() {
   const [counterparty, setCounterparty] = React.useState("");
   const [description, setDescription] = React.useState("");
   const [template, setTemplate] = React.useState<ContractTemplate | null>(null);
-  const createContract = trpcReact.contracts.create.useMutation();
-  const utils = trpcReact.useUtils();
+  const createContract = apiClient.contracts.create.useMutation();
+  const utils = apiClient.useUtils();
 
   const handleCreate = async () => {
     if (!name.trim()) { toast.error("Name is required"); return; }

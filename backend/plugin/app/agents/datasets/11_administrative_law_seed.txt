@@ -1,0 +1,57 @@
+# ADMINISTRATIVE LAW / JUDICIAL REVIEW SEED DATASET (Malaysian)
+
+DOCUMENT TYPE: BRIEF
+
+Section: HELD:
+Judicial review is the supervisory jurisdiction of the High Court over inferior courts, tribunals, and public authorities. The court does not substitute its own decision but reviews the legality, rationality, and procedural propriety of the impugned decision.
+
+Section: Ratio:
+The three grounds of judicial review established in Council of Civil Service Unions v Minister for the Civil Service [1985] AC 374 (CCSU) — illegality, irrationality (Wednesbury unreasonableness), and procedural impropriety — are applied by Malaysian courts. The Federal Court in Kerajaan Malaysia v Tay Chai Tea [2012] 3 MLJ 149 confirmed these grounds apply in Malaysia.
+
+Section: FACTS:
+A licensed contractor's operating licence was revoked by a government ministry without prior notice or an opportunity to be heard. The contractor applies for judicial review seeking certiorari to quash the revocation and mandamus to compel the ministry to reconsider.
+
+Section: ISSUES:
+(1) Whether the revocation without a hearing violates the rules of natural justice (audi alteram partem).
+(2) Whether the decision is Wednesbury unreasonable.
+(3) Whether leave for judicial review should be granted under O.53 Rules of Court 2012.
+
+Section: DECISION:
+The failure to give notice and an opportunity to be heard violates the audi alteram partem rule and renders the decision void. Leave for judicial review is granted. Certiorari issues to quash the revocation. Mandamus issues to compel the ministry to reconsider the matter according to law.
+
+---
+
+Administrative Law Brief (Sample)
+
+Citation: [2018] 5 MLJ 300 (High Court)
+Court: High Court of Malaya — Appellate and Special Powers Division
+Area of Law: Administrative Law — Judicial Review
+
+1. Applicable Rules and Statutes
+- Rules of Court 2012, O.53: Application for judicial review
+- Specific Relief Act 1950, s 44: Mandamus
+- Natural Justice: Audi alteram partem; Nemo judex in causa sua
+- Interpretation Acts 1948 and 1967, s 17A: Purposive interpretation
+
+2. Grounds of Judicial Review
+2.1 Illegality: Decision-maker acted outside jurisdiction or misinterpreted the law.
+2.2 Irrationality (Wednesbury): Decision so unreasonable that no reasonable authority could have made it.
+2.3 Procedural impropriety: Breach of natural justice or statutory procedural requirements.
+2.4 Proportionality: Increasingly recognised in Malaysian courts for fundamental rights cases.
+
+3. Procedure under O.53
+3.1 Leave application: Ex parte; applicant must show arguable case.
+3.2 Time limit: 3 months from date of decision (O.53 r.3(6)).
+3.3 Substantive hearing: Inter partes after leave granted.
+3.4 Remedies: Certiorari, Mandamus, Prohibition, Declaration, Injunction.
+
+4. Key Authorities
+- Council of Civil Service Unions v Minister for the Civil Service [1985] AC 374 (persuasive)
+- Kerajaan Malaysia v Tay Chai Tea [2012] 3 MLJ 149 (Federal Court)
+- R Rama Chandran v Industrial Court of Malaysia [1997] 1 MLJ 145 (Federal Court)
+- Majlis Perbandaran Pulau Pinang v Syarikat Bekerjasama-sama Serbaguna Sungai Gelugor [1999] 3 MLJ 1 (Federal Court)
+
+5. Relief Sought
+Certiorari to quash the revocation order; Mandamus to compel reconsideration; Declaration that the revocation is null and void; Costs.
+
+Prepared: 2025-06-01

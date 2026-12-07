@@ -6,11 +6,11 @@ order: 4
 
 # LAW MATE — Agent API Reference
 
-All agent endpoints are exposed via **tRPC** at `http://localhost:3001/trpc` and via the **REST** gateway at `http://localhost:3001/api`.
+All agent endpoints are exposed via **REST** at `http://localhost:8000/api` and via the **REST** gateway at `http://localhost:8000/api`.
 
 ---
 
-## tRPC Endpoints
+## REST Endpoints
 
 ### `agents.orchestrate`
 
@@ -233,15 +233,14 @@ Get real-time queue depth and job status across all 12 agent queues.
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `POST` | `/api/chat` | Streaming SSE chat via Ollama (see `ai-chat.md`) |
-| `POST` | `/api/agent/query` | Orchestrated query with provenance graph |
-| `POST` | `/api/feedback` | Submit feedback on an agent response |
-| `GET` | `/api/events/stream` | SSE stream of live agent events |
-| `GET` | `/api/debates` | List debate transcripts |
-| `GET` | `/api/debates/:id` | Get single debate transcript |
-| `GET` | `/api/drafts` | List draft documents |
-| `GET` | `/api/drafts/:id` | Get single draft document |
-| `GET` | `/audit` | Query audit logs (`?traceId=&agentName=&limit=`) |
+| `POST` | `/api/chat` | Matter-scoped RAG chat via FastAPI (see `ai-chat.md`) |
+| `GET` | `/v1/matters` | List matters |
+| `POST` | `/v1/matters` | Create a matter |
+| `GET` | `/v1/matters/:id/documents` | List matter documents |
+| `POST` | `/v1/matters/:id/documents` | Upload a matter document |
+| `POST` | `/v1/matters/:id/search` | Search matter documents |
+| `POST` | `/v1/matters/:id/rag/query` | Query matter RAG |
+| `GET` | `/health` | FastAPI health status |
 | `GET` | `/health` | System health |
 | `GET` | `/health/db` | Database connectivity |
 | `GET` | `/health/queue` | Queue job counts |

@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 
 const DOCS = [
   { title: 'Environment Variables', desc: 'All required and optional environment variables for deployment.', category: 'Setup' },
-  { title: 'Architecture Overview', desc: 'System architecture: Next.js frontend, Express/tRPC backend, PostgreSQL, Redis, BullMQ.', category: 'Architecture' },
-  { title: 'tRPC API Reference', desc: 'All tRPC routers: auth, matters, clients, contracts, agents, debate, governance, hitl.', category: 'API' },
+  { title: 'Architecture Overview', desc: 'System architecture: Next.js frontend, FastAPI backend, PostgreSQL, Redis, BullMQ.', category: 'Architecture' },
+  { title: 'REST API Reference', desc: 'All REST routers: auth, matters, clients, contracts, agents, debate, governance, hitl.', category: 'API' },
   { title: 'Worker Architecture', desc: 'BullMQ worker setup, queue configuration, and agent execution pipeline.', category: 'Backend' },
   { title: 'Database Schema', desc: 'Prisma schema with 17 models across auth, legal operations, and AI governance.', category: 'Database' },
   { title: 'Deployment Guide', desc: 'Production deployment with Docker Compose, PostgreSQL, Redis, and Ollama.', category: 'Deploy' },

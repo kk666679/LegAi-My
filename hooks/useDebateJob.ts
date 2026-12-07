@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import type { Query } from "@tanstack/react-query";
-import { trpcReact } from "@/clients";
+import { apiClient } from "@/clients";
 import type {
   Debate,
   DebateArgument,
@@ -33,7 +33,7 @@ import type {
  * the worker provides them.
  */
 
-/** The `agents.debateStatus` payload as the tRPC client sees it. */
+/** The `agents.debateStatus` payload as the REST client sees it. */
 export interface DebateJobSnapshot {
   state: string;
   result?: unknown;
@@ -345,8 +345,8 @@ export function jobStatus(state: string | undefined): DebateStatus {
 }
 
 export interface UseDebateJobResult {
-  /** Raw tRPC query, for error handling and retry. */
-  query: ReturnType<typeof trpcReact.agents.debateStatus.useQuery>;
+  /** Raw REST query, for error handling and retry. */
+  query: ReturnType<typeof apiClient.agents.debateStatus.useQuery>;
   /** Job state as reported by the queue. */
   jobState: string | undefined;
   /** Presentation state for the page. */
@@ -359,7 +359,7 @@ export interface UseDebateJobResult {
 
 /** Polls a debate job and exposes the mapped `Debate` aggregate. */
 export function useDebateJob(jobId: string): UseDebateJobResult {
-  const query = trpcReact.agents.debateStatus.useQuery(
+  const query = apiClient.agents.debateStatus.useQuery(
     { jobId },
     {
       enabled: Boolean(jobId),

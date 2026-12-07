@@ -1,5 +1,5 @@
 // Shared fixed-window rate limiter used by both the Next.js route handlers
-// (app/api/**) and the Express backend (backend/src/middleware/rateLimit).
+// (app/api/**) and the FastAPI plugin backend (backend/src/middleware/rateLimit).
 //
 // Storage:
 //   - If REDIS_URL is set, counters are kept in Redis via INCR + EXPIRE so

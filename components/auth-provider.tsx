@@ -10,7 +10,7 @@ import {
 } from "react";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import { trpcReact } from "@/clients";
+import { apiClient } from "@/clients";
 import { getToken, setToken, clearToken } from "@/lib/auth";
 
 export interface AuthUser {
@@ -50,12 +50,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
   const [token, setTokenState] = useState<string | null>(null);
   const [tokenHydrated, setTokenHydrated] = useState(false);
-  const loginMut = trpcReact.auth.login.useMutation();
-  const signupMut = trpcReact.auth.signup.useMutation();
-  const registerMut = trpcReact.auth.register.useMutation();
-  const logoutMut = trpcReact.auth.logout.useMutation();
+  const loginMut = apiClient.auth.login.useMutation();
+  const signupMut = apiClient.auth.signup.useMutation();
+  const registerMut = apiClient.auth.register.useMutation();
+  const logoutMut = apiClient.auth.logout.useMutation();
 
-  const me = trpcReact.auth.me.useQuery(undefined, {
+  const me = apiClient.auth.me.useQuery(undefined, {
     enabled: !!token,
     retry: false,
   });
@@ -84,7 +84,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = useCallback(
     async (email: string, password: string) => {
       const res = await loginMut.mutateAsync({ email, password });
-      persist(res.token);
+      const data = res as { access_token?: string; token?: string };
+      persist(data.access_token ?? data.token ?? "");
     },
     [loginMut, persist],
   );
@@ -98,7 +99,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       orgSlug: string;
     }) => {
       const res = await signupMut.mutateAsync(input);
-      persist(res.token);
+      const data = res as { access_token?: string; token?: string };
+      persist(data.access_token ?? data.token ?? "");
     },
     [signupMut, persist],
   );
@@ -111,7 +113,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       orgSlug: string;
     }) => {
       const res = await registerMut.mutateAsync(input);
-      persist(res.token);
+      const data = res as { access_token?: string; token?: string };
+      persist(data.access_token ?? data.token ?? "");
     },
     [registerMut, persist],
   );

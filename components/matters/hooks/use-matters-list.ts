@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import type { Matter, MatterDeadline, MatterFilters, MatterSort, MatterStats, MatterTask } from "../types";
-import { trpcReact } from "@/clients";
+import { apiClient } from "@/clients";
 
 export interface UseMattersListOptions {
   filters?: MatterFilters;
@@ -35,7 +35,7 @@ export function useMattersList(options: UseMattersListOptions = {}): UseMattersL
   const status = filters?.status?.[0];
   const priority = filters?.priority?.[0];
 
-  const { data: mattersData, isLoading: mattersLoading, error: mattersError } = trpcReact.matters.list.useQuery({
+  const { data: mattersData, isLoading: mattersLoading, error: mattersError } = apiClient.matters.list.useQuery({
     status: status as any,
     matterType: filters?.practiceArea?.[0] as any,
     priority: priority as any,
@@ -44,9 +44,9 @@ export function useMattersList(options: UseMattersListOptions = {}): UseMattersL
     limit: 20,
   });
 
-  const { data: statsData, isLoading: statsLoading } = trpcReact.matters.stats.useQuery(undefined, { staleTime: 30_000 });
+  const { data: statsData, isLoading: statsLoading } = apiClient.matters.stats.useQuery(undefined, { staleTime: 30_000 });
 
-  const { data: attentionData, isLoading: attentionLoading } = trpcReact.matters.getAttentionRequired.useQuery(undefined, { staleTime: 30_000 });
+  const { data: attentionData, isLoading: attentionLoading } = apiClient.matters.getAttentionRequired.useQuery(undefined, { staleTime: 30_000 });
 
   React.useEffect(() => {
     if (mattersLoading) {

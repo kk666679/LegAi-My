@@ -53,7 +53,7 @@ v1.0 MVP Ready | Built on Next.js + pgVector + Ollama Swarm
 ## 5. Tech Stack (Battle-Tested)
 ```
 Frontend: Next.js 16 + ai-elements + shadcn/Tailwind
-Backend: tRPC + Prisma/pgVector (MY case RAG)
+Backend: REST + Prisma/pgVector (MY case RAG)
 AI: Ollama (llama3.1 + embed-large) + OpenClaw agents
 Workflow: BullMQ (12 legal workers: retrieval→orchestrator)
 Infra: Docker (Postgres/Redis/Ollama ready)

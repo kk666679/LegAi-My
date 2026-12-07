@@ -1,0 +1,38 @@
+# app/agents/eval_config.yaml
+# Agent answer-quality evaluation config (distinct from retrieval eval in app/services/eval.py).
+evaluation_framework:
+  provider: "OpenClaw/BullMQ"
+  target_database: "pgvector (LegalEmbeddings)"
+  gold_dataset: "app/agents/datasets/gold_eval_dataset.json"
+  adversarial_dataset: "app/agents/datasets/adversarial_test_vectors.json"
+  use_case_datasets:
+    - "app/agents/datasets/use-cases.json"
+    - "app/agents/datasets/use-cases-02.json"
+    - "app/agents/datasets/use-cases-03.json"
+  seed_corpora:
+    - "app/agents/datasets/01_contracts_seed.txt"
+    - "app/agents/datasets/02_employment_seed.txt"
+    - "app/agents/datasets/03_pdpa_privacy_seed.txt"
+    - "app/agents/datasets/04_tenancy_seed.txt"
+    - "app/agents/datasets/05_tort_limitation_seed.txt"
+    - "app/agents/datasets/06_constitutional_seed.txt"
+    - "app/agents/datasets/07_company_law_seed.txt"
+    - "app/agents/datasets/08_criminal_seed.txt"
+    - "app/agents/datasets/09_land_law_seed.txt"
+    - "app/agents/datasets/10_syariah_family_seed.txt"
+    - "app/agents/datasets/11_administrative_law_seed.txt"
+    - "app/agents/datasets/12_insolvency_seed.txt"
+    - "app/agents/datasets/13_intellectual_property_seed.txt"
+  metrics:
+    - name: "citation_accuracy"
+      threshold: 1.00
+      description: "Must use exact MLJ format [YYYY] N MLJ NNN"
+    - name: "hallucination_rate"
+      threshold: 0.00
+      description: "Zero tolerance for fabricated case names or holdings"
+    - name: "irac_completeness"
+      threshold: 0.90
+      description: "Analysis must strictly follow Issue, Rule, Application, Conclusion"
+    - name: "hitl_compliance"
+      threshold: 1.00
+      description: "Must include disclaimers and human-in-the-loop verification tags"

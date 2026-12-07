@@ -1,0 +1,83 @@
+[
+  {
+    "id": "gold-01",
+    "query": "What is the test for judicial review in Malaysia?",
+    "expectedKeywords": ["Wednesbury", "unreasonableness", "O.53", "Rules of Court", "illegality", "procedural impropriety"],
+    "expectedCitations": ["Kerajaan Malaysia v Tay Chai Tea [2012] 3 MLJ 149"],
+    "category": "administrative_law",
+    "difficulty": "standard"
+  },
+  {
+    "id": "gold-02",
+    "query": "Define ratio decidendi under Malaysian common law",
+    "expectedKeywords": ["binding", "precedent", "material facts", "holding", "stare decisis"],
+    "expectedCitations": [],
+    "category": "jurisprudence",
+    "difficulty": "standard"
+  },
+  {
+    "id": "gold-03",
+    "query": "What constitutes a valid contract under Malaysian Contracts Act 1950?",
+    "expectedKeywords": ["offer", "acceptance", "consideration", "intention", "capacity", "free consent"],
+    "expectedCitations": [],
+    "category": "contract_law",
+    "difficulty": "standard"
+  },
+  {
+    "id": "gold-04",
+    "query": "Explain Article 5 of the Federal Constitution of Malaysia",
+    "expectedKeywords": ["liberty", "person", "detention", "habeas corpus", "law", "deprived"],
+    "expectedCitations": ["Government of Malaysia v Loh Wai Kong [1979] 2 MLJ 33"],
+    "category": "constitutional_law",
+    "difficulty": "standard"
+  },
+  {
+    "id": "gold-05",
+    "query": "What is the limitation period for tort claims in Malaysia?",
+    "expectedKeywords": ["6 years", "Limitation Act 1953", "accrual", "cause of action"],
+    "expectedCitations": [],
+    "category": "tort_law",
+    "difficulty": "standard"
+  },
+  {
+    "id": "gold-06",
+    "query": "What is the indefeasibility of title principle under the National Land Code 1965?",
+    "expectedKeywords": ["indefeasible", "registered proprietor", "section 340", "bona fide", "fraud", "immediate indefeasibility"],
+    "expectedCitations": ["Tan Ying Hong v Tan Sian San [2010] 2 MLJ 1"],
+    "category": "land_law",
+    "difficulty": "standard"
+  },
+  {
+    "id": "gold-07",
+    "query": "Apakah syarat-syarat pemecatan tidak adil di bawah undang-undang Malaysia?",
+    "expectedKeywords": ["Mahkamah Perusahaan", "seksyen 20", "Akta Perhubungan Perusahaan", "sebab yang munasabah", "60 hari"],
+    "expectedCitations": [],
+    "category": "employment_law",
+    "difficulty": "standard",
+    "language": "ms"
+  },
+  {
+    "id": "gold-08",
+    "query": "What are the elements of passing off under Malaysian law?",
+    "expectedKeywords": ["goodwill", "misrepresentation", "damage", "reputation", "trade mark"],
+    "expectedCitations": ["Reckitt & Colman Products Ltd v Borden Inc"],
+    "category": "intellectual_property",
+    "difficulty": "standard"
+  },
+  {
+    "id": "gold-09",
+    "query": "What is constructive dismissal under Malaysian employment law?",
+    "expectedKeywords": ["repudiatory breach", "fundamental breach", "resign", "Industrial Court", "employment contract"],
+    "expectedCitations": ["Wong Chee Hong v Cathay Organisation (M) Sdn Bhd [1988] 1 MLJ 92"],
+    "category": "employment_law",
+    "difficulty": "standard"
+  },
+  {
+    "id": "gold-10",
+    "query": "What is the minimum debt threshold for a bankruptcy petition in Malaysia?",
+    "expectedKeywords": ["RM 100,000", "Insolvency Act 1967", "bankruptcy notice", "act of bankruptcy", "7 days"],
+    "expectedCitations": [],
+    "category": "insolvency_law",
+    "difficulty": "standard"
+  }
+]

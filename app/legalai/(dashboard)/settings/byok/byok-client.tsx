@@ -20,7 +20,7 @@ import {
 import { SettingsPage } from "../_components/settings-page";
 import { SettingsSection, SettingsRow } from "../_components/settings-section";
 import { toast } from "sonner";
-import { trpcReact } from "@/clients";
+import { apiClient } from "@/clients";
 
 const PROVIDER_OPTIONS = [
   { value: "ANTHROPIC", label: "Anthropic", keyPrefix: "sk-ant-", defaultModel: "claude-sonnet-4-5" },
@@ -34,11 +34,11 @@ const PROVIDER_OPTIONS = [
 ] as const;
 
 export function BYOKSettings() {
-  const { data: keys = [], isLoading, refetch } = trpcReact.provider.listKeys.useQuery(undefined, { staleTime: 10_000 });
-  const addKey = trpcReact.provider.addKey.useMutation();
-  const deleteKey = trpcReact.provider.deleteKey.useMutation();
-  const setActive = trpcReact.provider.setActive.useMutation();
-  const utils = trpcReact.useUtils();
+  const { data: keys = [], isLoading, refetch } = apiClient.provider.listKeys.useQuery(undefined, { staleTime: 10_000 });
+  const addKey = apiClient.provider.addKey.useMutation();
+  const deleteKey = apiClient.provider.deleteKey.useMutation();
+  const setActive = apiClient.provider.setActive.useMutation();
+  const utils = apiClient.useUtils();
 
   const [editing, setEditing] = React.useState<string | null>(null);
   const [revealed, setRevealed] = React.useState(false);

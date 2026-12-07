@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo, useState } from "react";
 import { keepPreviousData, useQueryClient } from "@tanstack/react-query";
-import { trpcReact } from "@/clients";
+import { apiClient } from "@/clients";
 import {
   DOC_COURTS,
   DOC_STATUSES,
@@ -12,7 +12,7 @@ import {
   type DocumentType,
 } from "@/lib/documents/constants";
 
-// Real documents data layer backed by the `documents` tRPC router.
+// Real documents data layer backed by the documents REST endpoints.
 // Every field exposed here comes from the database — this module never
 // synthesises documents, statuses or counts, so the UI can be trusted
 // to reflect what is actually stored (see AGENTS.md safety rule 1).
@@ -104,14 +104,14 @@ export function useDocumentLibrary(filters: DocumentFilters, pageSize = 25) {
   // One cursor per loaded page; index 0 is the first (cursorless) page.
   const [cursors, setCursors] = useState<string[]>([]);
 
-  const list = trpcReact.documents.list.useQuery(
+  const list = apiClient.documents.list.useQuery(
     toQueryInput(filters, pageSize, cursors[cursors.length - 1]),
     { placeholderData: keepPreviousData, staleTime: 30_000 },
   );
 
-  const stats = trpcReact.documents.stats.useQuery(undefined, { staleTime: 30_000 });
+  const stats = apiClient.documents.stats.useQuery(undefined, { staleTime: 30_000 });
 
-  const clients = trpcReact.clients.list.useQuery(
+  const clients = apiClient.clients.list.useQuery(
     { limit: 100 },
     { staleTime: 120_000 },
   );
@@ -186,14 +186,14 @@ export function useDocumentMutations(onDone?: () => void) {
     onDone?.();
   };
 
-  const archive = trpcReact.documents.archive.useMutation({ onSuccess: settle });
-  const remove = trpcReact.documents.delete.useMutation({ onSuccess: settle });
-  const duplicate = trpcReact.documents.duplicate.useMutation({ onSuccess: settle });
-  const submitForReview = trpcReact.documents.submitForReview.useMutation({
+  const archive = apiClient.documents.archive.useMutation({ onSuccess: settle });
+  const remove = apiClient.documents.delete.useMutation({ onSuccess: settle });
+  const duplicate = apiClient.documents.duplicate.useMutation({ onSuccess: settle });
+  const submitForReview = apiClient.documents.submitForReview.useMutation({
     onSuccess: settle,
   });
-  const approve = trpcReact.documents.approve.useMutation({ onSuccess: settle });
-  const create = trpcReact.documents.create.useMutation({ onSuccess: settle });
+  const approve = apiClient.documents.approve.useMutation({ onSuccess: settle });
+  const create = apiClient.documents.create.useMutation({ onSuccess: settle });
 
   return {
     archive: (id: string) => archive.mutateAsync({ id }),
@@ -210,7 +210,7 @@ export function useDocumentMutations(onDone?: () => void) {
 
 /** Single document, used by the detail route. */
 export function useDocument(id: string) {
-  const query = trpcReact.documents.getById.useQuery(id, {
+  const query = apiClient.documents.getById.useQuery(id, {
     enabled: !!id,
     retry: false,
   });

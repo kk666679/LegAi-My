@@ -18,8 +18,8 @@ flowchart TB
         UI["/legalai/* · /dashboard/*"]
     end
 
-    subgraph Backend["Express + tRPC (port 3001)"]
-        API["12 tRPC Routers · RBAC · Auth · Provenance"]
+    subgraph Backend["FastAPI (port 8000)"]
+        API["12 REST Routers · RBAC · Auth · Provenance"]
     end
 
     subgraph Queue["BullMQ / Redis"]
@@ -60,7 +60,7 @@ flowchart TB
         O2["mxbai-embed"]
     end
 
-    UI -->|tRPC| API
+    UI -->|REST| API
     API -->|BullMQ jobs| Queue
     Queue --> Workers
     Workers -->|Prisma| P
@@ -236,11 +236,11 @@ These skills are available as composable building blocks for custom agent workfl
 
 | Endpoint | Purpose |
 |----------|---------|
-| `http://localhost:3001/health` | Overall service health |
-| `http://localhost:3001/health/queue` | BullMQ queue status (active, waiting, failed counts) |
-| `http://localhost:3001/health/ollama` | Ollama connectivity |
-| `http://localhost:3001/metrics` | Prometheus metrics (response times, queue sizes, error rates) |
-| `http://localhost:3001/audit` | Immutable audit log viewer |
+| `http://localhost:8000/health` | Overall service health |
+| `http://localhost:8000/health/queue` | BullMQ queue status (active, waiting, failed counts) |
+| `http://localhost:8000/health/ollama` | Ollama connectivity |
+| `http://localhost:8000/metrics` | Prometheus metrics (response times, queue sizes, error rates) |
+| `http://localhost:8000/audit` | Immutable audit log viewer |
 
 ---
 
@@ -256,10 +256,10 @@ These skills are available as composable building blocks for custom agent workfl
 
 | Symptom | Fix |
 |---------|-----|
-| Queues stuck / not processing | `curl localhost:3001/health/queue` – check Redis connection; restart workers |
+| Queues stuck / not processing | `curl localhost:8000/health/queue` – check Redis connection; restart workers |
 | Ollama model missing | Run `ollama pull llama3.1 && ollama pull mxbai-embed-large` |
 | Slow first response | Model cold start – subsequent requests are faster |
-| tRPC 401 errors | Session expired – re‑authenticate |
+| REST 401 errors | Session expired – re‑authenticate |
 | HITL approval not appearing | Ensure user has `approve_agent_action` permission (admin/lawyer) |
 
 ---

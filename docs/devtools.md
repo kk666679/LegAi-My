@@ -45,7 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
-> `connectToServerBus: true` forwards `/api/events/stream` (SSE) events from the backend into the panel — required to see worker/job lifecycle and tool-call traces originating on the server side. Without it, only client-originated chat events appear.
+> The FastAPI plugin does not expose `/api/events/stream`; use `/health` and `/v1/agent-runs/:id` for server-side diagnostics.
 
 ---
 

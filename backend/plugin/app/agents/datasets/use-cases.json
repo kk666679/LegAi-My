@@ -1,0 +1,118 @@
+[
+  {
+    "id": "bm-uc1",
+    "title": "Penamatan pekerjaan tanpa notis yang mencukupi",
+    "scenario": "Seorang pekerja kilang telah bekerja selama 8 tahun dengan majikannya. Majikan menamatkan perkhidmatannya secara lisan tanpa notis bertulis dan tanpa membayar gaji sebagai ganti notis. Pekerja tidak diberikan sebarang sebab penamatan.",
+    "question": "Adakah penamatan ini sah di sisi undang-undang Malaysia? Apakah remedi yang tersedia untuk pekerja?",
+    "application_of_law": "Di bawah Akta Kerja 1955, seksyen 12, majikan dikehendaki memberi notis penamatan mengikut tempoh perkhidmatan pekerja. Bagi pekerja yang berkhidmat lebih dari 5 tahun, notis minimum ialah 4 minggu. Kegagalan memberi notis membolehkan pekerja menuntut gaji sebagai ganti notis. Pekerja juga boleh membuat aduan kepemecatan tidak adil ke Mahkamah Perusahaan di bawah seksyen 20 Akta Perhubungan Perusahaan 1967.",
+    "outcome": "Penamatan adalah tidak sah. Pekerja berhak mendapat gaji sebagai ganti notis dan boleh menuntut pemecatan tidak adil.",
+    "jurisdiction": "Malaysia",
+    "statute_ref": "Akta Kerja 1955, s 12; Akta Perhubungan Perusahaan 1967, s 20",
+    "language": "ms"
+  },
+  {
+    "id": "bm-uc2",
+    "title": "Kemungkiran kontrak perkhidmatan — tuntutan ganti rugi",
+    "scenario": "Sebuah syarikat IT telah menandatangani kontrak perkhidmatan dengan pembekal perisian selama 12 bulan. Pembekal gagal menyiapkan sistem dalam tempoh yang ditetapkan, menyebabkan syarikat mengalami kerugian perniagaan sebanyak RM 200,000.",
+    "question": "Bolehkah syarikat menuntut ganti rugi penuh termasuk kerugian tidak langsung?",
+    "application_of_law": "Di bawah Akta Kontrak 1950, seksyen 74, ganti rugi yang boleh dituntut adalah kerugian yang timbul secara semula jadi daripada kemungkiran atau yang diketahui oleh kedua-dua pihak semasa kontrak dibuat (prinsip Hadley v Baxendale). Kerugian tidak langsung atau jauh hanya boleh dituntut jika ia dalam pengetahuan pihak yang ingkar semasa kontrak dibuat.",
+    "outcome": "Syarikat boleh menuntut kerugian langsung. Kerugian tidak langsung bergantung kepada sama ada ia dalam pengetahuan pembekal semasa kontrak dibuat.",
+    "jurisdiction": "Malaysia",
+    "statute_ref": "Akta Kontrak 1950, s 74",
+    "source_case": "Hadley v Baxendale (1854) — diterima pakai di Malaysia",
+    "language": "ms"
+  },
+  {
+    "id": "bm-uc3",
+    "title": "Hak penyewa apabila tuan tanah enggan memulangkan deposit",
+    "scenario": "Seorang penyewa telah membayar deposit dua bulan sewa berjumlah RM 4,000. Selepas tamat tempoh sewaan, tuan tanah enggan memulangkan deposit dengan alasan kerosakan harta yang tidak dibuktikan.",
+    "question": "Apakah hak penyewa dan di mahkamah mana tuntutan ini perlu difailkan?",
+    "application_of_law": "Tiada Akta Sewaan Kediaman yang khusus di Malaysia. Hubungan tuan tanah-penyewa dikawal oleh Akta Kontrak 1950 dan terma perjanjian sewaan. Tuan tanah menanggung beban membuktikan kerosakan melebihi haus dan lusuh biasa. Tuntutan di bawah RM 100,000 boleh difailkan di Mahkamah Majistret.",
+    "outcome": "Penyewa berhak mendapat deposit dikembalikan jika tiada kerosakan yang dibuktikan. Tuntutan boleh difailkan di Mahkamah Majistret.",
+    "jurisdiction": "Malaysia",
+    "statute_ref": "Akta Kontrak 1950; Akta Mahkamah Rendah 1948",
+    "language": "ms"
+  },
+  {
+    "id": "bm-uc4",
+    "title": "Aduan PDPA — penggunaan data peribadi tanpa kebenaran",
+    "scenario": "Seorang pekerja mendapati bahawa majikannya telah berkongsi nombor IC dan maklumat gaji beliau kepada pihak ketiga tanpa mendapat kebenaran beliau terlebih dahulu.",
+    "question": "Adakah ini melanggar Akta Perlindungan Data Peribadi 2010? Apakah tindakan yang boleh diambil?",
+    "application_of_law": "Akta Perlindungan Data Peribadi 2010 (PDPA), seksyen 6, mensyaratkan kebenaran subjek data sebelum data peribadi diproses atau dikongsi. Perkongsian data tanpa kebenaran melanggar prinsip kebenaran dan had tujuan. Pekerja boleh membuat aduan kepada Pesuruhjaya Perlindungan Data Peribadi. Majikan boleh didenda sehingga RM 500,000 atau penjara sehingga 3 tahun.",
+    "outcome": "Majikan melanggar PDPA. Pekerja boleh membuat aduan rasmi kepada Pesuruhjaya PDPA.",
+    "jurisdiction": "Malaysia",
+    "statute_ref": "Akta Perlindungan Data Peribadi 2010, s 6, s 130",
+    "language": "ms"
+  },
+  {
+    "id": "bm-uc5",
+    "title": "Semakan kehakiman terhadap keputusan lesen perniagaan ditarik balik",
+    "scenario": "Sebuah syarikat makanan mendapati lesen perniagaannya telah ditarik balik oleh pihak berkuasa tempatan tanpa sebarang notis atau peluang untuk didengar.",
+    "question": "Bolehkah syarikat memohon semakan kehakiman? Apakah asas dan prosedurnya?",
+    "application_of_law": "Semakan kehakiman di bawah Aturan 53 Kaedah-Kaedah Mahkamah 2012 tersedia untuk mencabar keputusan badan awam. Penarikan balik lesen tanpa notis melanggar prinsip audi alteram partem (hak untuk didengar). Mahkamah boleh mengeluarkan certiorari untuk membatalkan keputusan dan mandamus untuk memaksa pihak berkuasa mempertimbangkan semula.",
+    "outcome": "Syarikat boleh memohon semakan kehakiman. Penarikan balik lesen tanpa pendengaran adalah tidak sah.",
+    "jurisdiction": "Malaysia",
+    "statute_ref": "Kaedah-Kaedah Mahkamah 2012, A.53; Akta Relief Spesifik 1950, s 44",
+    "language": "ms"
+  },
+  {
+    "id": "en-uc1",
+    "title": "Wrongful dismissal — constructive dismissal by salary reduction",
+    "scenario": "An employee earning RM 8,000 per month had her salary unilaterally reduced to RM 5,000 by her employer without consent. She resigned and claims constructive dismissal.",
+    "question": "Does the unilateral salary reduction constitute constructive dismissal under Malaysian law?",
+    "application_of_law": "Constructive dismissal occurs where the employer's conduct amounts to a repudiatory breach of the employment contract, entitling the employee to treat herself as dismissed. A unilateral reduction in salary is a fundamental breach of the employment contract. Under section 20 of the Industrial Relations Act 1967, the employee may refer the dismissal to the Industrial Court within 60 days of the last day of employment.",
+    "outcome": "The unilateral salary reduction constitutes constructive dismissal. The employee may refer the matter to the Industrial Court.",
+    "jurisdiction": "Malaysia",
+    "statute_ref": "Industrial Relations Act 1967, s 20; Employment Act 1955, s 69",
+    "source_case": "Wong Chee Hong v Cathay Organisation (M) Sdn Bhd [1988] 1 MLJ 92 (Supreme Court)",
+    "language": "en"
+  },
+  {
+    "id": "en-uc2",
+    "title": "Article 8 Federal Constitution — discrimination in private employment",
+    "scenario": "A female employee was passed over for promotion in favour of a less qualified male colleague. She alleges gender discrimination contrary to Article 8 of the Federal Constitution.",
+    "question": "Does Article 8 of the Federal Constitution apply to private employment relationships?",
+    "application_of_law": "Article 8(1) guarantees equality before the law and equal protection of the law. Article 8(2) prohibits discrimination on grounds of gender in any law or in the appointment to any office or employment under a public authority. The Federal Court in Beatrice AT Fernandez v Sistem Penerbangan Malaysia [2005] 3 MLJ 681 held that Article 8 does not apply to purely private employment contracts. However, the court may apply common law principles against unreasonable discrimination.",
+    "outcome": "Article 8 does not directly apply to private employment. The employee may pursue remedies under the Industrial Relations Act 1967 or common law.",
+    "jurisdiction": "Malaysia",
+    "statute_ref": "Federal Constitution, Art 8; Industrial Relations Act 1967, s 20",
+    "source_case": "Beatrice AT Fernandez v Sistem Penerbangan Malaysia [2005] 3 MLJ 681 (Federal Court)",
+    "language": "en"
+  },
+  {
+    "id": "en-uc3",
+    "title": "Indefeasibility of title — bona fide purchaser and forged transfer",
+    "scenario": "A fraudster forged the registered proprietor's signature on a memorandum of transfer and registered himself as proprietor. He sold the land to a bona fide purchaser for value. The original proprietor seeks to recover the land.",
+    "question": "Does the bona fide purchaser obtain indefeasible title under the National Land Code 1965?",
+    "application_of_law": "Malaysia applies immediate indefeasibility following Tan Ying Hong v Tan Sian San [2010] 2 MLJ 1 (Federal Court), which overruled Adorna Properties Sdn Bhd v Boonsom Boonyanit [2001] 1 MLJ 241. Under section 340(3) NLC, a bona fide purchaser for value without notice obtains indefeasible title upon registration notwithstanding the fraud of the immediate transferor.",
+    "outcome": "The bona fide purchaser obtains indefeasible title. The original proprietor's remedy is damages against the fraudster.",
+    "jurisdiction": "Malaysia",
+    "statute_ref": "National Land Code 1965, s 340",
+    "source_case": "Tan Ying Hong v Tan Sian San [2010] 2 MLJ 1 (Federal Court)",
+    "language": "en"
+  },
+  {
+    "id": "en-uc4",
+    "title": "Drug trafficking — rebuttal of statutory presumption",
+    "scenario": "The accused was found in possession of 600 grams of methamphetamine in his car. He claims he was unaware of the drugs, which were placed there by a friend without his knowledge.",
+    "question": "How does the accused rebut the statutory presumption of trafficking under the Dangerous Drugs Act 1952?",
+    "application_of_law": "Section 37A of the Dangerous Drugs Act 1952 raises a presumption of trafficking where the quantity exceeds the threshold in the Second Schedule. The accused must rebut the presumption on a balance of probabilities by establishing lack of knowledge or possession. The court applies the maximum evaluation standard at the close of the prosecution case: Balachandran v PP [2005] 2 MLJ 301.",
+    "outcome": "The accused must prove on a balance of probabilities that he had no knowledge of the drugs. Mere denial is insufficient without corroborating evidence.",
+    "jurisdiction": "Malaysia",
+    "statute_ref": "Dangerous Drugs Act 1952, s 37, s 37A, s 39B",
+    "source_case": "Balachandran v PP [2005] 2 MLJ 301 (Federal Court)",
+    "language": "en"
+  },
+  {
+    "id": "en-uc5",
+    "title": "Judicial review — Wednesbury unreasonableness",
+    "scenario": "A university student was expelled for posting a political opinion on social media. The university's disciplinary committee found the post violated university rules without giving the student an opportunity to be heard.",
+    "question": "On what grounds may the student challenge the expulsion by way of judicial review?",
+    "application_of_law": "The student may challenge the expulsion on grounds of: (1) procedural impropriety — failure to observe audi alteram partem; (2) illegality — if the university rules are inconsistent with the Federal Constitution or statute; (3) Wednesbury unreasonableness — if the decision is so unreasonable that no reasonable authority could have made it. Leave must be obtained under O.53 r.3 Rules of Court 2012 within 3 months.",
+    "outcome": "The student has strong grounds for judicial review based on procedural impropriety. The expulsion may be quashed by certiorari.",
+    "jurisdiction": "Malaysia",
+    "statute_ref": "Rules of Court 2012, O.53; Federal Constitution, Art 10",
+    "source_case": "Kerajaan Malaysia v Tay Chai Tea [2012] 3 MLJ 149 (Federal Court)",
+    "language": "en"
+  }
+]

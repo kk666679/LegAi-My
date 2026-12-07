@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { trpcReact } from "@/clients";
+import { apiClient } from "@/clients";
 import { DashboardShell } from "@/components/lawmate/DashboardShell";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -52,13 +52,13 @@ export default function MatterDetailPage() {
   const id = params.id as string;
   const [activeTab, setActiveTab] = React.useState("overview");
 
-  const matter = trpcReact.matters.getById.useQuery(id, { staleTime: 30_000 });
-  const timeline = trpcReact.matters.getTimeline.useQuery({ matterId: id }, { staleTime: 30_000 });
-  const alerts = trpcReact.matters.getAlerts.useQuery({ matterId: id, limit: 20 }, { staleTime: 30_000 });
-  const riskScores = trpcReact.matters.getRiskScores.useQuery({ matterId: id }, { staleTime: 30_000 });
-  const stats = trpcReact.matters.stats.useQuery(undefined, { staleTime: 60_000 });
+  const matter = apiClient.matters.getById.useQuery(id, { staleTime: 30_000 });
+  const timeline = apiClient.matters.getTimeline.useQuery({ matterId: id }, { staleTime: 30_000 });
+  const alerts = apiClient.matters.getAlerts.useQuery({ matterId: id, limit: 20 }, { staleTime: 30_000 });
+  const riskScores = apiClient.matters.getRiskScores.useQuery({ matterId: id }, { staleTime: 30_000 });
+  const stats = apiClient.matters.stats.useQuery(undefined, { staleTime: 60_000 });
 
-  const documents = trpcReact.documents.list.useQuery(
+  const documents = apiClient.documents.list.useQuery(
     { clientId: matter.data?.clientId, limit: 20 },
     { enabled: !!matter.data?.clientId, staleTime: 30_000 }
   );
@@ -109,7 +109,7 @@ export default function MatterDetailPage() {
 
   const handleStatusChange = async (status: string) => {
     try {
-      await trpcReact.matters.update.mutateAsync({ id, status: status as any });
+      await apiClient.matters.update.mutateAsync({ id, status: status as any });
       matter.refetch();
     } catch (err) {
       console.error("Failed to update matter:", err);
@@ -248,7 +248,7 @@ export default function MatterDetailPage() {
                 </CardHeader>
                 <CardContent>
                   {matter.data && (() => {
-                    const attention = trpcReact.matters.getAttentionRequired.useQuery(undefined);
+                    const attention = apiClient.matters.getAttentionRequired.useQuery(undefined);
                     if (attention.isLoading) return <Skeleton className="h-20 w-full" />;
                     if (!attention.data?.deadlineSoon.length) return <p className="text-sm text-muted-foreground">No imminent deadlines</p>;
                     return (

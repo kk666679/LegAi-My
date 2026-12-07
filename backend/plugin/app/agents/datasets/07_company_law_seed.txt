@@ -1,0 +1,56 @@
+# COMPANY LAW SEED DATASET (Malaysian)
+
+DOCUMENT TYPE: BRIEF
+
+Section: HELD:
+The company constitution constitutes a statutory contract between the company and its members under section 33 of the Companies Act 2016. Directors owe fiduciary duties to the company and must act in good faith in the best interests of the company.
+
+Section: Ratio:
+A director who causes the company to enter a transaction in which the director has a personal interest without disclosure commits a breach of fiduciary duty. The company may rescind the transaction and recover any profit made by the director.
+
+Section: FACTS:
+A director of a private company caused the company to enter a service contract with a firm in which the director held a 40% shareholding. The director did not disclose the interest to the board. The company suffered loss when the firm failed to perform.
+
+Section: ISSUES:
+(1) Whether the director breached fiduciary duties under the Companies Act 2016.
+(2) Whether the company may rescind the contract and recover the director's profit.
+(3) Whether minority shareholders may bring a derivative action.
+
+Section: DECISION:
+The director breached sections 213 and 218 of the Companies Act 2016 by failing to disclose a material interest. The company is entitled to rescind the contract. A derivative action under section 347 is available to minority shareholders where the company fails to act.
+
+---
+
+Company Law Brief (Sample)
+
+Citation: [2020] 6 MLJ 200 (Court of Appeal)
+Court: Court of Appeal Malaysia
+Area of Law: Company Law — Directors' Duties
+
+1. Applicable Statutes
+- Companies Act 2016, s 213: Duty to act in best interests of company
+- Companies Act 2016, s 218: Disclosure of material interest in contracts
+- Companies Act 2016, s 347: Statutory derivative action
+- Companies Act 2016, s 33: Constitution as statutory contract
+
+2. Directors' Duties
+2.1 Fiduciary duty: Act in good faith in the best interests of the company.
+2.2 Duty of care: Exercise reasonable care, skill, and diligence.
+2.3 Conflict of interest: Disclose material personal interests in transactions.
+2.4 No-profit rule: Account to the company for any unauthorised profit.
+
+3. Minority Shareholder Remedies
+3.1 Derivative action (s 347): Court leave required; applicant must be a member.
+3.2 Oppression remedy (s 346): Relief where affairs conducted in oppressive manner.
+3.3 Winding up (s 465): Just and equitable ground available.
+
+4. Key Authorities
+- Perdana Petroleum Berhad v Tengku Dato' Ibrahim Petra [2020] 3 MLJ 1 (Court of Appeal)
+- Eley v Positive Government Security Life Assurance Co Ltd [1876] 1 ExD 88 (persuasive)
+- Rayfield v Hands [1960] Ch 1 (persuasive in Malaysia)
+- Malayan Banking Ltd v Raffles Hotel Ltd [1966] 1 MLJ 206
+
+5. Relief Sought
+Rescission of the impugned contract; Account of profits; Damages; Injunction restraining further breach.
+
+Prepared: 2025-06-01

@@ -131,7 +131,7 @@ h2{font-size:11px;font-weight:400;color:#94a3b8;margin-top:4px;letter-spacing:1p
   <h2>Secure Legal AI Operating Platform &nbsp;|&nbsp; RAG + RBAC + BullMQ + Ollama + HITL + Immutable Audit</h2>
   <div style="margin-top:10px">
     <span class="badge badge-blue">Next.js 16</span>
-    <span class="badge badge-purple">tRPC + Express</span>
+    <span class="badge badge-purple">FastAPI</span>
     <span class="badge badge-green">PostgreSQL + pgVector</span>
     <span class="badge badge-amber">BullMQ + Redis</span>
     <span class="badge badge-red">12 AI Workers</span>
@@ -143,7 +143,7 @@ h2{font-size:11px;font-weight:400;color:#94a3b8;margin-top:4px;letter-spacing:1p
 
 <!-- LEGEND -->
 <div class="legend">
-  <div class="legend-item"><div class="legend-line" style="background:#3b82f6"></div> Data Flow (tRPC/SQL/Vector)</div>
+  <div class="legend-item"><div class="legend-line" style="background:#3b82f6"></div> Data Flow (REST/SQL/Vector)</div>
   <div class="legend-item"><div class="legend-line" style="background:#a855f7"></div> Control Flow (Auth/RBAC)</div>
   <div class="legend-item"><div class="legend-dashed-red"></div> Security Boundary</div>
   <div class="legend-item"><div class="legend-dashed"></div> Trust Boundary</div>
@@ -210,14 +210,14 @@ h2{font-size:11px;font-weight:400;color:#94a3b8;margin-top:4px;letter-spacing:1p
     <div class="box box-gray">Validation Messages</div>
     <div class="box box-gray">Permission Gates (UI only)</div>
     <div class="box box-gray">Session Expiry Handling</div>
-    <div class="box box-gray">tRPC React Query Client</div>
+    <div class="box box-gray">FastAPI REST Client Client</div>
   </div>
   <div class="note">⚠️ Frontend permission gates are UI convenience only. Backend enforces all permissions independently. HITL cannot be bypassed via frontend manipulation (HITL-003).</div>
 </div>
 
 <!-- LAYER 3: API -->
 <div class="layer l3">
-  <div class="layer-label">Layer 3 — Express + tRPC API Backend (Port 3001) — SERVER-SIDE SECURITY ENFORCEMENT</div>
+  <div class="layer-label">Layer 3 — FastAPI API Backend (Port 8000) — SERVER-SIDE SECURITY ENFORCEMENT</div>
   <div class="sec-boundary">
     <div class="sec-boundary-label">🔒 SECURITY ENFORCEMENT BOUNDARY — Cannot be bypassed by frontend</div>
     <div class="row">
@@ -233,7 +233,7 @@ h2{font-size:11px;font-weight:400;color:#94a3b8;margin-top:4px;letter-spacing:1p
       <div class="box box-purple">Audit Middleware<br><span class="small">AUDIT-001</span></div>
     </div>
     <div class="row" style="margin-top:8px">
-      <div class="box box-gray">12 tRPC Routers</div>
+      <div class="box box-gray">12 Agent Services</div>
       <div class="box box-gray">Pino Structured Logs</div>
       <div class="box box-gray">Prometheus /metrics</div>
       <div class="box box-gray">SSE Event Stream</div>
@@ -620,7 +620,7 @@ h2{font-size:11px;font-weight:400;color:#94a3b8;margin-top:4px;letter-spacing:1p
   <div class="flow-steps">
     <div class="flow-step">User</div><span class="arr arr-blue">→</span>
     <div class="flow-step">Frontend</div><span class="arr arr-blue">→</span>
-    <div class="flow-step">tRPC API</div><span class="arr arr-purple">→</span>
+    <div class="flow-step">FastAPI API</div><span class="arr arr-purple">→</span>
     <div class="flow-step">Authentication ✓</div><span class="arr arr-purple">→</span>
     <div class="flow-step">RBAC ✓</div><span class="arr arr-purple">→</span>
     <div class="flow-step">Tenant Check ✓</div><span class="arr arr-blue">→</span>
@@ -643,7 +643,7 @@ h2{font-size:11px;font-weight:400;color:#94a3b8;margin-top:4px;letter-spacing:1p
   <div class="flow-title">Flow 2 — Unauthorised Cross-Tenant Access (P0 Security)</div>
   <div class="flow-steps">
     <div class="flow-step">User Org-A</div><span class="arr arr-blue">→</span>
-    <div class="flow-step">tRPC API</div><span class="arr arr-purple">→</span>
+    <div class="flow-step">FastAPI API</div><span class="arr arr-purple">→</span>
     <div class="flow-step">Authentication ✓</div><span class="arr arr-purple">→</span>
     <div class="flow-step">Tenant Validation</div><span class="arr arr-red">→</span>
     <div class="flow-step flow-step-red">Resource = Org-B → MISMATCH</div><span class="arr arr-red">→</span>
@@ -758,7 +758,7 @@ h2{font-size:11px;font-weight:400;color:#94a3b8;margin-top:4px;letter-spacing:1p
     <div class="qa-box">
       <div class="qa-box-title">API Testing</div>
       <ul>
-        <li>All tRPC endpoints</li>
+        <li>All FastAPI v1 endpoints</li>
         <li>Valid/invalid inputs</li>
         <li>Boundary values</li>
         <li>Null/empty/missing params</li>

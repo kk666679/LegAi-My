@@ -12,7 +12,7 @@ import { useResearch } from "./use-research";
 import { DashboardMetrics } from "@/components/dashboard/DashboardMetrics";
 import { RecentActivityFeed } from "@/components/dashboard/RecentActivityFeed";
 import { SavedResearch } from "@/components/dashboard/SavedResearch";
-import { trpcReact } from "@/clients";
+import { apiClient } from "@/clients";
 import {
   toDashboardActivity,
   toDashboardMetrics,
@@ -50,7 +50,7 @@ export function ResearchHomePage() {
     includeSecondary: false,
   });
 
-  const retrieval = trpcReact.agents.retrieve.useMutation();
+  const retrieval = apiClient.agents.retrieve.useMutation();
   const { sessions, stats } = useResearch({ scope: "recent" });
   const metrics = React.useMemo(() => toDashboardMetrics(stats), [stats]);
   const savedItems = React.useMemo(() => toDashboardSavedItems(sessions), [sessions]);

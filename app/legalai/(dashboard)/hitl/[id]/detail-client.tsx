@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { trpcReact } from "@/clients";
+import { apiClient } from "@/clients";
 import { toast } from "sonner";
 import {
   HITLProvider,
@@ -21,7 +21,7 @@ import { Button } from "@/components/ui/button";
 
 export function HITLDetailClient({ id }: { id: string }) {
   const router = useRouter();
-  const { data, isLoading, error } = trpcReact.hitl.getById.useQuery(id);
+  const { data, isLoading, error } = apiClient.hitl.getById.useQuery(id);
   const request = React.useMemo<HITLRequest | null>(() => {
     if (!data) return null;
 
@@ -61,10 +61,10 @@ export function HITLDetailClient({ id }: { id: string }) {
     };
   }, [data]);
 
-  const utils = trpcReact.useUtils();
+  const utils = apiClient.useUtils();
 
-  const approveMut = trpcReact.hitl.approve.useMutation();
-  const rejectMut = trpcReact.hitl.reject.useMutation();
+  const approveMut = apiClient.hitl.approve.useMutation();
+  const rejectMut = apiClient.hitl.reject.useMutation();
 
   const handleDecide = async (kind: string, comments?: string) => {
     try {
@@ -85,18 +85,8 @@ export function HITLDetailClient({ id }: { id: string }) {
   };
 
   const handleFeedback = async (fb: { score: 1 | 2 | 3 | 4 | 5; category?: string; notes?: string }) => {
-    try {
-      // Backend REST endpoint for RLHF feedback — relayed via /api/feedback (port 3001)
-      await fetch('/api/feedback', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ traceId: id, rating: fb.score, comment: fb.notes ?? '' }),
-      });
-      toast.success('Feedback submitted');
-      await utils.hitl.getById.invalidate(id);
-    } catch {
-      toast.error('Failed to submit feedback');
-    }
+    void fb;
+    toast.error('Feedback submission is unavailable in the FastAPI plugin');
   };
 
   const user: HITLActor = { id: "u-1", name: "You" };

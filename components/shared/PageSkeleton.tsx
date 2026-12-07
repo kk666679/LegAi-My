@@ -2,7 +2,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
 /**
- * Skeleton placeholders shown while tRPC queries load.
+ * Skeleton placeholders shown while REST queries load.
  * Mirrors the shape of the real content to avoid layout shift.
  */
 

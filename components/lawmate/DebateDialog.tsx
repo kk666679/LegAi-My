@@ -17,7 +17,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Plus, Swords, Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { trpcReact } from "@/clients";
+import { apiClient } from "@/clients";
 
 interface DebateDialogProps {
   trigger?: React.ReactNode;
@@ -41,7 +41,7 @@ export function DebateDialog({
   const [problem, setProblem] = useState("");
   const [citations, setCitations] = useState("");
   const [rounds, setRounds] = useState(3);
-  const startDebate = trpcReact.debate.start.useMutation();
+  const startDebate = apiClient.debate.start.useMutation();
 
   const submit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();

@@ -4,10 +4,6 @@
 FROM node:22-slim AS builder
 WORKDIR /app
 
-# Build-time public var (inlined by Next.js — must be set here, not only at runtime)
-ARG NEXT_PUBLIC_TRPC_URL=http://localhost:3001/trpc
-ENV NEXT_PUBLIC_TRPC_URL=$NEXT_PUBLIC_TRPC_URL
-
 COPY package.json package-lock.json ./
 RUN npm ci
 

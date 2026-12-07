@@ -6,7 +6,7 @@ order: 2
 
 # LAW MATE — Frontend ↔ Backend Wiring
 
-Single-source-of-truth document for how the Next.js frontend, Express/tRPC backend, BullMQ workers, OpenClaw gateway, and external services connect.
+Single-source-of-truth document for how the Next.js frontend, FastAPI backend, BullMQ workers, OpenClaw gateway, and external services connect.
 
 For procedure-level APIs see [agent-api.md](agent-api.md). For tool catalogue see [tools.md](tools.md). For queue internals see [workers-queues.md](workers-queues.md).
 
@@ -17,11 +17,11 @@ For procedure-level APIs see [agent-api.md](agent-api.md). For tool catalogue se
 | Process | Entry | Port | Started by |
 |---------|-------|------|------------|
 | Frontend (Next.js) | `next dev` / `next start` | `3000` | `npm run dev:next` |
-| Backend (Express + tRPC) | `backend/src/server.ts` | `3001` | `npm run api:dev` |
+| Backend (FastAPI) | `backend/src/server.ts` | `8000` | `npm run api:dev` |
 | Workers (12× BullMQ) | `workers/*.js` | n/a (Redis) | `npm run workers:all` |
 | OpenClaw gateway | `openclaw agent` / `openclaw gateway` | `3002` | `npm run openclaw` |
 | Streaming chat route | `app/api/chat/route.ts` | `3000` | (served by Frontend) |
-| Backend tRPC bridge | `app/api/trpc/[trpc]/route.ts` | `3000` | (served by Frontend) |
+| Backend v1 bridge | `app/api/v1/[...path]/route.ts` | `3000` | (served by Frontend) |
 
 `npm run dev` runs Redis, all workers, the backend, and the frontend under `concurrently`.
 
@@ -29,28 +29,28 @@ For procedure-level APIs see [agent-api.md](agent-api.md). For tool catalogue se
 
 ## Request flow
 
-### 1. Browser → Next.js route → backend tRPC
+### 1. Browser → Next.js route → FastAPI
 
 ```
 Browser
   │  (HTTPS)
   ▼
 Next.js :3000
-  ├── app/api/trpc/[trpc]/route.ts   ← HTTP bridge
-  │     uses BACKEND_URL ?? TRPC_BACKEND_URL ?? http://localhost:3001
+  ├── app/api/v1/[...path]/route.ts   ← HTTP bridge
+  │     uses BACKEND_URL ?? http://localhost:8000
   ▼
-Express :3001  /trpc  (createExpressMiddleware)
+FastAPI :8000
   ▼
-backend/src/trpc/routers/_app.ts  (appRouter)
+backend/plugin/app/main.py
   ▼
-backend/src/trpc/routers/<domain>.ts  (agents, drafting, debate, ...)
+backend/plugin/app/services/* (matter, document, RAG, agent services)
   ▼
 Either:
    a) synchronous logic (e.g. embeddings), or
    b) backend/src/queues/index.ts → BullMQ → workers/*.js
 ```
 
-The browser talks to `app/api/trpc/...` (same origin). The route handler fans out to the backend at `:3001`. Domain routers sit in `backend/src/trpc/routers/` and may either return directly or enqueue a job.
+The browser talks to `/api/v1/...` (same origin). The catch-all route forwards the remaining path to FastAPI `/v1/...` on port `8000`.
 
 ### 2. Streaming chat (SSE)
 
@@ -61,14 +61,13 @@ Browser
 POST /api/chat  →  app/api/chat/route.ts
                      validates the request and relays the stream
   ▼
-Express :3001 /api/ai-chat
-                     uses @tanstack/ai + ollamaText adapter
-                     talks to Ollama
+FastAPI :8000 /v1/matters/{matterId}/rag/query
+                     uses the configured retrieval and model providers
   ▼
-SSE response back to browser
+JSON RAG response back to browser
 ```
 
-No tRPC or queue involvement — the Next.js route relays the backend SSE stream. See [ai-chat.md](ai-chat.md).
+No REST or queue involvement — the Next.js route relays the backend SSE stream. See [ai-chat.md](ai-chat.md).
 
 ### 3. OpenClaw gateway (Telegram / WhatsApp / HTTP)
 
@@ -83,7 +82,7 @@ OpenClaw (.openclaw/index.js)
   ▼
 Either:
    a) direct Ollama call (read-only tools), or
-   b) HTTP call to backend :3001/trpc → queue → worker
+   b) HTTP call to backend :8000/REST → queue → worker
 ```
 
 OpenClaw does **not** start workers itself. Workers must be running (`npm run workers:all`) for queue-backed tools to succeed.
@@ -94,8 +93,8 @@ OpenClaw does **not** start workers itself. Workers must be running (`npm run wo
 
 The frontend imports backend types directly to keep inputs/outputs in sync:
 
-- `clients.ts` (repo root) — `createTRPCReact<AppRouter>()` + `inferRouterInputs`/`inferRouterOutputs` aliases.
-- Type source: `backend/src/trpc/routers/_app.ts`.
+- `clients.ts` (repo root) — maps supported frontend operations to FastAPI `/v1` routes.
+- Route source: `backend/plugin/app/main.py`.
 
 > **Do not** create a parallel router in `app/` or `server/`. A previous shadow scaffold was removed.
 
@@ -105,9 +104,7 @@ The frontend imports backend types directly to keep inputs/outputs in sync:
 
 | Var | Frontend read? | Backend read? | Notes |
 |-----|----------------|----------------|-------|
-| `NEXT_PUBLIC_TRPC_URL` | yes (build-time) | no | Browser-facing tRPC URL; defaults to same-origin `/api/trpc` |
-| `BACKEND_URL` | server-side only | no | Preferred Express origin for Next.js API relays; defaults to `http://localhost:3001` |
-| `TRPC_BACKEND_URL` | server-side only | no | Alternate backend URL; a trailing `/trpc` is removed before use |
+| `BACKEND_URL` | server-side only | no | Preferred FastAPI origin for Next.js API relays; defaults to `http://localhost:8000` |
 | `OLLAMA_URL` | no | yes | Read by backend services that connect to Ollama |
 | `LLM_MODEL` / `LLM_MODEL_FALLBACK` | no | yes | Backend model configuration |
 | `DATABASE_URL` | no | yes | Postgres + pgVector |
@@ -120,9 +117,9 @@ Full list and defaults: [environment-variables.md](environment-variables.md).
 
 ## Auth + session
 
-- The frontend `AuthProvider` calls the tRPC `auth.login`, `auth.signup`, `auth.register`, `auth.me`, and `auth.logout` procedures.
-- The frontend stores the returned session token and includes it on subsequent tRPC requests.
-- The Next.js tRPC relay forwards the token; `backend/src/trpc/context.ts` validates it and attaches the user to the request context.
+- The frontend `AuthProvider` calls the REST `auth.login`, `auth.signup`, `auth.register`, `auth.me`, and `auth.logout` procedures.
+- The frontend stores the returned session token and includes it on subsequent REST requests.
+- The Next.js REST relay forwards the token to FastAPI, whose `current_user` dependency validates it.
 - Protected procedures use `protectedProcedure`; role- and permission-scoped operations use the corresponding backend guards.
 
 ---
@@ -135,13 +132,13 @@ Full list and defaults: [environment-variables.md](environment-variables.md).
 
 ## Event bus
 
-`backend/src/lib/events/bus.ts` creates a single Redis pub/sub pair. Workers publish lifecycle events; `/api/events/stream` SSE endpoint relays them to subscribed browsers. The TanStack Devtools panel consumes this stream (see [devtools.md](devtools.md)).
+The FastAPI plugin exposes health and agent-run status endpoints. Event streaming is not implemented in `backend/plugin/app/main.py`.
 
 ---
 
 ## Sandbox
 
-`workers/legal-sandbox.js` runs untrusted tool code in an isolated container/pod, started by `backend/src/trpc/routers/sandbox.ts`. The `legal-sandbox` queue has its own concurrency (2) — see [workers-queues.md](workers-queues.md).
+`workers/legal-sandbox.js` runs untrusted tool code in an isolated container/pod, started by ` backend/plugin/app/sandbox.ts`. The `legal-sandbox` queue has its own concurrency (2) — see [workers-queues.md](workers-queues.md).
 
 ---
 
@@ -149,8 +146,7 @@ Full list and defaults: [environment-variables.md](environment-variables.md).
 
 | Symptom | Likely cause | Fix |
 |---------|--------------|-----|
-| Browser tRPC 404s | `NEXT_PUBLIC_TRPC_URL` wrong at build time | Rebuild frontend after changing the URL |
-| Backend tRPC works, browser doesn't | Route handler missing | Verify `app/api/trpc/[trpc]/route.ts` exists |
+| Backend REST works, browser doesn't | Route handler missing | Verify `app/api/api/[REST]/route.ts` exists |
 | `app/api/chat` returns 500 | `OLLAMA_URL` unreachable from frontend container | Set `OLLAMA_URL=http://ollama:11434` in `docker-compose.prod.yml` |
 | OpenClaw tool call hangs | Workers not running | `npm run workers:all` |
 | `Type 'IntersectionError'` in IDE | A backend router has a `never` type | Inspect the offending procedure's input/output Zod schema |

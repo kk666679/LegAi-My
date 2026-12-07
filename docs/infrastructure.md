@@ -17,7 +17,7 @@ Two Fly apps are configured:
 | App | Config | Image | Purpose |
 |-----|--------|-------|---------|
 | Frontend | `fly.toml` | Built from repo root (`Dockerfile`) | Next.js app + edge |
-| Backend | `fly.backend.toml` | Built from `Dockerfile.backend` | Express + tRPC + workers |
+| Backend | `fly.backend.toml` | Built from `Dockerfile.backend` | FastAPI + workers |
 
 ### Deploy
 
@@ -53,7 +53,7 @@ See [environment-variables.md](environment-variables.md) for the full key list a
 `Caddyfile` at the repo root configures the local reverse proxy:
 
 - Terminates TLS for `localhost` (dev) and any configured domain (prod)
-- Routes `/trpc/*` and `/api/*` to the backend (`:3001`)
+- Routes `/api/*` and `/api/*` to the backend (`:8000`)
 - Routes everything else to the frontend (`:3000`)
 - Optional `reverse_proxy /sandbox/*` to the `legal-sandbox` worker container
 

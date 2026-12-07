@@ -21,7 +21,7 @@ const connection = { host: process.env.REDIS_HOST || 'localhost', port: parseInt
 
 const ETHICS_DISCLAIMER = `\n\n---\n⚠️ ETHICS NOTICE: This document is AI-generated and requires review, approval, and signature by a qualified Malaysian lawyer before use in any legal proceeding. It does not constitute legal advice.`
 
-// Map tRPC docType enum → template registry ID
+// Map REST docType enum → template registry ID
 const DOC_TYPE_TO_TEMPLATE_ID = {
   STATEMENT_OF_CLAIM:  'statement_of_claim',
   DEFENCE:             'defence',

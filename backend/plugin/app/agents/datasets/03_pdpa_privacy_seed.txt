@@ -1,0 +1,42 @@
+# PDPA / PRIVACY SEED DATASET
+
+DOCUMENT TYPE: MEMORANDUM
+
+Section: HELD:
+Personal Data Protection obligations include notice, purpose limitation, and appropriate security safeguards.
+
+Section: Ratio:
+Processing personal data requires consent or a relevant legal basis and must respect purposes disclosed to data subjects.
+
+Section: FACTS:
+A company collects personal data for onboarding, HR administration, and service delivery.
+
+Section: ISSUES:
+Whether processing without adequate notice violates PDPA principles.
+
+Section: DECISION:
+Where personal data is collected for defined purposes, transparency and security safeguards are required.
+
+---
+
+PDPA Compliance Memo (Sample)
+
+1. Scope
+This memo applies to personal data processed for employment onboarding and service provision.
+
+2. Notice
+2.1 Data users must provide notice of purposes to individuals when collecting personal data.
+2.2 Purpose limitation applies to HR and service-related uses.
+
+3. Security
+Appropriate safeguards shall be applied to prevent unauthorized access, disclosure, or loss.
+
+4. Access and Correction
+Individuals may request access to and correction of their personal data where applicable.
+
+5. Transfer
+Any transfer outside Malaysia must be assessed under PDPA requirements and contract safeguards.
+
+Last reviewed: 2025-03-01
+
+

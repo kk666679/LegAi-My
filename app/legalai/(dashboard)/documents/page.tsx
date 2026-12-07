@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Plus, Upload, Filter, X, FileText, Search, BookTemplate, Sparkles, Star, Share2, Library, Archive, Trash2, History } from "lucide-react";
-import { trpcReact } from "@/clients";
+import { apiClient } from "@/clients";
 import { DashboardShell } from "@/components/lawmate/DashboardShell";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -59,8 +59,8 @@ export default function DocumentsPage() {
     cursor: getParam("cursor") ?? undefined,
   };
 
-  const { data, isLoading, isError, error, refetch } = trpcReact.documents.list.useQuery(filters);
-  const stats = trpcReact.documents.stats.useQuery(undefined, { staleTime: 30_000 });
+  const { data, isLoading, isError, error, refetch } = apiClient.documents.list.useQuery(filters);
+  const stats = apiClient.documents.stats.useQuery(undefined, { staleTime: 30_000 });
 
   const documents = data?.documents ?? [];
   const nextCursor = data?.nextCursor;

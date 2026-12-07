@@ -25,7 +25,7 @@ import {
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Plus, Briefcase, Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { trpcReact } from "@/clients";
+import { apiClient } from "@/clients";
 
 const MATTER_TYPES = [
   { value: "LITIGATION", label: "Litigation" },
@@ -78,12 +78,12 @@ export function CreateMatterDialog({
     "medium",
   );
   const [description, setDescription] = useState("");
-  const clientsQuery = trpcReact.clients.list.useQuery(
+  const clientsQuery = apiClient.clients.list.useQuery(
     { search: clientSearch || undefined, limit: 25 },
     { enabled: open, retry: false },
   );
-  const createMatter = trpcReact.matters.create.useMutation();
-  const utils = trpcReact.useUtils();
+  const createMatter = apiClient.matters.create.useMutation();
+  const utils = apiClient.useUtils();
 
   const submit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();

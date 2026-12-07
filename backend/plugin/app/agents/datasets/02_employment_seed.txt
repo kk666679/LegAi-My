@@ -1,0 +1,47 @@
+# EMPLOYMENT SEED DATASET (Malaysian)
+
+DOCUMENT TYPE: LETTER
+
+Section: HELD: 
+An employment relationship includes implied duties of good faith, confidentiality, and compliance with lawful policies.
+
+Section: Ratio:
+Employment terms on confidentiality and termination notice are enforceable when reasonably necessary to protect legitimate business interests.
+
+Section: FACTS:
+The Employee is employed by an employer in Johor Bahru and has access to company confidential information.
+
+Section: ISSUES:
+(1) Whether confidentiality obligations survive termination.
+(2) Whether notice of resignation is sufficient.
+
+Section: DECISION:
+Confidentiality survives termination for a defined period. Resignation requires notice as set out in the contract.
+
+---
+
+Employment Letter (Sample)
+
+1. Position and Duties
+The Employee shall perform duties as assigned, acting in good faith and with due skill and care.
+
+2. Confidentiality
+2.1 Confidential Information.
+All non-public information relating to clients, strategies, pricing, and operational procedures.
+2.2 Non-Disclosure.
+The Employee shall not disclose Confidential Information to any person without written consent.
+2.3 Survival.
+The confidentiality obligations shall survive termination for 24 months.
+
+3. Resignation and Notice
+3.1 Notice Period.
+The Employee may resign by giving at least one (1) month written notice.
+3.2 Acceptance.
+Resignation is effective upon expiry of the notice period unless the Employer agrees otherwise in writing.
+
+4. Governing Jurisdiction
+The agreement shall be governed by laws of Malaysia. Any dispute shall be brought before the courts with jurisdiction over Johor Bahru.
+
+Signed: 10 Feb 2025
+
+

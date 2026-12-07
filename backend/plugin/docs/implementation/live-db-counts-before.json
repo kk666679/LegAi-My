@@ -1,0 +1,32 @@
+{
+  "captured_at": "2026-11-29T00:00:00Z",
+  "note": "Read-only live managed PostgreSQL counts after dataset seeding. public schema remains Prisma-owned; legal_platform is additive coexistence.",
+  "public._prisma_migrations": 1,
+  "public.organisations": 0,
+  "public.users": 0,
+  "public.clients": 0,
+  "public.matters": 0,
+  "public.legal_documents": 0,
+  "public.vector_docs": 0,
+  "public.audit_logs": 0,
+  "legal_platform.organizations": 1,
+  "legal_platform.users": 1,
+  "legal_platform.clients": 1,
+  "legal_platform.matters": 1,
+  "legal_platform.legal_document": 37,
+  "legal_platform.legal_chunk": 85,
+  "legal_platform.legal_chunk_with_embedding": 0,
+  "legal_platform.agent_runs": 0,
+  "legal_platform.audit_events": 0,
+  "legal_platform.tables": 17,
+  "alembic_version": "0005_approvals_rbac",
+  "extensions": [
+    "pg_trgm 1.6",
+    "pgcrypto 1.3",
+    "plpgsql 1.0",
+    "prisma_postgres 0.3.0",
+    "vector 0.8.1"
+  ],
+  "ai_extension_available": false,
+  "vectorscale_extension_available": false
+}

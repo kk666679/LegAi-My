@@ -41,10 +41,8 @@ cp .env.example .env
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `PORT` | `3001` | Backend HTTP port |
+| `PORT` | `8000` | Backend HTTP port |
 | `LOG_LEVEL` | `info` | Pino log level: `trace` / `debug` / `info` / `warn` / `error` |
-| `NEXT_PUBLIC_TRPC_URL` | `http://localhost:3001/trpc` | tRPC base URL used by the frontend (must be `NEXT_PUBLIC_` prefixed to reach the browser bundle) |
-| `TRPC_BACKEND_URL` | `http://localhost:3001/trpc` | Server-side tRPC URL used by Next.js route handlers; falls back to `NEXT_PUBLIC_TRPC_URL` |
 | `CONFIDENCE_THRESHOLD` | `0.6` | Minimum retrieval confidence score to include a case |
 | `ALERT_DELAY_HOURS` | `4` | Deduplication window for `legal_monitor` alerts |
 | `REDIS_URL` | `redis://localhost:6379` | Full Redis URL (alternative to `REDIS_HOST` + `REDIS_PORT`) |

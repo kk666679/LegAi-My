@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Plus, Upload, Filter, X, FileCheck, Search, Users, Calendar, ScrollText, BookOpen, FileText, ShieldAlert, BarChart3 } from "lucide-react";
-import { trpcReact } from "@/clients";
+import { apiClient } from "@/clients";
 import { DashboardShell } from "@/components/lawmate/DashboardShell";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -70,9 +70,9 @@ export default function ContractsPage() {
     cursor: getParam("cursor") ?? undefined,
   };
 
-  const { data, isLoading, isError, error, refetch } = trpcReact.contracts.list.useQuery(filters);
-  const stats = trpcReact.contracts.stats.useQuery(undefined, { staleTime: 30_000 });
-  const expiring = trpcReact.contracts.getExpiringContracts.useQuery({ withinDays: 90 }, { staleTime: 60_000 });
+  const { data, isLoading, isError, error, refetch } = apiClient.contracts.list.useQuery(filters);
+  const stats = apiClient.contracts.stats.useQuery(undefined, { staleTime: 30_000 });
+  const expiring = apiClient.contracts.getExpiringContracts.useQuery({ withinDays: 90 }, { staleTime: 60_000 });
 
   const contracts: ContractRow[] = data?.contracts ?? [];
   const nextCursor = data?.nextCursor;
@@ -106,7 +106,7 @@ export default function ContractsPage() {
 
   const handleCreateContract = async (data: { clientId?: string; matterId?: string; title: string; contractType: string; counterparty?: string; value?: number; currency?: string; effectiveDate?: string; expiryDate?: string; autoRenew?: boolean; renewalNoticeDays?: number; content?: string }) => {
     try {
-      await trpcReact.contracts.create.mutateAsync(data);
+      await apiClient.contracts.create.mutateAsync(data);
       refetch();
       setCreateOpen(false);
     } catch (err) {

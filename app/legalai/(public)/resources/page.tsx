@@ -86,7 +86,7 @@ export default function ResourcesPage() {
             {[
               { title: 'Environment Variables', href: '/resources/documentation' },
               { title: 'Deployment Guide', href: '/resources/documentation' },
-              { title: 'tRPC API Reference', href: '/resources/documentation' },
+              { title: 'REST API Reference', href: '/resources/documentation' },
               { title: 'Worker Architecture', href: '/resources/documentation' },
               { title: 'OpenClaw Skills', href: '/resources/documentation' },
               { title: 'PDPA Compliance', href: '/resources/documentation' },

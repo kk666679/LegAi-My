@@ -1,0 +1,59 @@
+# SYARIAH FAMILY LAW SEED DATASET (Malaysian)
+
+DOCUMENT TYPE: MEMORANDUM
+
+Section: HELD:
+Syariah courts in Malaysia have exclusive jurisdiction over personal and family law matters involving Muslims. The Islamic Family Law (Federal Territories) Act 1984 (IFLA) governs marriage, divorce, maintenance, and custody for Muslims in the Federal Territories.
+
+Section: Ratio:
+A Muslim husband may pronounce talaq (divorce) but must register the divorce with the Syariah court within 7 days. An unregistered talaq is still valid Islamically but the husband commits an offence under section 124 IFLA. The court may order nafkah iddah (maintenance during waiting period) and mutaah (consolatory gift).
+
+Section: FACTS:
+A Muslim husband pronounced one talaq on his wife outside court. He failed to register the divorce within 7 days. The wife applies to the Syariah High Court for confirmation of the divorce, nafkah iddah, mutaah, and custody of the two minor children.
+
+Section: ISSUES:
+(1) Whether the unregistered talaq is valid and effective.
+(2) What maintenance (nafkah) the wife is entitled to during the iddah period.
+(3) How custody (hadhanah) of minor children is determined.
+(4) Whether the husband's failure to register constitutes an offence.
+
+Section: DECISION:
+The talaq is valid upon pronouncement. The husband is liable for nafkah iddah for three menstrual cycles (iddah period). Mutaah is awarded at the court's discretion based on the husband's means. Custody of children below 7 years is presumptively with the mother (hadhanah) subject to the welfare principle. The husband is guilty of an offence under section 124 IFLA for failing to register.
+
+---
+
+Syariah Family Law Memorandum (Sample)
+
+Jurisdiction: Mahkamah Tinggi Syariah Wilayah Persekutuan Kuala Lumpur
+Area of Law: Syariah Family Law — Divorce, Maintenance, Custody
+
+1. Applicable Legislation
+- Islamic Family Law (Federal Territories) Act 1984 (IFLA)
+- IFLA s 47: Divorce by talaq — registration requirement
+- IFLA s 57: Nafkah iddah — maintenance during waiting period
+- IFLA s 58: Mutaah — consolatory gift
+- IFLA s 82–86: Hadhanah — custody of children
+- IFLA s 124: Offence for failure to register divorce
+- Syariah Court Evidence (Federal Territories) Act 1997
+
+2. Types of Divorce (Talaq)
+2.1 Talaq raj'i: Revocable divorce — husband may revoke during iddah.
+2.2 Talaq ba'in sughra: Irrevocable minor divorce — parties may remarry with new contract.
+2.3 Talaq ba'in kubra: Three talaqs — parties cannot remarry unless wife marries another and is divorced.
+2.4 Fasakh: Judicial dissolution at wife's application on specified grounds (s 52 IFLA).
+2.5 Khul': Divorce by redemption — wife pays consideration to husband.
+
+3. Maintenance (Nafkah)
+3.1 Nafkah iddah: Payable for three menstrual cycles or three months.
+3.2 Nafkah anak: Child maintenance — father's primary obligation regardless of custody.
+3.3 Quantum: Based on husband's income, wife's needs, and standard of living during marriage.
+
+4. Custody (Hadhanah)
+4.1 Children below 7 (boys) / below 9 (girls): Presumptive custody with mother.
+4.2 Welfare principle: Best interests of the child paramount.
+4.3 Access: Non-custodial parent entitled to reasonable access.
+
+5. Note on Civil Court Jurisdiction
+Civil courts have no jurisdiction over Syariah matters involving Muslims: Article 121(1A) Federal Constitution. Parties must proceed in the Syariah court of the relevant State or Federal Territory.
+
+Last reviewed: 2025-06-01

@@ -148,7 +148,7 @@ export default function PlatformPage() {
               <h3 className="font-semibold text-foreground mb-2">Frontend</h3>
               <ul className="space-y-1.5 text-sm text-muted-foreground">
                 <li className="flex items-center gap-2"><CheckCircle2 className="size-3.5 text-emerald-500" /> Next.js 16 + React 19</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="size-3.5 text-emerald-500" /> TanStack Query + tRPC</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="size-3.5 text-emerald-500" /> TanStack Query + REST</li>
                 <li className="flex items-center gap-2"><CheckCircle2 className="size-3.5 text-emerald-500" /> Tailwind CSS 4 + Radix UI</li>
                 <li className="flex items-center gap-2"><CheckCircle2 className="size-3.5 text-emerald-500" /> Framer Motion</li>
               </ul>
@@ -156,7 +156,7 @@ export default function PlatformPage() {
             <div>
               <h3 className="font-semibold text-foreground mb-2">Backend</h3>
               <ul className="space-y-1.5 text-sm text-muted-foreground">
-                <li className="flex items-center gap-2"><CheckCircle2 className="size-3.5 text-emerald-500" /> Express 5 + tRPC 11</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="size-3.5 text-emerald-500" /> FastAPI + REST 11</li>
                 <li className="flex items-center gap-2"><CheckCircle2 className="size-3.5 text-emerald-500" /> Prisma 7 + PostgreSQL</li>
                 <li className="flex items-center gap-2"><CheckCircle2 className="size-3.5 text-emerald-500" /> pgVector (1536-dim)</li>
                 <li className="flex items-center gap-2"><CheckCircle2 className="size-3.5 text-emerald-500" /> Redis + BullMQ</li>
