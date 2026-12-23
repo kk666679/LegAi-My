@@ -6,7 +6,7 @@ import { LayoutGrid, List, Rows3 } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { HITLRequest, HITLViewMode } from "../types";
 import { HITLRequestCard } from "../item/hitl-request-card";
-import { HITLRequestRow } from "../item/hitl-requset-row";
+import { HITLRequestRow } from "../item/hitl-request-row";
 import { HITLEmpty } from "../status/hitl-empty";
 import { HITLLoading } from "../status/hitl-loading";
 

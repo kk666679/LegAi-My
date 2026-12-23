@@ -97,8 +97,12 @@ def parse_skill_file(file_path: Path) -> Skill | None:
 class SkillRegistry:
     """Registry for loading and managing legal skills from .SKILL.md files."""
 
-    def __init__(self, skills_root: str | Path = "app/agents/skills"):
-        self.skills_root = Path(skills_root)
+    def __init__(self, skills_root: str | Path | None = None):
+        self.skills_root = (
+            Path(skills_root)
+            if skills_root is not None
+            else Path(__file__).resolve().parent / "skills"
+        )
         self._skills: dict[str, Skill] = {}
         self._by_category: dict[str, list[Skill]] = {
             "master": [],

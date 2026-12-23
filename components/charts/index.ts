@@ -1,4 +1,4 @@
-// components/matters/charts/index.ts
+// components/charts/index.ts
 
 // primitives
 export * from "./primitives";
@@ -43,6 +43,8 @@ export { RealizationRateChart } from "./operational/realization-rate-chart";
 // dashboards
 export { MattersAnalyticsDashboard } from "./dashboards/matters-analytics-dashboard";
 export { BillingAnalyticsDashboard } from "./dashboards/billing-analytics-dashboard";
+
+export { AIChartContainer } from "./aichart-container";
 
 // utils
 export {

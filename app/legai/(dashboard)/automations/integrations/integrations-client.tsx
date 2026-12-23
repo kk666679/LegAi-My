@@ -3,7 +3,7 @@ import * as React from "react";
 import { IntegrationGrid, type Integration } from "@/components/automation";
 import { toast } from "sonner";
 
-const MOCK: Integration[] = [
+const INITIAL: Integration[] = [
   { id: "slack", name: "Slack", description: "Notify channels and request approvals.", category: "communication", connected: false },
   { id: "gmail", name: "Gmail", description: "Send and read email.", category: "communication", connected: false },
   { id: "gdrive", name: "Google Drive", description: "Store and read documents.", category: "storage", connected: false },
@@ -14,18 +14,26 @@ const MOCK: Integration[] = [
 ];
 
 export function IntegrationsPage() {
+  const [items, setItems] = React.useState<Integration[]>(INITIAL);
+
   return (
     <div className="flex h-full flex-col">
       <header className="border-b border-border/60 px-4 py-3">
         <h1 className="text-lg font-semibold">Integrations</h1>
         <p className="text-xs text-muted-foreground">Connect services your workflows can use as steps.</p>
       </header>
-      <div className="p-4">
+      <div className="p-4 lg:p-6">
         <IntegrationGrid
-          integrations={MOCK}
-          onConnect={(i) => toast.success(`Connect ${i.name}`)}
-          onDisconnect={(i) => toast.success(`Disconnect ${i.name}`)}
-          onConfigure={(i) => toast.message(`Configure ${i.name}`)}
+          integrations={items}
+          onConnect={(i) => {
+            setItems((prev) => prev.map((x) => (x.id === i.id ? { ...x, connected: true } : x)));
+            toast.success(`${i.name} connected`);
+          }}
+          onDisconnect={(i) => {
+            setItems((prev) => prev.map((x) => (x.id === i.id ? { ...x, connected: false } : x)));
+            toast.message(`${i.name} disconnected`);
+          }}
+          onConfigure={(i) => toast.message(`Configure ${i.name} (not wired yet)`)}
         />
       </div>
     </div>

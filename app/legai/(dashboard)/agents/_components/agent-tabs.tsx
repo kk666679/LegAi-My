@@ -1,6 +1,8 @@
 "use client";
 // app/legai/agents/_components/agent-tabs.tsx
 import * as React from "react";
+import { Activity, Clock, CircleDollarSign, BarChart3 } from "lucide-react";
+import { ChartCard, KpiCard } from "@/components/charts";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
@@ -40,26 +42,54 @@ export function AgentMetricsTab({ id }: { id: string }) {
   const agent = agents.find((a) => a.id === id);
   if (!agent) return null;
   return (
-    <div className="mx-auto max-w-4xl space-y-4 p-4">
+    <div className="mx-auto max-w-5xl space-y-4 p-4">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <MetricCard label="Success (7d)" value={agent.successRate7d != null ? `${(agent.successRate7d * 100).toFixed(1)}%` : "—"} />
-        <MetricCard label="Avg duration" value={agent.avgDurationMs != null ? `${(agent.avgDurationMs / 1000).toFixed(1)}s` : "—"} />
-        <MetricCard label="Max concurrency" value={String(agent.maxConcurrency ?? "—")} />
-        <MetricCard label="Spend today" value={`$${(agent.spentTodayUsd ?? 0).toFixed(2)}`} />
+        <KpiCard
+          label="Success (7d)"
+          value={agent.successRate7d != null ? `${(agent.successRate7d * 100).toFixed(1)}%` : "—"}
+          icon={<Activity className="size-4" />}
+          color="hsl(160 84% 39%)"
+        />
+        <KpiCard
+          label="Avg duration"
+          value={agent.avgDurationMs != null ? `${(agent.avgDurationMs / 1000).toFixed(1)}s` : "—"}
+          icon={<Clock className="size-4" />}
+          color="hsl(32 95% 44%)"
+        />
+        <KpiCard
+          label="Max concurrency"
+          value={String(agent.maxConcurrency ?? "—")}
+          icon={<BarChart3 className="size-4" />}
+          color="hsl(217 91% 60%)"
+        />
+        <KpiCard
+          label="Spend today"
+          value={`$${(agent.spentTodayUsd ?? 0).toFixed(2)}`}
+          icon={<CircleDollarSign className="size-4" />}
+          color="hsl(262 83% 58%)"
+        />
       </div>
-      <p className="text-xs text-muted-foreground">
-        Historical charts will render here once the metrics endpoint is wired.
-      </p>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <ChartCard
+          title="Run volume"
+          description="Runs per day (7-day window)"
+          empty
+          emptyMessage="No historical metrics available yet."
+          height={220}
+        >
+          <div />
+        </ChartCard>
+        <ChartCard
+          title="Latency & failures"
+          description="Duration and error rate over time"
+          empty
+          emptyMessage="No historical metrics available yet."
+          height={220}
+        >
+          <div />
+        </ChartCard>
+      </div>
     </div>
-  );
-}
-
-function MetricCard({ label, value }: { label: string; value: string }) {
-  return (
-    <Card className="p-3">
-      <p className="text-[10px] uppercase tracking-wide text-muted-foreground">{label}</p>
-      <p className="mt-1 text-lg font-semibold tabular-nums">{value}</p>
-    </Card>
   );
 }
 

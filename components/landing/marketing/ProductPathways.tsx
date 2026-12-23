@@ -142,7 +142,7 @@ const PATHWAYS = [
     visual: <WorkspacePreview />,
   },
   {
-    href: "/legai/draft",
+    href: "/legai/documents/studio",
     icon: Sparkles,
     eyebrow: "Step 2 · Drafting Studio",
     title: "Draft with evidence attached",

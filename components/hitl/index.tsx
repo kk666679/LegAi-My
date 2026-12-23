@@ -25,6 +25,7 @@ export { HITLKindBadge, HITL_KIND_LABELS } from "./item/hitl-kind-badge";
 export { HITLThresholdList } from "./item/hitl-threshold-list";
 export { HITLArtifactList } from "./item/hitl-artifact-list";
 export { HITLRequestCard } from "./item/hitl-request-card";
+export { HITLRequestRow, type HITLRequestRowProps } from "./item/hitl-request-row";
 
 // review
 export { HITLReviewHeader } from "./review/hitl-review-header";

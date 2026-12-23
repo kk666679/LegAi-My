@@ -3,11 +3,11 @@ import { BRAND } from "@/lib/brand";
 import { Logo } from "@/components/navigation/Logo";
 
 const FOOTER_HREFS: Record<string, string> = {
-  "AI Agents": "/legai/agent",
-  "Regulatory Timeline": "/legai/monitor",
+  "AI Agents": "/legai/agents",
+  "Regulatory Timeline": "/legai/risk",
   "Legal Research": "/legai/research",
-  "Document Drafting": "/legai/draft",
-  Compliance: "/legai/compliance",
+  "Document Drafting": "/legai/documents/studio",
+  Compliance: "/legai/security",
   "Corporate Legal": "/legai/solutions/corporate",
   "Law Firms": "/legai/solutions/law-firms",
   Risk: "/legai/risk",
@@ -80,7 +80,10 @@ export function SiteFooter() {
           <ul className="flex items-center gap-6">
             {["Privacy", "Terms", "Security"].map((item) => (
               <li key={item}>
-                <a href={`/${item.toLowerCase()}`} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                <a
+                  href={`/legai/${item.toLowerCase()}`}
+                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                >
                   {item}
                 </a>
               </li>

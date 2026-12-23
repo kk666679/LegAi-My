@@ -2,7 +2,7 @@
 "use client";
 
 import * as React from "react";
-import { ChartCard, LineChart, formatNumber } from "@/components/matters/charts";
+import { ChartCard, LineChart, formatNumber } from "@/components/charts";
 
 export interface HITLThroughputDatum {
   period: string;

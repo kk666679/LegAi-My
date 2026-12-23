@@ -10,8 +10,8 @@ import {
   HITLQueueFilters,
   HITLSLAAlerts,
   HITLStatsCards,
+  HITLError,
   useHITLQueue,
-  type HITLRequest,
   type HITLFilters,
   type HITLSort,
   type HITLViewMode,
@@ -23,16 +23,17 @@ export interface QueueClientProps {
   description?: string;
   scope: "inbox" | "assigned" | "team" | "escalations" | "history" | "all";
   currentUser?: HITLActor;
+  showStats?: boolean;
 }
 
-export function QueueClient({ title, description, scope, currentUser }: QueueClientProps) {
+export function QueueClient({ title, description, scope, currentUser, showStats = true }: QueueClientProps) {
   const router = useRouter();
   const [view, setView] = React.useState<HITLViewMode>("list");
   const [filters, setFilters] = React.useState<HITLFilters>({});
-  const [sort, setSort] = React.useState<HITLSort>({ key: "priority", direction: "desc" });
+  const [sort, setSort] = React.useState<HITLSort>({ key: "createdAt", direction: "desc" });
 
   const user = currentUser ?? { id: "u-1", name: "You" };
-  const { requests, stats, loading, error } = useHITLQueue({ filters, sort, scope });
+  const { requests, stats, loading, error, reload } = useHITLQueue({ filters, sort, scope });
   const scopeNotice =
     scope === "assigned" || scope === "team"
       ? "Assignment and team filters are not available. This view shows all pending actions."
@@ -42,28 +43,35 @@ export function QueueClient({ title, description, scope, currentUser }: QueueCli
 
   return (
     <HITLProvider requests={requests} currentUser={user} initialFilters={filters} initialSort={sort}>
-      <HITLShell
-        header={<HITLHeader title={title} description={description} />}
-      >
+      <HITLShell header={<HITLHeader title={title} description={description} />}>
         <div className="space-y-4 p-4 lg:p-6">
           {scopeNotice ? (
             <p role="note" className="rounded-md border border-border bg-muted/50 px-3 py-2 text-sm text-muted-foreground">
               {scopeNotice}
             </p>
           ) : null}
-          {stats ? <HITLStatsCards stats={stats} /> : null}
+          {showStats && stats ? <HITLStatsCards stats={stats} /> : null}
           <HITLSLAAlerts requests={requests} onOpen={(r) => router.push(`/legai/hitl/${r.id}`)} />
           <div className="flex flex-wrap items-center gap-2">
-            <HITLQueueSearch value={filters.query} onChange={(q) => setFilters((f) => ({ ...f, query: q }))} className="min-w-0 flex-1" />
-            <HITLQueueFilters filters={filters} onFiltersChange={(n) => setFilters((f) => ({ ...f, ...n }))} onReset={() => setFilters({})} />
+            <HITLQueueSearch
+              value={filters.query}
+              onChange={(q) => setFilters((f) => ({ ...f, query: q || undefined }))}
+              className="min-w-0 flex-1"
+            />
+            <HITLQueueFilters
+              filters={filters}
+              onFiltersChange={(n) => setFilters((f) => ({ ...f, ...n }))}
+              onReset={() => setFilters({})}
+            />
           </div>
+          {error ? <HITLError description={error} onRetry={reload} /> : null}
           <HITLQueue
             requests={requests}
             loading={loading}
             view={view}
             onViewChange={setView}
             onOpen={(r) => router.push(`/legai/hitl/${r.id}`)}
-            groupBy={(r) => r.status}
+            groupBy={view === "kanban" ? (r) => r.status : undefined}
           />
         </div>
       </HITLShell>

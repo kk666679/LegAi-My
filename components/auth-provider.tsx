@@ -72,7 +72,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (me.isError && token) {
       clearToken();
       setTokenState(null);
-      router.replace("/login");
+      router.replace("/legai/login");
     }
   }, [me.isError, token, router]);
 
@@ -137,7 +137,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // Local session is already gone; ignore server errors.
       }
     }
-    router.push("/login");
+    router.push("/legai/login");
   }, [token, logoutMut, queryClient, router]);
 
   const value: AuthContextValue = {

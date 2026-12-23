@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
-import { MattersAnalyticsDashboard } from "@/components/matters/charts";
-import { BillingAnalyticsDashboard } from "@/components/matters/charts";
+import { MattersAnalyticsDashboard } from "@/components/charts";
+import { BillingAnalyticsDashboard } from "@/components/charts";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export function MattersAnalyticsPage() {

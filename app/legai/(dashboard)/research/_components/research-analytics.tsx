@@ -1,11 +1,7 @@
 "use client";
 // app/legai/research/_components/research-analytics.tsx
 import * as React from "react";
-import { KpiCard } from "@/components/charts/kpi/kpi-card";
-import { ChartCard } from "@/components/charts/primitives/chart-card";
-import { DonutChart } from "@/components/charts/primitives/donut-chart";
-import { HorizontalBarChart } from "@/components/charts/primitives/horizontal-bar-chart";
-import { LineChart } from "@/components/charts/primitives/line-chart";
+import { ChartCard, DonutChart, HorizontalBarChart, KpiCard, LineChart } from "@/components/charts";
 import { useResearch } from "./use-research";
 import { AUTHORITY_KIND_LABELS } from "./types";
 

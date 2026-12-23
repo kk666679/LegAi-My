@@ -11,7 +11,7 @@ from sqlalchemy import text
 from app.core.db import get_sessionmaker
 from app.core.logging import get_logger
 from app.mcp.config import MCPSettings
-from app.mcp.exceptions import MCPAuthorizationError, MCPExecutionError, MCPNotFoundError, MCPRateLimitError
+from app.mcp.exceptions import MCPAuthorizationError, MCPError, MCPExecutionError, MCPNotFoundError, MCPRateLimitError
 from app.mcp.middleware.audit import AuditMiddleware
 from app.mcp.middleware.authentication import AuthenticationMiddleware
 from app.mcp.middleware.authorization import AuthorizationMiddleware
@@ -180,6 +180,10 @@ class MCPToolRegistry:
         except MCPExecutionError as exc:
             await self.audit.emit(tool=name, ok=False, actor_id=auth.actor_id, matter_id=tenant.matter_id, details={"error": "execution_error"})
             raise MCPToolExecutionError(str(exc)) from exc
+        except MCPError:
+            # Preserve typed MCP errors (e.g. UnverifiedAnswerError) without wrapping.
+            await self.audit.emit(tool=name, ok=False, actor_id=auth.actor_id, matter_id=tenant.matter_id, details={"error": "mcp_error"})
+            raise
         except Exception as exc:
             await self.audit.emit(tool=name, ok=False, actor_id=auth.actor_id, matter_id=tenant.matter_id, details={"error": "exception"})
             log.exception("mcp_tool_error", tool=name)

@@ -8,7 +8,7 @@ import {
   DonutChart,
   formatNumber,
   type DonutDatum,
-} from "@/components/matters/charts";
+} from "@/components/charts";
 
 export interface HITLSLADatum {
   bucket: string;

@@ -1,5 +1,6 @@
 "use client";
 import * as React from "react";
+import { useRouter } from "next/navigation";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,13 +11,18 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { toast } from "sonner";
 
 export function WorkflowSettingsPage({ id }: { id: string }) {
-  const [name, setName] = React.useState("");
+  const router = useRouter();
+  const [name, setName] = React.useState(`Workflow ${id.slice(-6)}`);
   const [description, setDescription] = React.useState("");
   const [status, setStatus] = React.useState<"draft" | "active" | "paused" | "archived">("draft");
   const [category, setCategory] = React.useState("");
 
   return (
-    <div className="max-w-2xl space-y-4 p-6">
+    <div className="mx-auto w-full max-w-2xl space-y-4 p-4 lg:p-6">
+      <div>
+        <h2 className="text-sm font-medium">Workflow settings</h2>
+        <p className="text-xs text-muted-foreground">Metadata and lifecycle for <span className="font-mono">{id}</span>.</p>
+      </div>
       <Card className="space-y-4 p-4">
         <div>
           <Label htmlFor="s-name">Name</Label>
@@ -45,7 +51,8 @@ export function WorkflowSettingsPage({ id }: { id: string }) {
           </div>
         </div>
         <div className="flex gap-2">
-          <Button onClick={() => toast.success("Settings saved")}>Save changes</Button>
+          <Button onClick={() => toast.success("Settings saved (wire to API)")}>Save changes</Button>
+          <Button variant="outline" onClick={() => router.push(`/legai/automations/${id}/builder`)}>Open builder</Button>
         </div>
       </Card>
 
@@ -63,7 +70,7 @@ export function WorkflowSettingsPage({ id }: { id: string }) {
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogCancel>Cancel</AlertDialogCancel>
-              <AlertDialogAction className="bg-destructive text-destructive-foreground hover:bg-destructive/90" onClick={() => toast.error("Workflow deleted")}>Delete</AlertDialogAction>
+              <AlertDialogAction className="bg-destructive text-destructive-foreground hover:bg-destructive/90" onClick={() => { toast.error("Workflow deleted (wire to API)"); router.push("/legai/automations"); }}>Delete</AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>

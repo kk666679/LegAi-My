@@ -1,5 +1,6 @@
 import { ResearchTimelinePage } from "../../_components/research-timeline";
 
-export default function Page({ params }: { params: { sessionId: string } }) {
-  return <ResearchTimelinePage id={params.sessionId} />;
+export default async function Page({ params }: { params: Promise<{ sessionId: string }> }) {
+  const { sessionId } = await params;
+  return <ResearchTimelinePage id={sessionId} />;
 }

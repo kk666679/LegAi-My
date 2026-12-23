@@ -43,3 +43,9 @@ class MCPExecutionError(MCPError):
 
 class MCPUnavailableError(MCPError):
     code = "unavailable"
+
+
+class UnverifiedAnswerError(MCPError):
+    """Raised when an answer cannot be grounded in verified citations."""
+
+    code = "unverified_answer"

@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useResearch } from "./use-research";
 import { AgentWorkflowExplorer, IRACReasoningTimeline } from "@/components/dashboard";
+import { ConfidenceIndicator } from "@/components/ai";
 import {
   toDashboardIRAC,
   toDashboardSources,
@@ -21,6 +22,9 @@ export function ResearchReasoningPage({ id }: { id: string }) {
     : undefined;
   const workflow = activeSession ? toDashboardWorkflow(activeSession, sessionReasoning) : undefined;
 
+  const confidence = analysis?.confidence;
+  const confLevel = confidence == null ? "insufficient" : confidence >= 0.8 ? "high" : confidence >= 0.55 ? "medium" : "low";
+
   return (
     <div className="mx-auto max-w-3xl space-y-4 p-4">
       <header>
@@ -30,6 +34,11 @@ export function ResearchReasoningPage({ id }: { id: string }) {
         </p>
       </header>
 
+      <ConfidenceIndicator
+        level={confLevel}
+        sourcesVerified={citations.filter((c) => c.state === "verified").length}
+        totalSources={citations.length || undefined}
+      />
       <IRACReasoningTimeline analysis={analysis} status={status} />
       <AgentWorkflowExplorer workflow={workflow} sources={sources} status={status} />
     </div>

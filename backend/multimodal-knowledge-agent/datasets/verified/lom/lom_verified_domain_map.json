@@ -1,0 +1,684 @@
+{
+  "generatedAt": "2026-03-23",
+  "sourcePortal": "https://lom.agc.gov.my/",
+  "sourceCatalog": "backend/multimodal-knowledge-agent/datasets/lom_principal_acts_catalog.json",
+  "purpose": "Curated LOM seed map for LawMate/LegAI retrieval, indexing, eval, and drafting context. Seeds point to official AGC LOM portal; verify current in-force/revision status on LOM before legal reliance.",
+  "domains": [
+    {
+      "id": "federal_constitution",
+      "label": "Federal Constitution",
+      "seeds": [
+        {
+          "kind": "constitution",
+          "ref": "Federal Constitution",
+          "titleEn": "Federal Constitution",
+          "titleMs": "Perlembagaan Persekutuan",
+          "url": "https://lom.agc.gov.my/federal-constitution.php",
+          "why": "Supreme law; fundamental liberties, federal/state powers, judiciary, legislative lists."
+        }
+      ],
+      "actSeeds": []
+    },
+    {
+      "id": "contracts_commercial",
+      "label": "Contracts & Commercial",
+      "seeds": [],
+      "actSeeds": [
+        {
+          "actNo": 93,
+          "titleEn": "ARBITRATION ACT 1952",
+          "titleMs": "AKTA TIMBANG TARA 1952",
+          "why": "Arbitration Act 1952 (repealed by Arbitration Act 2005 Act 646; historical reference only; verify on AGC LOM).",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original",
+          "mappingStatus": "historical_verified_repeal"
+        },
+        {
+          "actNo": 136,
+          "titleEn": "CONTRACTS ACT 1950",
+          "titleMs": "AKTA KONTRAK 1950",
+          "why": "General contract formation, validity, breach, remedies (Contracts Act 1950).",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 137,
+          "titleEn": "SPECIFIC RELIEF ACT 1950",
+          "titleMs": "AKTA RELIF SPESIFIK 1950",
+          "why": "Specific relief, injunctions, specific performance.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 378,
+          "titleEn": "STAMP ACT 1949",
+          "titleMs": "AKTA SETEM 1949",
+          "why": "Stamp Act 1949 (instrument stamping/enforceability context).",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 382,
+          "titleEn": "SALE OF GOODS ACT 1957",
+          "titleMs": "AKTA JUALAN BARANG 1957",
+          "why": "Sale of Goods Act 1957.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 599,
+          "titleEn": "CONSUMER PROTECTION ACT 1999",
+          "titleMs": "AKTA PERLINDUNGAN PENGGUNA 1999",
+          "why": "Consumer Protection Act 1999.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 646,
+          "titleEn": "ARBITRATION ACT 2005",
+          "titleMs": "AKTA TIMBANGTARA 2005",
+          "why": "Arbitration Act 2005.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        }
+      ]
+    },
+    {
+      "id": "civil_litigation_evidence",
+      "label": "Civil Litigation, Evidence & Limitation",
+      "seeds": [],
+      "actSeeds": [
+        {
+          "actNo": 55,
+          "titleEn": "SUBORDINATE COURTS RULES ACT 1955",
+          "titleMs": "AKTA KAEDAH-KAEDAH MAHKAMAH RENDAH 1955",
+          "why": "Subordinate Courts Rules Act 1955 (procedure/rules; verify current applicability and amendments on AGC LOM).",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original",
+          "mappingStatus": "corrected_metadata"
+        },
+        {
+          "actNo": 56,
+          "titleEn": "EVIDENCE ACT 1950",
+          "titleMs": "AKTA KETERANGAN 1950",
+          "why": "Evidence Act 1950.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 67,
+          "titleEn": "CIVIL LAW ACT 1956",
+          "titleMs": "AKTA UNDANG-UNDANG SIVIL 1956",
+          "why": "Civil Law Act 1956 (torts, damages, certain limitation).",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 91,
+          "titleEn": "COURTS OF JUDICATURE ACT 1964",
+          "titleMs": "AKTA MAHKAMAH KEHAKIMAN 1964",
+          "why": "Courts of Judicature Act 1964 (Superior courts).",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 92,
+          "titleEn": "SUBORDINATE COURTS ACT 1948",
+          "titleMs": "AKTA MAHKAMAH RENDAH 1948",
+          "why": "Subordinate Courts Act 1948.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 254,
+          "titleEn": "LIMITATION ACT 1953",
+          "titleMs": "AKTA HAD MASA 1953",
+          "why": "Limitation Act 1953.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        }
+      ]
+    },
+    {
+      "id": "criminal_law_procedure",
+      "label": "Criminal Law & Procedure",
+      "seeds": [],
+      "actSeeds": [
+        {
+          "actNo": 56,
+          "titleEn": "EVIDENCE ACT 1950",
+          "titleMs": "AKTA KETERANGAN 1950",
+          "why": "Evidence Act 1950.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 206,
+          "titleEn": "ARMS ACT 1960",
+          "titleMs": "AKTA SENJATA 1960",
+          "why": "Arms Act 1960.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 234,
+          "titleEn": "DANGEROUS DRUGS ACT 1952",
+          "titleMs": "AKTA DADAH BERBAHAYA 1952",
+          "why": "Dangerous Drugs Act 1952.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 333,
+          "titleEn": "ROAD TRANSPORT ACT 1987",
+          "titleMs": "AKTA PENGANGKUTAN JALAN 1987",
+          "why": "Road Transport Act 1987 (selected offences/procedure context).",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 366,
+          "titleEn": "POISONS ACT 1952",
+          "titleMs": "AKTA RACUN 1952",
+          "why": "Poisons Act 1952.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 574,
+          "titleEn": "PENAL CODE KANUN KESEKSAAN",
+          "titleMs": "",
+          "why": "Penal Code.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 593,
+          "titleEn": "CRIMINAL PROCEDURE CODE KANUN TATACARA JENAYAH",
+          "titleMs": "",
+          "why": "Criminal Procedure Code.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 611,
+          "titleEn": "CHILD ACT 2001",
+          "titleMs": "AKTA KANAK-KANAK 2001",
+          "why": "Child Act 2001.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        }
+      ]
+    },
+    {
+      "id": "employment_labour",
+      "label": "Employment & Labour",
+      "seeds": [],
+      "actSeeds": [
+        {
+          "actNo": 4,
+          "titleEn": "EMPLOYEES' SOCIAL SECURITY ACT 1969",
+          "titleMs": "AKTA KESELAMATAN SOSIAL PEKERJA 1969",
+          "why": "Employees' Social Security Act 1969.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 177,
+          "titleEn": "INDUSTRIAL RELATIONS ACT 1967",
+          "titleMs": "AKTA PERHUBUNGAN PERUSAHAAN 1967 (TERJEMAHAN 1976)",
+          "why": "Industrial Relations Act 1967.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 262,
+          "titleEn": "TRADE UNIONS ACT 1959",
+          "titleMs": "AKTA KESATUAN SEKERJA 1959",
+          "why": "Trade Unions Act 1959.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 265,
+          "titleEn": "EMPLOYMENT ACT 1955",
+          "titleMs": "AKTA KERJA 1955",
+          "why": "Employment Act 1955.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 350,
+          "titleEn": "CHILDREN AND YOUNG PERSONS (EMPLOYMENT) ACT 1966",
+          "titleMs": "AKTA KANAK-KANAK DAN ORANG MUDA (PEKERJAAN) 1966",
+          "why": "Children and Young Persons (Employment) Act 1966.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 452,
+          "titleEn": "EMPLOYEES PROVIDENT FUND ACT 1991",
+          "titleMs": "AKTA KUMPULAN WANG SIMPANAN PEKERJA 1991",
+          "why": "Employees Provident Fund Act 1991.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        }
+      ]
+    },
+    {
+      "id": "company_insolvency",
+      "label": "Company, Corporate & Insolvency",
+      "seeds": [],
+      "actSeeds": [
+        {
+          "actNo": 125,
+          "titleEn": "COMPANIES ACT 1965",
+          "titleMs": "AKTA SYARIKAT 1965",
+          "why": "Companies Act 1965 (historical/superseded context; verify repeal/successor linkage to Act 777 on AGC LOM).",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original",
+          "mappingStatus": "historical_status_needs_full_verification"
+        },
+        {
+          "actNo": 135,
+          "titleEn": "PARTNERSHIP ACT 1961",
+          "titleMs": "AKTA PERKONGSIAN 1961",
+          "why": "Partnership Act 1961.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 360,
+          "titleEn": "INSOLVENCY ACT 1967",
+          "titleMs": "AKTA INSOLVENSI 1967",
+          "why": "Insolvency Act 1967.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 614,
+          "titleEn": "COMPANIES COMMISSION OF MALAYSIA ACT 2001",
+          "titleMs": "AKTA SURUHANJAYA SYARIKAT MALAYSIA 2001",
+          "why": "Companies Commission of Malaysia Act 2001.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 743,
+          "titleEn": "LIMITED LIABILITY PARTNERSHIPS ACT 2012",
+          "titleMs": "AKTA PERKONGSIAN LIABILITI TERHAD 2012",
+          "why": "Limited Liability Partnerships Act 2012.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 777,
+          "titleEn": "COMPANIES ACT 2016",
+          "titleMs": "AKTA SYARIKAT 2016",
+          "why": "Companies Act 2016.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        }
+      ]
+    },
+    {
+      "id": "family_personal_status",
+      "label": "Family & Personal Status",
+      "seeds": [],
+      "actSeeds": [
+        {
+          "actNo": 164,
+          "titleEn": "LAW REFORM (MARRIAGE AND DIVORCE) ACT 1976",
+          "titleMs": "AKTA MEMBAHARUI UNDANG-UNDANG (PERKAHWINAN DAN PERCERAIAN) 1976",
+          "why": "Law Reform (Marriage and Divorce) Act 1976.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 253,
+          "titleEn": "REGISTRATION OF ADOPTIONS ACT 1952",
+          "titleMs": "AKTA PENDAFTARAN PENGANGKATAN 1952",
+          "why": "Registration of Adoptions Act 1952.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 257,
+          "titleEn": "ADOPTION ACT 1952",
+          "titleMs": "AKTA PENGANGKATAN 1952",
+          "why": "Adoption Act 1952.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 263,
+          "titleEn": "MARRIED WOMEN AND CHILDREN (MAINTENANCE) ACT 1950",
+          "titleMs": "AKTA PEREMPUAN BERSUAMI DAN ANAK-ANAK (NAFKAH) 1950",
+          "why": "Married Women and Children (Maintenance) Act 1950.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 303,
+          "titleEn": "ISLAMIC FAMILY LAW (FEDERAL TERRITORY) ACT 1984",
+          "titleMs": "AKTA UNDANG-UNDANG KELUARGA ISLAM (WILAYAH-WILAYAH PERSEKUTUAN) 1984",
+          "why": "Islamic Family Law (Federal Territories) Act 1984.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 351,
+          "titleEn": "GUARDIANSHIP OF INFANTS ACT 1961",
+          "titleMs": "AKTA PENJAGAAN BUDAK 1961",
+          "why": "Guardianship of Infants Act 1961.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 450,
+          "titleEn": "MARRIED WOMEN ACT 1957",
+          "titleMs": "AKTA PEREMPUAN BERSUAMI 1957",
+          "why": "Married Women Act 1957.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 611,
+          "titleEn": "CHILD ACT 2001",
+          "titleMs": "AKTA KANAK-KANAK 2001",
+          "why": "Child Act 2001.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        }
+      ]
+    },
+    {
+      "id": "property_land_housing",
+      "label": "Property, Land & Housing",
+      "seeds": [],
+      "actSeeds": [
+        {
+          "actNo": 98,
+          "titleEn": "SMALL ESTATES (DISTRIBUTION) ACT 1955",
+          "titleMs": "AKTA HARTA PESAKA KECIL (PEMBAHAGIAN) 1955",
+          "why": "Small Estates (Distribution) Act 1955 (estate/land distribution context).",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 118,
+          "titleEn": "HOUSING DEVELOPMENT (CONTROL AND LICENSING) ACT 1966",
+          "titleMs": "AKTA PEMAJUAN PERUMAHAN (KAWALAN DAN PELESENAN) 1966",
+          "why": "Housing Development (Control and Licensing) Act 1966.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 133,
+          "titleEn": "STREET, DRAINAGE AND BUILDING ACT 1974",
+          "titleMs": "AKTA JALAN, PARIT DAN BANGUNAN 1974",
+          "why": "Street, Drainage and Building Act 1974.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 134,
+          "titleEn": "ABORIGINAL PEOPLES ACT 1954",
+          "titleMs": "AKTA ORANG ASLI 1954",
+          "why": "Aboriginal Peoples Act 1954 (land/rights context).",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 171,
+          "titleEn": "LOCAL GOVERNMENT ACT 1976",
+          "titleMs": "AKTA KERAJAAN TEMPATAN 1976",
+          "why": "Local Government Act 1976.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 172,
+          "titleEn": "TOWN AND COUNTRY PLANNING ACT 1976",
+          "titleMs": "AKTA PERANCANGAN BANDAR DAN DESA 1976",
+          "why": "Town and Country Planning Act 1976.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 318,
+          "titleEn": "STRATA TITLES ACT 1985",
+          "titleMs": "AKTA HAKMILIK STRATA 1985",
+          "why": "Strata Titles Act 1985.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 486,
+          "titleEn": "LAND ACQUISITION ACT 1960",
+          "titleMs": "AKTA PENGAMBILAN TANAH 1960",
+          "why": "Land Acquisition Act 1960.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 828,
+          "titleEn": "NATIONAL LAND CODE (REVISED - 2020) KANUN TANAH NEGARA (DISEMAK - 2020)",
+          "titleMs": "",
+          "why": "National Land Code (Revised 2020) - verify title in catalog.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        }
+      ]
+    },
+    {
+      "id": "pdpa_privacy_cyber",
+      "label": "PDPA, Privacy & Cyber",
+      "seeds": [],
+      "actSeeds": [
+        {
+          "actNo": 562,
+          "titleEn": "DIGITAL SIGNATURE ACT 1997",
+          "titleMs": "AKTA TANDATANGAN DIGITAL 1997",
+          "why": "Digital Signature Act 1997.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 588,
+          "titleEn": "COMMUNICATIONS AND MULTIMEDIA ACT 1998",
+          "titleMs": "AKTA KOMUNIKASI DAN MULTIMEDIA 1998",
+          "why": "Communications and Multimedia Act 1998.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 658,
+          "titleEn": "ELECTRONIC COMMERCE ACT 2006",
+          "titleMs": "AKTA PERDAGANGAN ELEKTRONIK 2006",
+          "why": "Electronic Commerce Act 2006.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 680,
+          "titleEn": "ELECTRONIC GOVERNMENT ACTIVITIES ACT 2007",
+          "titleMs": "AKTA AKTIVITI KERAJAAN ELEKTRONIK 2007",
+          "why": "Electronic Government Activities Act 2007.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 709,
+          "titleEn": "PERSONAL DATA PROTECTION ACT 2010",
+          "titleMs": "AKTA PERLINDUNGAN DATA PERIBADI 2010",
+          "why": "Personal Data Protection Act 2010.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 854,
+          "titleEn": "CYBER SECURITY ACT 2024",
+          "titleMs": "AKTA KESELAMATAN SIBER 2024",
+          "why": "Cyber Security Act 2024 (verify title).",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 889,
+          "titleEn": "CYBERCRIMES ACT 2026",
+          "titleMs": "AKTA JENAYAH SIBER 2026",
+          "why": "Cybercrimes Act 2026 (royal assent 2026-12-01, published 2026-12-11; not yet in force per AGC LOM; verify commencement before reliance).",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original",
+          "mappingStatus": "verified_metadata_not_yet_in_force"
+        }
+      ]
+    },
+    {
+      "id": "ip_technology",
+      "label": "Intellectual Property & Technology",
+      "seeds": [],
+      "actSeeds": [
+        {
+          "actNo": 175,
+          "titleEn": "TRADE MARKS ACT 1976",
+          "titleMs": "AKTA CAP DAGANGAN 1976",
+          "why": "Trade Marks Act 1976 (legacy reference; verify status).",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 332,
+          "titleEn": "COPYRIGHT ACT 1987",
+          "titleMs": "AKTA HAKCIPTA 1987",
+          "why": "Copyright Act 1987.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 372,
+          "titleEn": "BANKING AND FINANCIAL INSTITUTIONS ACT 1989",
+          "titleMs": "AKTA BANK DAN INSTITUSI-INSTITUSI KEWANGAN 1989",
+          "why": "Banking and Financial Institutions Act 1989 (BAFIA) (historical/repealed context; verify repeal/savings on AGC LOM).",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original",
+          "mappingStatus": "corrected_metadata_wrong_prior_why_needs_domain_review"
+        },
+        {
+          "actNo": 552,
+          "titleEn": "INDUSTRIAL DESIGNS ACT 1996",
+          "titleMs": "AKTA REKA BENTUK PERINDUSTRIAN 1996",
+          "why": "Industrial Designs Act 1996.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 815,
+          "titleEn": "TRADEMARKS ACT 2019",
+          "titleMs": "AKTA CAP DAGANGAN 2019",
+          "why": "Trademarks Act 2019.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 836,
+          "titleEn": "GEOGRAPHICAL INDICATIONS ACT 2022",
+          "titleMs": "AKTA PETUNJUK GEOGRAFI 2022",
+          "why": "Geographical Indications Act 2022.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 291,
+          "titleEn": "PATENTS ACT 1983",
+          "titleMs": "AKTA PATEN 1983",
+          "why": "Patents Act 1983 (patent protection/registration; verify in-force text/amendments on AGC LOM).",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original",
+          "mappingStatus": "added_correct_patents_mapping"
+        }
+      ]
+    },
+    {
+      "id": "tax_finance",
+      "label": "Tax, Finance & Revenue",
+      "seeds": [],
+      "actSeeds": [
+        {
+          "actNo": 53,
+          "titleEn": "INCOME TAX ACT 1967",
+          "titleMs": "AKTA CUKAI PENDAPATAN 1967",
+          "why": "Income Tax Act 1967.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 169,
+          "titleEn": "REAL PROPERTY GAINS TAX ACT 1976",
+          "titleMs": "AKTA CUKAI KEUNTUNGAN HARTA TANAH 1976",
+          "why": "Real Property Gains Tax Act 1976.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 378,
+          "titleEn": "STAMP ACT 1949",
+          "titleMs": "AKTA SETEM 1949",
+          "why": "Stamp Act 1949.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 671,
+          "titleEn": "CAPITAL MARKETS AND SERVICES ACT 2007",
+          "titleMs": "AKTA PASARAN MODAL DAN PERKHIDMATAN 2007",
+          "why": "Capital Markets and Services Act 2007.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 758,
+          "titleEn": "FINANCIAL SERVICES ACT 2013",
+          "titleMs": "AKTA PERKHIDMATAN KEWANGAN 2013",
+          "why": "Financial Services Act 2013.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 806,
+          "titleEn": "SALES TAX ACT 2018",
+          "titleMs": "AKTA CUKAI JUALAN 2018",
+          "why": "Sales Tax Act 2018.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 807,
+          "titleEn": "SERVICE TAX ACT 2018",
+          "titleMs": "AKTA CUKAI PERKHIDMATAN 2018",
+          "why": "Service Tax Act 2018.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        }
+      ]
+    },
+    {
+      "id": "administrative_judicial_review",
+      "label": "Administrative & Judicial Review / Public Bodies",
+      "seeds": [],
+      "actSeeds": [
+        {
+          "actNo": 91,
+          "titleEn": "COURTS OF JUDICATURE ACT 1964",
+          "titleMs": "AKTA MAHKAMAH KEHAKIMAN 1964",
+          "why": "Courts of Judicature Act 1964 (judicial review jurisdiction).",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 114,
+          "titleEn": "JUDICIAL PROCEEDINGS (REGULATION OF REPORTS) ACT 1962",
+          "titleMs": "AKTA PROSIDING KEHAKIMAN (PENGAWALSELIAAN LAPORAN) 1962",
+          "why": "Judicial Proceedings (Regulation of Reports) Act 1962.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 171,
+          "titleEn": "LOCAL GOVERNMENT ACT 1976",
+          "titleMs": "AKTA KERAJAAN TEMPATAN 1976",
+          "why": "Local Government Act 1976.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 172,
+          "titleEn": "TOWN AND COUNTRY PLANNING ACT 1976",
+          "titleMs": "AKTA PERANCANGAN BANDAR DAN DESA 1976",
+          "why": "Town and Country Planning Act 1976.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 198,
+          "titleEn": "PUBLIC AUTHORITIES PROTECTION ACT 1948",
+          "titleMs": "AKTA PERLINDUNGAN PIHAK BERKUASA AWAM 1948",
+          "why": "Public Authorities Protection Act 1948.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 388,
+          "titleEn": "INTERPRETATION ACTS 1948 AND 1967",
+          "titleMs": "AKTA TAFSIRAN 1948 DAN 1967",
+          "why": "Interpretation Acts 1948 and 1967.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 597,
+          "titleEn": "HUMAN RIGHTS COMMISSION OF MALAYSIA ACT 1999",
+          "titleMs": "AKTA SURUHANJAYA HAK ASASI MANUSIA MALAYSIA 1999",
+          "why": "Human Rights Commission of Malaysia Act 1999.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        }
+      ]
+    },
+    {
+      "id": "public_order_national_security",
+      "label": "Public Order & National Security",
+      "seeds": [],
+      "actSeeds": [
+        {
+          "actNo": 15,
+          "titleEn": "SEDITION ACT 1948",
+          "titleMs": "AKTA HASUTAN 1948",
+          "why": "Sedition Act 1948 (public order/speech; verify current status/amendments on LOM).",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 301,
+          "titleEn": "PRINTING PRESSES AND PUBLICATIONS ACT 1984",
+          "titleMs": "AKTA MESIN CETAK DAN PENERBITAN 1984",
+          "why": "Printing Presses and Publications Act 1984.",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        },
+        {
+          "actNo": 574,
+          "titleEn": "PENAL CODE KANUN KESEKSAAN",
+          "titleMs": "",
+          "why": "Penal Code (public order offences; cross-reference).",
+          "sourceUrl": "https://lom.agc.gov.my/principal-act.php?type=original"
+        }
+      ]
+    }
+  ],
+  "domainCount": 13,
+  "totalActSeeds": 81,
+  "totalConstitutionSeeds": 1,
+  "correctionsApplied": true
+}

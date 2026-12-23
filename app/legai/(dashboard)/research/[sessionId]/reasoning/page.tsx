@@ -1,5 +1,6 @@
 import { ResearchReasoningPage } from "../../_components/research-reasoning";
 
-export default function Page({ params }: { params: { sessionId: string } }) {
-  return <ResearchReasoningPage id={params.sessionId} />;
+export default async function Page({ params }: { params: Promise<{ sessionId: string }> }) {
+  const { sessionId } = await params;
+  return <ResearchReasoningPage id={sessionId} />;
 }

@@ -40,8 +40,15 @@ function resolveFastApiEndpoint(namespace: string, procedure: string, input?: un
   const runId = pickId(input, "runId", "run_id", "id");
 
   if (namespace === "auth") {
-    if (procedure === "login" || procedure === "signup" || procedure === "register") return { path: "/v1/auth/login", method: "POST" };
-    if (procedure === "me" || procedure === "listUsers") return { path: "/v1/auth/me", method: "GET" };
+    if (procedure === "login") return { path: "/v1/auth/login", method: "POST" };
+    if (procedure === "signup") return { path: "/v1/auth/signup", method: "POST" };
+    if (procedure === "register") return { path: "/v1/auth/register", method: "POST" };
+    if (procedure === "me") return { path: "/v1/auth/me", method: "GET" };
+    if (procedure === "listUsers") return { path: "/v1/auth/users", method: "GET" };
+    if (procedure === "setRole") {
+      const userId = pickId(input, "userId", "id");
+      if (userId) return { path: `/v1/auth/users/${userId}/role`, method: "PATCH" };
+    }
   }
 
   if (namespace === "matters") {
@@ -76,6 +83,43 @@ function resolveFastApiEndpoint(namespace: string, procedure: string, input?: un
     if (procedure === "listPending" && matterId) return { path: `/v1/matters/${matterId}/approvals`, method: "GET" };
     if (procedure === "approve" && approvalId) return { path: `/v1/approvals/${approvalId}/approve`, method: "POST" };
     if (procedure === "reject" && approvalId) return { path: `/v1/approvals/${approvalId}/reject`, method: "POST" };
+  }
+
+  if (namespace === "contracts") {
+    if (procedure === "list") return { path: "/v1/contracts", method: "GET" };
+    if (procedure === "stats") return { path: "/v1/contracts/stats", method: "GET" };
+    if (procedure === "getExpiringContracts") return { path: "/v1/contracts/expiring", method: "GET" };
+    if (procedure === "create") return { path: "/v1/contracts", method: "POST" };
+    if (procedure === "getById" && matterId) return { path: `/v1/contracts/${matterId}`, method: "GET" };
+    if (procedure === "analyzeWithAI" && matterId) return { path: `/v1/contracts/${matterId}/analyze`, method: "POST" };
+  }
+
+  if (namespace === "debate") {
+    if (procedure === "list") return { path: "/v1/debate", method: "GET" };
+    if (procedure === "start") return { path: "/v1/debate", method: "POST" };
+    if (procedure === "getById") {
+      const debateId = pickId(input, "jobId", "id");
+      if (debateId) return { path: `/v1/debate/${debateId}`, method: "GET" };
+    }
+  }
+
+  if (namespace === "drafting") {
+    if (procedure === "quality") return { path: "/v1/drafting/quality", method: "POST" };
+    if (procedure === "listEvidence") return { path: "/v1/drafting/evidence", method: "GET" };
+    if (procedure === "listCitations") return { path: "/v1/drafting/citations", method: "GET" };
+  }
+
+  if (namespace === "provider") {
+    if (procedure === "listKeys") return { path: "/v1/providers", method: "GET" };
+    if (procedure === "addKey") return { path: "/v1/providers", method: "POST" };
+    if (procedure === "deleteKey") {
+      const keyId = pickId(input, "keyId", "id");
+      if (keyId) return { path: `/v1/providers/${keyId}`, method: "DELETE" };
+    }
+    if (procedure === "setActive") {
+      const keyId = pickId(input, "keyId", "id");
+      if (keyId) return { path: `/v1/providers/${keyId}/active`, method: "POST" };
+    }
   }
 
   if (namespace === "agents") {
@@ -179,12 +223,41 @@ function normalize(namespace: string, procedure: string, data: unknown): unknown
     }
   }
 
+  if (namespace === "contracts") {
+    if (procedure === "list") {
+      const items = Array.isArray(p.contracts) ? p.contracts : [];
+      return { contracts: items, items, total: Number(p.total ?? items.length) };
+    }
+    if (procedure === "stats") return payload;
+    if (procedure === "getExpiringContracts") {
+      return Array.isArray(p.contracts) ? p.contracts : [];
+    }
+  }
+
+  if (namespace === "debate") {
+    if (procedure === "list") {
+      const items = Array.isArray(p.debates) ? p.debates : [];
+      return { debates: items, items, total: Number(p.total ?? items.length) };
+    }
+  }
+
+  if (namespace === "provider") {
+    if (procedure === "listKeys") {
+      const keys = Array.isArray(p.keys) ? p.keys : [];
+      return { keys, items: keys };
+    }
+  }
+
+  if (namespace === "drafting") {
+    return payload;
+  }
+
   return payload;
 }
 
 async function restRequest(namespace: string, procedure: string, input?: unknown): Promise<unknown> {
   // Explicit unsupported active modules: fail clearly (gated by UI).
-  const unsupported = new Set(["contracts", "debate", "clients", "billing", "analytics", "automations", "workflows"]);
+  const unsupported = new Set(["clients", "billing", "analytics", "automations", "workflows"]);
   if (unsupported.has(namespace)) {
     throw new Error(`Not connected: ${namespace}.${procedure} is not implemented by the FastAPI plugin.`);
   }

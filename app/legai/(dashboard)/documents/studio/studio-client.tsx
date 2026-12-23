@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { StudioLayout, type OutlineSection, type StudioAIMessage, type StudioTemplate } from "@/components/documents";
-import type { AIClassification } from "@/components/ai/legal";
+import type { AIClassification } from "@/components/ai";
 
 const TEMPLATES: StudioTemplate[] = [
   { id: "employment", label: "Employment Agreement" },

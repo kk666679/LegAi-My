@@ -250,6 +250,8 @@ export interface Matter {
   priority: MatterPriority;
   practiceArea: string;
   jurisdiction?: string;
+  court?: string;
+  caseNumber?: string;
   clientId?: string;
   clientName?: string;
   parties?: MatterParty[];

@@ -1,5 +1,6 @@
 import { HITLDetailClient } from "./detail-client";
 
-export default function Page({ params }: { params: { id: string } }) {
-  return <HITLDetailClient id={params.id} />;
+export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  return <HITLDetailClient id={id} />;
 }

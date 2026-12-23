@@ -55,42 +55,62 @@ export function useMattersList(options: UseMattersListOptions = {}): UseMattersL
     }
 
     if (mattersError) {
-      setError(mattersError.message);
+      setError((mattersError as Error).message);
       setLoading(false);
       return;
     }
 
     const mappedMatters: Matter[] = (mattersData?.matters ?? []).map((m: any) => ({
       id: m.id,
-      matterNumber: m.matterNumber,
-      name: m.title,
-      description: m.description,
-      status: m.status as Matter["status"],
-      priority: m.priority as Matter["priority"],
-      practiceArea: m.matterType,
-      jurisdiction: m.jurisdiction,
-      clientId: m.clientId,
-      clientName: m.client?.name,
-      openedAt: m.openedAt,
-      updatedAt: m.updatedAt,
-      closedAt: m.closedAt,
-      nextDeadlineAt: m.deadlineAt,
+      matterNumber: m.matterNumber ?? m.id?.slice(0, 8) ?? "—",
+      name: m.title ?? m.name ?? "Untitled matter",
+      description: m.description ?? undefined,
+      status: (m.status ?? "open") as Matter["status"],
+      priority: (m.priority ?? "normal") as Matter["priority"],
+      practiceArea: m.matterType ?? m.practiceArea ?? "General",
+      jurisdiction: m.jurisdiction ?? undefined,
+      court: m.court ?? undefined,
+      caseNumber: m.caseNumber ?? m.case_number ?? undefined,
+      clientId: m.clientId ?? undefined,
+      clientName: m.client?.name ?? undefined,
+      leadId: m.assignedTo ?? undefined,
+      openedAt: m.openedAt ?? m.createdAt ?? new Date().toISOString(),
+      updatedAt: m.updatedAt ?? m.openedAt ?? new Date().toISOString(),
+      closedAt: m.closedAt ?? undefined,
+      nextDeadlineAt: m.deadlineAt ?? undefined,
       tags: [],
       favorite: false,
       conflictFlagged: false,
     }));
 
     setMatters(mappedMatters);
-    setStats(statsData ?? null);
+
+    const s: any = statsData;
+    setStats(
+      s
+        ? {
+            total: s.total ?? 0,
+            open: (s.byStatus?.open ?? 0) + (s.byStatus?.active ?? 0),
+            onHold: s.byStatus?.on_hold ?? s.byStatus?.onHold ?? 0,
+            pending: s.byStatus?.pending ?? 0,
+            closed: (s.byStatus?.closed ?? 0) + (s.byStatus?.archived ?? 0),
+            conflictsFlagged: 0,
+            deadlinesThisWeek: (attentionData?.deadlineSoon ?? attentionData?.deadline_soon ?? []).length ?? 0,
+            unbilledHours: 0,
+            outstandingBalance: 0,
+          }
+        : null,
+    );
 
     if (attentionData) {
+      const soon = (attentionData.deadlineSoon ?? attentionData.deadline_soon ?? []) as any[];
       setDeadlines(
-        attentionData.deadlineSoon.slice(0, 10).map((d: any) => ({
+        soon.slice(0, 10).map((d: any) => ({
           id: d.id,
-          matterId: d.id,
-          title: d.title,
-          kind: "filing",
-          dueAt: d.deadlineAt ?? new Date().toISOString(),
+          matterId: d.id ?? d.matterId,
+          title: d.title ?? "Deadline",
+          kind: "filing" as const,
+          dueAt: d.deadlineAt ?? d.deadline_at ?? new Date().toISOString(),
           completed: false,
         }))
       );

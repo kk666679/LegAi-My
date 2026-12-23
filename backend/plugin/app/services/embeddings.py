@@ -39,11 +39,13 @@ class EmbeddingProvider(ABC):
 class OllamaEmbeddingProvider(EmbeddingProvider):
     """Ollama-based embedding provider (for bge-m3)."""
 
-    def __init__(self, base_url: str | None = None, model: str | None = None, timeout: float = 120.0, api_key: str | None = None):
+    def __init__(self, base_url: str | None = None, model: str | None = None, timeout: float | None = None, api_key: str | None = None):
         self.base_url = (base_url or settings.ollama_host).rstrip("/")
         self._model = model or settings.embedding_model
         self._dimensions = settings.embedding_dimensions
-        self._timeout = timeout
+        # Keep ingestion responsive when embeddings are unavailable/slow.
+        default_timeout = float(getattr(settings, "ollama_timeout_seconds", 10.0) or 10.0)
+        self._timeout = min(float(timeout) if timeout is not None else default_timeout, 15.0)
         self._api_key = api_key if api_key is not None else settings.ollama_api_key
 
     @property

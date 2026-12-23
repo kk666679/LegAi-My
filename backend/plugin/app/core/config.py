@@ -147,7 +147,12 @@ class Settings(BaseSettings):
             object.__setattr__(self, "ollama_host", ollama_host.rstrip("/"))
 
         # Resolve from .env.local ORM alias if present
-        raw = self.orm_postgres_url or os.getenv("ORM_POSTGRES_URL") or os.getenv("ORM_PRISMA_DATABASE_URL")
+        raw = (
+            self.orm_postgres_url
+            or os.getenv("ORM_POSTGRES_URL")
+            or os.getenv("ORM_PRISMA_DATABASE_URL")
+            or os.getenv("DATABASE_URL")
+        )
         if raw:
             url = raw
             if url.startswith("postgres://"):

@@ -86,12 +86,9 @@ function LoginForm() {
                 <Label htmlFor="password" className="text-sm font-medium text-foreground">
                   Password
                 </Label>
-                <Link
-                  href="/forgot-password"
-                  className="text-sm font-medium text-primary hover:underline"
-                >
-                  Forgot password?
-                </Link>
+                <span className="text-sm text-muted-foreground">
+                  Contact your workspace administrator
+                </span>
               </div>
               <Input
                 id="password"
@@ -129,61 +126,9 @@ function LoginForm() {
             </Button>
           </form>
 
-          <div className="mt-6 relative">
-            <div className="absolute inset-0 flex items-center">
-              <span className="w-full border-t border-border/70" />
-            </div>
-            <div className="relative flex justify-center text-sm">
-              <span className="bg-card/60 px-4 text-muted-foreground">Or continue with</span>
-            </div>
-          </div>
-
-          <div className="mt-4 grid grid-cols-2 gap-3">
-            <Button
-              type="button"
-              variant="outline"
-              className="w-full justify-center gap-2 hover:bg-muted/50 transition-colors"
-              onClick={() => router.push("/api/auth/signin/google")}
-            >
-              <svg className="size-4" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  fill="currentColor"
-                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                />
-                <path
-                  fill="currentColor"
-                  d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                />
-                <path
-                  fill="currentColor"
-                  d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-                />
-                <path
-                  fill="currentColor"
-                  d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-                />
-              </svg>
-              Google
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              className="w-full justify-center gap-2 hover:bg-muted/50 transition-colors"
-              onClick={() => router.push("/api/auth/signin/microsoft")}
-            >
-              <svg className="size-4" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  fill="currentColor"
-                  d="M19.72 14.87c-.06-.34-.27-.82-.52-1.07a4.52 4.52 0 00-.53-1.12.44.44 0 00-.67-.03 3.82 3.82 0 01-.36.1 3.5 3.5 0 01-1.03.06 11.36 11.36 0 01-3.28-.93.5.5 0 00-.86.14c-.56.63-1.1 1.2-1.47 1.9a.47.47 0 00-.05.75 12.34 12.34 0 003.8 3.02.5.5 0 00.69-.38 9.3 9.3 0 001.12-3.25.5.5 0 00-.09-.75zm-4.48 2.18a8.57 8.57 0 01-2.34.5c-4.48 0-7.66-3.32-7.66-7.75 0-4.61 3.45-7.9 7.96-7.9 2.25 0 4.25.9 5.72 2.22.32.29.82.3.97-.37.2-.81.1-1.6-.34-2.24a6.57 6.57 0 00-2.17-2.56c-.43-.22-.8-.56-1.22-.79-.4-.2-.66-.56-.83-.95a.44.44 0 00-.72-.11c-.53.84-1.2 1.65-1.71 2.5a.46.46 0 00-.09.77c.56 1 1.18 1.95 2.06 2.67.58.48 1.3.49 1.86-.09.3-.3.58-.7.64-1.17a9.13 9.13 0 001.4-3.86c0-3.11-1.68-5.53-4.48-5.53-3.2 0-5.78 2.53-5.78 5.63 0 1.84.8 3.45 2.17 4.44-.43-.03-.9-.09-1.25-.09-2.1 0-3.91 1.09-5.11 2.82-.4.58-.53 1.35-.32 2.06.2.7.74 1.26 1.4 1.62 2.47 1.37 5.65 1.4 8.37-.03a.5.5 0 00.68-.47zm-8.48-11.54c-.1-.5-.43-.87-.82-.87-.57 0-.97.5-.97 1.12 0 .7.5 1.07 1.13 1.07.4 0 .7-.2.9-.56l.32-.61zm3.63 10.43c-.38 0-.73-.1-1.04-.3a.44.44 0 00-.52.49c.55.42 1.2.66 2 .66 1.77 0 3.2-1.3 3.2-3.2 0-.88-.4-1.65-1.1-2.1a.46.46 0 00-.7.44c.55.37 1 1 1 1.8 0 1.5-1.1 2.7-2.7 2.7z"
-                />
-              </svg>
-              Microsoft
-            </Button>
-          </div>
-
           <p className="mt-8 text-center text-sm text-muted-foreground">
             New here?{" "}
-            <Link href="/register" className="font-medium text-primary hover:underline">
+            <Link href="/legai/signup" className="font-medium text-primary hover:underline">
               Create a workspace
             </Link>
           </p>

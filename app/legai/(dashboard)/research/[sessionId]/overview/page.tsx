@@ -1,5 +1,6 @@
 import { ResearchSessionOverview } from "../../_components/research-session-overview";
 
-export default function Page({ params }: { params: { sessionId: string } }) {
-  return <ResearchSessionOverview id={params.sessionId} />;
+export default async function Page({ params }: { params: Promise<{ sessionId: string }> }) {
+  const { sessionId } = await params;
+  return <ResearchSessionOverview id={sessionId} />;
 }

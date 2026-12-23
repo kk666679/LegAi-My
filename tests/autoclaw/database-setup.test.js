@@ -10,18 +10,21 @@
 
 import test from 'node:test';
 import assert from 'node:assert';
-import PrismaClientModule from '@prisma/client';
-import { PrismaPg } from '@prisma/adapter-pg';
-
-const { PrismaClient } = PrismaClientModule;
 
 // Note: For testing, if DATABASE_URL not set, these tests will be skipped
 const databaseUrl = process.env.DATABASE_URL;
 let prisma = null;
 
 if (databaseUrl) {
-  const adapter = new PrismaPg({ connectionString: databaseUrl });
-  prisma = new PrismaClient({ adapter });
+  try {
+    const PrismaClientModule = await import('@prisma/client');
+    const { PrismaPg } = await import('@prisma/adapter-pg');
+    const { PrismaClient } = PrismaClientModule;
+    const adapter = new PrismaPg({ connectionString: databaseUrl });
+    prisma = new PrismaClient({ adapter });
+  } catch (err) {
+    console.log(`⏭️  Skipping database tests (Prisma adapter unavailable): ${err.message}`);
+  }
 }
 
 test('Phase 5-T1: Database Setup & Seed', async (t) => {

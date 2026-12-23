@@ -1,10 +1,11 @@
 "use client";
 // app/legai/assistant/_components/assistant-thread.tsx
 import * as React from "react";
-import { Bot, Loader2, RefreshCw, User } from "lucide-react";
+import { Bot, RefreshCw, User } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { AILoadingState } from "@/components/ai";
 import type { AssistantMessage, QuickPrompt } from "./use-ai-assistant";
 
 export interface AIAssistantThreadProps {
@@ -48,9 +49,7 @@ export function AIAssistantThread({
                   <p className="whitespace-pre-wrap">{m.content}</p>
                 )}
                 {m.streaming ? (
-                  <span className="inline-flex items-center gap-1 text-muted-foreground">
-                    <Loader2 className="size-3 animate-spin" /> Generating
-                  </span>
+                  <AILoadingState size="sm" variant="dots" message="Generating" className="mt-2" />
                 ) : null}
               </div>
               {m.citations?.length ? (
@@ -89,7 +88,7 @@ export function AIAssistantThread({
             <span className="grid size-8 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground">
               <Bot className="size-4" />
             </span>
-            <Loader2 className="size-4 animate-spin text-muted-foreground" />
+            <AILoadingState size="sm" variant="spinner" message="Thinking" />
           </div>
         ) : null}
 

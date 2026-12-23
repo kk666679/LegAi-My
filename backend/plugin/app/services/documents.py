@@ -375,25 +375,37 @@ class DocumentService:
 
         if session.in_transaction():
             rec = await _do_ingest()
+            await session.commit()
         else:
             async with session.begin():
                 rec = await _do_ingest()
+            # begin() commits on exit
 
         # Best-effort embedding generation; ingestion succeeds even when embeddings unavailable.
+        # This is a local smoke/E2E path: keep bounded so upload API remains responsive.
         try:
+            import asyncio
+
             from app.services.embeddings import get_embedding_service
 
-            emb = await get_embedding_service(session)
-            embed_result = await emb.embed_document_chunks(
-                matter_id=str(matter_id),
-                legal_document_id=int(rec.legal_document_id),
-            )
+            async def _embed() -> dict[str, Any]:
+                emb = await get_embedding_service(session)
+                return await emb.embed_document_chunks(
+                    matter_id=str(matter_id),
+                    legal_document_id=int(rec.legal_document_id),
+                )
+
+            embed_result = await asyncio.wait_for(_embed(), timeout=8.0)
             rec.meta = {**(rec.meta or {}), "embedding": embed_result}
             session.add(rec)
             await session.commit()
             await session.refresh(rec)
         except Exception as exc:
             log.warning("document_embedding_failed", matter_id=str(matter_id), doc_id=str(rec.id), error=str(exc))
+            try:
+                await session.rollback()
+            except Exception:
+                pass
 
         log.info("document_ingested", matter_id=str(matter_id), doc_id=rec.id, legal_doc_id=rec.legal_document_id, chunks=len(chunks))
         return rec
@@ -496,7 +508,7 @@ class DocumentService:
         rec = await DocumentService.get(session, doc_id)
         if rec is None or rec.matter_id != matter_id:
             return False
-        async with session.begin():
+        async def _do_delete() -> None:
             await session.execute(sql_text("SELECT set_config('app.matter_id', :mid, true)"), {"mid": str(matter_id)})
             if rec.legal_document_id is not None:
                 await session.execute(
@@ -511,6 +523,13 @@ class DocumentService:
                 sql_text("DELETE FROM legal_platform.document_records WHERE id = CAST(:id AS uuid) AND matter_id = CAST(:mid AS uuid)"),
                 {"id": str(rec.id), "mid": str(matter_id)},
             )
+
+        if session.in_transaction():
+            await _do_delete()
+            await session.commit()
+        else:
+            async with session.begin():
+                await _do_delete()
         try:
             p = Path(rec.storage_uri)
             if p.exists() and p.is_file():

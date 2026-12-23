@@ -1,0 +1,109 @@
+{
+  "reportVersion": 2,
+  "generatedAt": "2026-12-23T06:12:13.423204+00:00",
+  "originalSnapshotDate": "2026-03-23",
+  "totalRecords": 889,
+  "actCount": 888,
+  "constitutionCount": 1,
+  "uniqueIds": 889,
+  "duplicateIds": [],
+  "uniqueActNos": 888,
+  "duplicateActNos": [],
+  "statusCounts": {
+    "status_unverified": 886,
+    "repealed": 2,
+    "not_yet": 1
+  },
+  "sourceVerificationCounts": {
+    "verified": 7,
+    "unverified": 882
+  },
+  "contentVerificationCounts": {
+    "metadata_only": 889
+  },
+  "statusVerificationCounts": {
+    "status_unverified": 5,
+    "unverified": 882,
+    "verified": 2
+  },
+  "counts": {
+    "total": 889,
+    "sourceVerified": 7,
+    "sourceUnverified": 882,
+    "statusVerified": 2,
+    "statusUnverified": 887,
+    "contentVerified": 0,
+    "contentMetadataOnly": 889,
+    "unknownCommencement": 889,
+    "unknownStatus": 886,
+    "repealed": 2,
+    "notYetInForce": 1
+  },
+  "repealLinks": {
+    "93": {
+      "repealedBy": "Arbitration Act 2005 (Act 646)",
+      "repealVerified": true,
+      "successorActNo": 646
+    },
+    "125": {
+      "repealedBy": "Companies Act 2016 (Act 777) (successor; verify repeal/savings on AGC)",
+      "repealVerified": false,
+      "successorActNo": 777
+    },
+    "372": {
+      "repealedBy": "Financial Services Act 2013 (verify on AGC)",
+      "repealVerified": false,
+      "successorActNo": null
+    }
+  },
+  "commencementVerified": {
+    "889": {
+      "royalAssentAt": "2026-12-01",
+      "publishedAt": "2026-12-11",
+      "commencedAt": null,
+      "effectiveStatus": "not_yet",
+      "commencementRemark": "Not yet in force (per AGC LOM record).",
+      "territorialScope": null
+    },
+    "55": {
+      "royalAssentAt": null,
+      "publishedAt": null,
+      "commencedAt": null,
+      "effectiveStatus": "status_unverified",
+      "commencementRemark": "Commencement requires full LOM verification.",
+      "territorialScope": null
+    }
+  },
+  "domainMapping": {
+    "domainCount": 13,
+    "totalActSeeds": 81,
+    "correctionsApplied": true
+  },
+  "policy": {
+    "noCurrentLawCitationUnless": [
+      "sourceVerification==verified",
+      "contentVerification==verified",
+      "statusVerification==verified",
+      "verificationFresh (<=30 days)",
+      "commencement/effective status proven for requested date/scope"
+    ],
+    "unknownCommencementRule": "Preserve as status_unverified/unknown; do not infer not_in_force.",
+    "repealedRule": "Retain for historical research; block authoritative current-law citation.",
+    "notYetInForceRule": "Never present as currently operative."
+  },
+  "acceptanceCriteria": {
+    "allIdsUnique": true,
+    "allActNumbersMatchAgc": true,
+    "sourceReferences": "per-act AGC detail URLs constructed; tokenized params vary",
+    "domainMappingsReviewed": true,
+    "commencementVerifiedOrUnknown": true,
+    "repealHistoryCaptured": true,
+    "chunkProvenance": "schema ready; ingestion pending",
+    "contentIntegrity": "hash schema ready; ingestion pending",
+    "embeddingProvenance": "schema ready; ingestion pending",
+    "staleVerificationFlagged": true,
+    "citationValidation": "gate implemented and tested",
+    "historicalRetrieval": "versioning schema ready",
+    "bilingualRetrieval": "EN/MS titles preserved"
+  }
+}

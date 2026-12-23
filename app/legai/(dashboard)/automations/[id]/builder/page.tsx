@@ -1,6 +1,8 @@
 // app/automations/[id]/builder/page.tsx
 import { BuilderPage } from "./builder-client";
 
-export default function Page({ params, searchParams }: { params: { id: string }; searchParams: { template?: string } }) {
-  return <BuilderPage id={params.id} templateId={searchParams.template} />;
+export default async function Page({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ template?: string }> }) {
+  const { id } = await params;
+  const { template } = await searchParams;
+  return <BuilderPage id={id} templateId={template} />;
 }
