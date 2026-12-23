@@ -1,5 +1,5 @@
 import * as React from "react";
-import { DashboardShell } from "@/components/lawmate/DashboardShell";
+import { DashboardShell } from "@/components/dashboard";
 import { HITLNavigation } from "@/components/hitl";
 
 export default function HITLLayout({ children }: { children: React.ReactNode }) {

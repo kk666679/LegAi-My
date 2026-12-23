@@ -1,43 +1,85 @@
 "use client";
 
 import { ReactNode, useState } from "react";
-import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import {
-  Sidebar,
+  MobileSidebarDrawer,
   SidebarWithCollapse,
 } from "@/components/dashboard/DashboardSidebar";
 import { TopBar } from "@/components/lawmate/TopBar";
 import { MobileBottomNav } from "@/components/lawmate/MobileBottomNav";
 import { AppBreadcrumbs } from "@/components/shared/Breadcrumbs";
+import { cn } from "@/lib/utils";
 
-interface DashboardShellProps {
+/**
+ * DashboardShell — canonical application shell for /legai (dashboard) routes.
+ *
+ * Variants:
+ * - "workspace" (default): sidebar + top bar + breadcrumbs + mobile nav. Use for
+ *   standard dashboard pages.
+ * - "focus": no sidebar/mobile nav; keeps top bar + constrained content width.
+ *   Use for focused flows (editor/review) that still need app chrome.
+ * - "bare": content only (no chrome). Use when a layout already provides chrome.
+ *
+ * `DashboardLayout` re-exports the legacy simple layout for rare non-shell cases.
+ */
+export type DashboardShellVariant = "workspace" | "focus" | "bare";
+
+export interface DashboardShellProps {
   children: ReactNode;
   showBreadcrumbs?: boolean;
   fullBleed?: boolean;
+  /** Selects the shell chrome. Defaults to "workspace". */
+  variant?: DashboardShellVariant;
+  /** Extra class for the content container. */
+  className?: string;
 }
 
 export function DashboardShell({
   children,
   showBreadcrumbs = true,
   fullBleed = false,
+  variant = "workspace",
+  className,
 }: DashboardShellProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  if (variant === "bare") {
+    return <div className={cn("min-w-0", className)}>{children}</div>;
+  }
+
+  if (variant === "focus") {
+    return (
+      <TooltipProvider delayDuration={150}>
+        <div className="flex min-h-screen flex-col bg-background">
+          <TopBar />
+          {showBreadcrumbs && (
+            <div className="border-b bg-card/20 px-3 py-1.5 sm:px-4">
+              <AppBreadcrumbs />
+            </div>
+          )}
+          <main className="min-w-0 flex-1 overflow-x-hidden">
+            <div
+              className={cn(
+                fullBleed
+                  ? "min-w-0"
+                  : "mx-auto w-full max-w-[1600px] px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-8",
+                className,
+              )}
+            >
+              {children}
+            </div>
+          </main>
+        </div>
+      </TooltipProvider>
+    );
+  }
+
   return (
     <TooltipProvider delayDuration={150}>
-      <div className="flex min-h-screen bg-background">
+      <div className="flex min-h-dvh bg-background">
         <SidebarWithCollapse />
-
-        <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-          <SheetContent
-            side="left"
-            className="w-72 max-w-[85vw] p-0"
-            onOpenAutoFocus={(e) => e.preventDefault()}
-          >
-            <Sidebar onNavigate={() => setMobileOpen(false)} />
-          </SheetContent>
-        </Sheet>
+        <MobileSidebarDrawer open={mobileOpen} onOpenChange={setMobileOpen} />
 
         <div className="flex min-w-0 flex-1 flex-col">
           <TopBar onMenu={() => setMobileOpen(true)} />
@@ -48,11 +90,12 @@ export function DashboardShell({
           )}
           <main className="min-w-0 flex-1 overflow-x-hidden pb-20 md:pb-0">
             <div
-              className={
+              className={cn(
                 fullBleed
                   ? "min-w-0"
-                  : "mx-auto w-full max-w-[1600px] px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-8"
-              }
+                  : "mx-auto w-full max-w-[1600px] px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-8",
+                className,
+              )}
             >
               {children}
             </div>

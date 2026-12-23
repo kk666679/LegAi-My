@@ -59,6 +59,13 @@ export const LANGUAGE_MARKERS: Record<Locale, LanguageMarker[]> = {
     { term: "the", weight: 3 },
     { term: "issue", weight: 3 },
   ],
+  ar: [],
+  es: [],
+  fr: [],
+  ja: [],
+  ko: [],
+  "zh-CN": [],
+  "zh-TW": [],
 
   ms: [
     { term: "bahawa", weight: 8 },

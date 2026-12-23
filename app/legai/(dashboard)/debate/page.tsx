@@ -9,13 +9,25 @@ import { PageHeader } from "@/components/shared/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { EmptyState } from "@/components/shared/EmptyState";
 import { formatDate } from "@/lib/lawmate/utils";
 import { DebateNavigation } from "./_components/debate-navigation";
+import { DebateStatusBadge } from "@/components/debate";
+import type { DebateStatus } from "@/types/debate";
+
+function mapStatus(status: unknown): DebateStatus {
+  const s = String(status ?? "").toLowerCase();
+  if (s === "completed" || s === "done" || s === "succeeded") return "completed";
+  if (s === "running" || s === "active" || s === "in_progress") return "running";
+  if (s === "queued" || s === "pending" || s === "waiting") return "waiting";
+  if (s === "failed" || s === "error") return "error";
+  if (s === "cancelled" || s === "canceled") return "cancelled";
+  if (s === "paused") return "paused";
+  return "ready";
+}
 
 export default function DebatePage() {
   const router = useRouter();
@@ -143,7 +155,7 @@ export default function DebatePage() {
                           <div className="truncate">{d.problem}</div>
                         </TableCell>
                         <TableCell>
-                          <Badge variant="secondary">{d.status}</Badge>
+                          <DebateStatusBadge status={mapStatus(d.status)} />
                         </TableCell>
                         <TableCell className="text-sm text-muted-foreground">{formatDate(d.createdAt)}</TableCell>
                       </TableRow>

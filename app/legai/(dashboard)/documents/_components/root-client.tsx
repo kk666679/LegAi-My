@@ -1,11 +1,9 @@
 "use client";
 import * as React from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Plus, Upload } from "lucide-react";
 import { toast } from "sonner";
 import {
-  DocumentActions,
   DocumentLibrary,
   DocumentSearch,
   DocumentsOverview,
@@ -18,12 +16,10 @@ import {
   type DocumentFilters,
   type DocumentSort,
   type DocumentViewMode,
-  type LegalDocument,
 } from "@/components/documents";
 import { useDocumentMutations } from "@/hooks/useDocuments";
 import { DocumentUploadDialog } from "@/components/documents/upload/document-upload-dialog";
 import { Button } from "@/components/ui/button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 export function DocumentsRootPage() {
   const router = useRouter();
@@ -32,7 +28,6 @@ export function DocumentsRootPage() {
   const [sort, setSort] = React.useState<DocumentSort>({ key: "updatedAt", direction: "desc" });
   const [newOpen, setNewOpen] = React.useState(false);
   const [uploadOpen, setUploadOpen] = React.useState(false);
-  const [selectedId, setSelectedId] = React.useState<string | null>(null);
 
   const { documents, stats, loading, error } = useDocumentsList({
     filters,
@@ -149,7 +144,6 @@ export function DocumentsRootPage() {
               onFavoriteChange={(d, fav) => {
                 // Persist favourite
               }}
-              onMenu={(d, anchor) => setSelectedId(d.id)}
               emptyAction={{ label: "New document", onClick: () => setNewOpen(true) }}
               emptySecondaryAction={{ label: "Upload", onClick: () => setUploadOpen(true) }}
             />

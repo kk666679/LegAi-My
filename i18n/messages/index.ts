@@ -438,6 +438,279 @@ const JV: Record<string, Tree> = {
   users: jvUsers as unknown as Tree,
 };
 
+// ── ar — merged over English at load time ──────────
+import arAnalysis from "./ar/analysis.json";
+import arAuth from "./ar/auth.json";
+import arAutomation from "./ar/automation.json";
+import arByok from "./ar/byok.json";
+import arCommon from "./ar/common.json";
+import arContracts from "./ar/contracts.json";
+import arDashboard from "./ar/dashboard.json";
+import arDisclaimer from "./ar/disclaimer.json";
+import arDocuments from "./ar/documents.json";
+import arGovernance from "./ar/governance.json";
+import arHitl from "./ar/hitl.json";
+import arMatters from "./ar/matters.json";
+import arNav from "./ar/nav.json";
+import arSettings from "./ar/settings.json";
+import arSidebar from "./ar/sidebar.json";
+import arTopbar from "./ar/topbar.json";
+import arUsers from "./ar/users.json";
+
+const AR: Record<string, Tree> = {
+  analysis: arAnalysis as unknown as Tree,
+  auth: arAuth as unknown as Tree,
+  automation: arAutomation as unknown as Tree,
+  byok: arByok as unknown as Tree,
+  common: arCommon as unknown as Tree,
+  contracts: arContracts as unknown as Tree,
+  dashboard: arDashboard as unknown as Tree,
+  disclaimer: arDisclaimer as unknown as Tree,
+  documents: arDocuments as unknown as Tree,
+  governance: arGovernance as unknown as Tree,
+  hitl: arHitl as unknown as Tree,
+  matters: arMatters as unknown as Tree,
+  nav: arNav as unknown as Tree,
+  settings: arSettings as unknown as Tree,
+  sidebar: arSidebar as unknown as Tree,
+  topbar: arTopbar as unknown as Tree,
+  users: arUsers as unknown as Tree,
+};
+
+// ── es — merged over English at load time ──────────
+import esAnalysis from "./es/analysis.json";
+import esAuth from "./es/auth.json";
+import esAutomation from "./es/automation.json";
+import esByok from "./es/byok.json";
+import esCommon from "./es/common.json";
+import esContracts from "./es/contracts.json";
+import esDashboard from "./es/dashboard.json";
+import esDisclaimer from "./es/disclaimer.json";
+import esDocuments from "./es/documents.json";
+import esGovernance from "./es/governance.json";
+import esHitl from "./es/hitl.json";
+import esMatters from "./es/matters.json";
+import esNav from "./es/nav.json";
+import esSettings from "./es/settings.json";
+import esSidebar from "./es/sidebar.json";
+import esTopbar from "./es/topbar.json";
+import esUsers from "./es/users.json";
+
+const ES: Record<string, Tree> = {
+  analysis: esAnalysis as unknown as Tree,
+  auth: esAuth as unknown as Tree,
+  automation: esAutomation as unknown as Tree,
+  byok: esByok as unknown as Tree,
+  common: esCommon as unknown as Tree,
+  contracts: esContracts as unknown as Tree,
+  dashboard: esDashboard as unknown as Tree,
+  disclaimer: esDisclaimer as unknown as Tree,
+  documents: esDocuments as unknown as Tree,
+  governance: esGovernance as unknown as Tree,
+  hitl: esHitl as unknown as Tree,
+  matters: esMatters as unknown as Tree,
+  nav: esNav as unknown as Tree,
+  settings: esSettings as unknown as Tree,
+  sidebar: esSidebar as unknown as Tree,
+  topbar: esTopbar as unknown as Tree,
+  users: esUsers as unknown as Tree,
+};
+
+// ── fr — merged over English at load time ──────────
+import frAnalysis from "./fr/analysis.json";
+import frAuth from "./fr/auth.json";
+import frAutomation from "./fr/automation.json";
+import frByok from "./fr/byok.json";
+import frCommon from "./fr/common.json";
+import frContracts from "./fr/contracts.json";
+import frDashboard from "./fr/dashboard.json";
+import frDisclaimer from "./fr/disclaimer.json";
+import frDocuments from "./fr/documents.json";
+import frGovernance from "./fr/governance.json";
+import frHitl from "./fr/hitl.json";
+import frMatters from "./fr/matters.json";
+import frNav from "./fr/nav.json";
+import frSettings from "./fr/settings.json";
+import frSidebar from "./fr/sidebar.json";
+import frTopbar from "./fr/topbar.json";
+import frUsers from "./fr/users.json";
+
+const FR: Record<string, Tree> = {
+  analysis: frAnalysis as unknown as Tree,
+  auth: frAuth as unknown as Tree,
+  automation: frAutomation as unknown as Tree,
+  byok: frByok as unknown as Tree,
+  common: frCommon as unknown as Tree,
+  contracts: frContracts as unknown as Tree,
+  dashboard: frDashboard as unknown as Tree,
+  disclaimer: frDisclaimer as unknown as Tree,
+  documents: frDocuments as unknown as Tree,
+  governance: frGovernance as unknown as Tree,
+  hitl: frHitl as unknown as Tree,
+  matters: frMatters as unknown as Tree,
+  nav: frNav as unknown as Tree,
+  settings: frSettings as unknown as Tree,
+  sidebar: frSidebar as unknown as Tree,
+  topbar: frTopbar as unknown as Tree,
+  users: frUsers as unknown as Tree,
+};
+
+// ── ja — merged over English at load time ──────────
+import jaAnalysis from "./ja/analysis.json";
+import jaAuth from "./ja/auth.json";
+import jaAutomation from "./ja/automation.json";
+import jaByok from "./ja/byok.json";
+import jaCommon from "./ja/common.json";
+import jaContracts from "./ja/contracts.json";
+import jaDashboard from "./ja/dashboard.json";
+import jaDisclaimer from "./ja/disclaimer.json";
+import jaDocuments from "./ja/documents.json";
+import jaGovernance from "./ja/governance.json";
+import jaHitl from "./ja/hitl.json";
+import jaMatters from "./ja/matters.json";
+import jaNav from "./ja/nav.json";
+import jaSettings from "./ja/settings.json";
+import jaSidebar from "./ja/sidebar.json";
+import jaTopbar from "./ja/topbar.json";
+import jaUsers from "./ja/users.json";
+
+const JA: Record<string, Tree> = {
+  analysis: jaAnalysis as unknown as Tree,
+  auth: jaAuth as unknown as Tree,
+  automation: jaAutomation as unknown as Tree,
+  byok: jaByok as unknown as Tree,
+  common: jaCommon as unknown as Tree,
+  contracts: jaContracts as unknown as Tree,
+  dashboard: jaDashboard as unknown as Tree,
+  disclaimer: jaDisclaimer as unknown as Tree,
+  documents: jaDocuments as unknown as Tree,
+  governance: jaGovernance as unknown as Tree,
+  hitl: jaHitl as unknown as Tree,
+  matters: jaMatters as unknown as Tree,
+  nav: jaNav as unknown as Tree,
+  settings: jaSettings as unknown as Tree,
+  sidebar: jaSidebar as unknown as Tree,
+  topbar: jaTopbar as unknown as Tree,
+  users: jaUsers as unknown as Tree,
+};
+
+// ── ko — merged over English at load time ──────────
+import koAnalysis from "./ko/analysis.json";
+import koAuth from "./ko/auth.json";
+import koAutomation from "./ko/automation.json";
+import koByok from "./ko/byok.json";
+import koCommon from "./ko/common.json";
+import koContracts from "./ko/contracts.json";
+import koDashboard from "./ko/dashboard.json";
+import koDisclaimer from "./ko/disclaimer.json";
+import koDocuments from "./ko/documents.json";
+import koGovernance from "./ko/governance.json";
+import koHitl from "./ko/hitl.json";
+import koMatters from "./ko/matters.json";
+import koNav from "./ko/nav.json";
+import koSettings from "./ko/settings.json";
+import koSidebar from "./ko/sidebar.json";
+import koTopbar from "./ko/topbar.json";
+import koUsers from "./ko/users.json";
+
+const KO: Record<string, Tree> = {
+  analysis: koAnalysis as unknown as Tree,
+  auth: koAuth as unknown as Tree,
+  automation: koAutomation as unknown as Tree,
+  byok: koByok as unknown as Tree,
+  common: koCommon as unknown as Tree,
+  contracts: koContracts as unknown as Tree,
+  dashboard: koDashboard as unknown as Tree,
+  disclaimer: koDisclaimer as unknown as Tree,
+  documents: koDocuments as unknown as Tree,
+  governance: koGovernance as unknown as Tree,
+  hitl: koHitl as unknown as Tree,
+  matters: koMatters as unknown as Tree,
+  nav: koNav as unknown as Tree,
+  settings: koSettings as unknown as Tree,
+  sidebar: koSidebar as unknown as Tree,
+  topbar: koTopbar as unknown as Tree,
+  users: koUsers as unknown as Tree,
+};
+
+// ── zh-CN — merged over English at load time ──────────
+import zhCNAnalysis from "./zh-CN/analysis.json";
+import zhCNAuth from "./zh-CN/auth.json";
+import zhCNAutomation from "./zh-CN/automation.json";
+import zhCNByok from "./zh-CN/byok.json";
+import zhCNCommon from "./zh-CN/common.json";
+import zhCNContracts from "./zh-CN/contracts.json";
+import zhCNDashboard from "./zh-CN/dashboard.json";
+import zhCNDisclaimer from "./zh-CN/disclaimer.json";
+import zhCNDocuments from "./zh-CN/documents.json";
+import zhCNGovernance from "./zh-CN/governance.json";
+import zhCNHitl from "./zh-CN/hitl.json";
+import zhCNMatters from "./zh-CN/matters.json";
+import zhCNNav from "./zh-CN/nav.json";
+import zhCNSettings from "./zh-CN/settings.json";
+import zhCNSidebar from "./zh-CN/sidebar.json";
+import zhCNTopbar from "./zh-CN/topbar.json";
+import zhCNUsers from "./zh-CN/users.json";
+
+const ZH_CN: Record<string, Tree> = {
+  analysis: zhCNAnalysis as unknown as Tree,
+  auth: zhCNAuth as unknown as Tree,
+  automation: zhCNAutomation as unknown as Tree,
+  byok: zhCNByok as unknown as Tree,
+  common: zhCNCommon as unknown as Tree,
+  contracts: zhCNContracts as unknown as Tree,
+  dashboard: zhCNDashboard as unknown as Tree,
+  disclaimer: zhCNDisclaimer as unknown as Tree,
+  documents: zhCNDocuments as unknown as Tree,
+  governance: zhCNGovernance as unknown as Tree,
+  hitl: zhCNHitl as unknown as Tree,
+  matters: zhCNMatters as unknown as Tree,
+  nav: zhCNNav as unknown as Tree,
+  settings: zhCNSettings as unknown as Tree,
+  sidebar: zhCNSidebar as unknown as Tree,
+  topbar: zhCNTopbar as unknown as Tree,
+  users: zhCNUsers as unknown as Tree,
+};
+
+// ── zh-TW — merged over English at load time ──────────
+import zhTWAnalysis from "./zh-TW/analysis.json";
+import zhTWAuth from "./zh-TW/auth.json";
+import zhTWAutomation from "./zh-TW/automation.json";
+import zhTWByok from "./zh-TW/byok.json";
+import zhTWCommon from "./zh-TW/common.json";
+import zhTWContracts from "./zh-TW/contracts.json";
+import zhTWDashboard from "./zh-TW/dashboard.json";
+import zhTWDisclaimer from "./zh-TW/disclaimer.json";
+import zhTWDocuments from "./zh-TW/documents.json";
+import zhTWGovernance from "./zh-TW/governance.json";
+import zhTWHitl from "./zh-TW/hitl.json";
+import zhTWMatters from "./zh-TW/matters.json";
+import zhTWNav from "./zh-TW/nav.json";
+import zhTWSettings from "./zh-TW/settings.json";
+import zhTWSidebar from "./zh-TW/sidebar.json";
+import zhTWTopbar from "./zh-TW/topbar.json";
+import zhTWUsers from "./zh-TW/users.json";
+
+const ZH_TW: Record<string, Tree> = {
+  analysis: zhTWAnalysis as unknown as Tree,
+  auth: zhTWAuth as unknown as Tree,
+  automation: zhTWAutomation as unknown as Tree,
+  byok: zhTWByok as unknown as Tree,
+  common: zhTWCommon as unknown as Tree,
+  contracts: zhTWContracts as unknown as Tree,
+  dashboard: zhTWDashboard as unknown as Tree,
+  disclaimer: zhTWDisclaimer as unknown as Tree,
+  documents: zhTWDocuments as unknown as Tree,
+  governance: zhTWGovernance as unknown as Tree,
+  hitl: zhTWHitl as unknown as Tree,
+  matters: zhTWMatters as unknown as Tree,
+  nav: zhTWNav as unknown as Tree,
+  settings: zhTWSettings as unknown as Tree,
+  sidebar: zhTWSidebar as unknown as Tree,
+  topbar: zhTWTopbar as unknown as Tree,
+  users: zhTWUsers as unknown as Tree,
+};
+
 const OVERRIDES: Partial<Record<Locale, Record<string, Tree>>> = {
   ms: MS,
   id: ID,
@@ -449,6 +722,13 @@ const OVERRIDES: Partial<Record<Locale, Record<string, Tree>>> = {
   my: MY,
   bn: BN,
   jv: JV,
+  ar: AR,
+  es: ES,
+  fr: FR,
+  ja: JA,
+  ko: KO,
+  "zh-CN": ZH_CN,
+  "zh-TW": ZH_TW,
 };
 
 /** Deep-merge every namespace of `locale` over the English tree. */
@@ -478,6 +758,13 @@ export const BUNDLES: Record<Locale, Record<string, unknown>> = {
   my: buildBundle("my"),
   bn: buildBundle("bn"),
   jv: buildBundle("jv"),
+  ar: buildBundle("ar"),
+  es: buildBundle("es"),
+  fr: buildBundle("fr"),
+  ja: buildBundle("ja"),
+  ko: buildBundle("ko"),
+  "zh-CN": buildBundle("zh-CN"),
+  "zh-TW": buildBundle("zh-TW"),
 };
 
 /** Load a locale's full message tree. Falls through to English. */

@@ -15,6 +15,11 @@ from .schemas import LegalRecord
 
 _ACT_NO_RE = re.compile(r"\bact\s*(?:no\.?\s*)?(\d{1,4})\b", re.IGNORECASE)
 _ACT_ID_RE = re.compile(r"\blom-act-(\d{1,4})\b", re.IGNORECASE)
+# Matches "Employment Act 1955", "Cybercrimes Act 2026", optionally with "· s.14" / "s 14" / "section 14"
+_TITLE_ACT_RE = re.compile(
+    r"\b([A-Z][A-Za-z][A-Za-z0-9&'(),/\- ]{2,120}?\s+Act\s+\d{4})\b(?:\s*[·\-–]\s*[sS](?:ection)?\.?\s*[0-9A-Za-z()]+)?"
+)
+_GENERIC_ACT_YEAR_RE = re.compile(r"\b([A-Za-z][A-Za-z0-9&'(),/\- ]+?\s+Act\s+\d{4})\b")
 
 
 def _norm(text: str | None) -> str:
@@ -32,6 +37,49 @@ def _extract_act_no(*values: str | None) -> int | None:
             except ValueError:
                 pass
     return None
+
+
+def extract_citation_refs(text: str | None) -> list[dict[str, Any]]:
+    """Extract deterministic citation refs from free text.
+
+    Captures patterns like `Employment Act 1955 · s.14`, `Act 265`, `lom-act-265`.
+    Returns dicts compatible with `evaluate_citations`.
+    """
+    if not text:
+        return []
+    refs: list[dict[str, Any]] = []
+    seen: set[str] = set()
+
+    # Full "X Act YYYY ..." mentions first (more specific).
+    for m in _GENERIC_ACT_YEAR_RE.finditer(text):
+        citation = " ".join(m.group(1).split())
+        key = _norm(citation)
+        if key and key not in seen:
+            seen.add(key)
+            refs.append({"citation": citation, "title": citation})
+
+    for m in _ACT_ID_RE.finditer(text):
+        act_no = int(m.group(1))
+        citation = f"lom-act-{act_no}"
+        key = _norm(citation)
+        if key not in seen:
+            seen.add(key)
+            refs.append({"citation": citation, "source_id": citation})
+
+    # Bare "Act 265" references (only when not already represented by a title/id).
+    for m in _ACT_NO_RE.finditer(text):
+        act_no = int(m.group(1))
+        citation = f"Act {act_no}"
+        key = f"actno:{act_no}"
+        if key in seen:
+            continue
+        # skip if a title ref already resolved to same act no
+        if any(_extract_act_no(r.get("citation"), r.get("source_id"), r.get("title")) == act_no for r in refs):
+            continue
+        seen.add(key)
+        refs.append({"citation": citation})
+
+    return refs
 
 
 def resolve_catalog_record(*, citation: str | None = None, source_id: str | None = None, title: str | None = None, source_url: str | None = None) -> dict[str, Any] | None:
@@ -124,7 +172,10 @@ def evaluate_citation(*, citation: str, source_id: str | None = None, title: str
         }
 
     rec_id = str(record.get("id") or "")
-    gate = check_legal_citation(LegalRecord.model_validate(record))
+    # Catalog records may carry extra reconciliation fields; gate schema is strict.
+    allowed = set(LegalRecord.model_fields.keys())
+    record_for_gate = {k: v for k, v in record.items() if k in allowed}
+    gate = check_legal_citation(LegalRecord.model_validate(record_for_gate))
     unverified = unverified_records_by_id().get(rec_id)
     report_note = None
     if isinstance(unverified, dict):

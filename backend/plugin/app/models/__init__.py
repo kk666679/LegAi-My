@@ -12,6 +12,16 @@ from app.models.rbac import (
     User,
     UserRole,
 )
+from app.models.integration import (
+    ExternalAccountMapping,
+    IntegrationAuditLog,
+    IntegrationCredential,
+    IntegrationPermission,
+    IntegrationProviderConfig,
+    IntegrationSyncJob,
+    IntegrationSyncLog,
+    OrganizationIntegration,
+)
 
 __all__ = [
     "Act",
@@ -34,4 +44,12 @@ __all__ = [
     "MatterMember",
     "UserRole",
     "MatterRole",
+    "IntegrationProviderConfig",
+    "OrganizationIntegration",
+    "IntegrationCredential",
+    "IntegrationPermission",
+    "ExternalAccountMapping",
+    "IntegrationSyncJob",
+    "IntegrationSyncLog",
+    "IntegrationAuditLog",
 ]

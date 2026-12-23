@@ -81,8 +81,16 @@ Phase 1 inspection for integrating `multimodal-knowledge-agent/src/legal_kb/` in
 
 - `registry.call()` passes the raw `args` dict to tool fn and returns result dict as-is. It already has `authentication/authorization/tenant_context/audit/rate_limit` hooks.
 - `tenant_context.resolve()` extracts `matter_id/jurisdiction/actor_id` from payload; `registry.call()` resolves tenant but does not inject `tenant_id` into tool args. For audit payloads in services, tenant id may be unavailable unless passed through; use `matter_id`/actor context available in service args or add a small context carrier (prefer minimal change).
-- `DraftingService.draft()` is a deterministic scaffold (no LLM) returning `draft_only/verification_status/outline/instruction_received`; it currently contains no citations.
-- `kb_tools.py` (root) is a backward-compat re-export shim to `tools/kb_tools.py`; they are not distinct implementations. Do not rename root shim in a breaking way.
-- `lifecycle.py` has only startup/shutdown logging; no data checks.
+- `DraftingService.draft()` is a deterministic scaffold (no LLM) returning `draft_only/verification_status/outline/instruction_received`; it currently contains no citations. Integration adds deterministic citation extraction from instruction/citations arg and gates them.
+- `kb_tools.py` (root) is a backward-compat re-export shim to `tools/kb_tools.py`; they are not distinct implementations. **Phase 7 rename skipped** (kept shim as-is) to avoid breaking existing imports; this note records the reason.
+- `lifecycle.py` had only startup/shutdown logging; Phase 7 adds `startup_check()` that fails fast when verified catalog or snapshot hash is missing.
 - Existing tests use `pytest.mark.asyncio` and real in-process registry/service wiring; no DB required for drafting/registry tests. Research service test only checks registration.
-- `__pycache__` files are tracked/dirty in worktree (many unrelated modified files also present); only touch files required by this task.
+- `__pycache__` files were tracked under `backend/multimodal-knowledge-agent/**/__pycache__`; purged from index and ignored via `.gitignore`.
+
+## Phase 2-7 implementation notes
+
+- Added runtime package `backend/plugin/app/mcp/kb/` (copy of `legal_kb` modules + `kb/data/*` JSON copies). `app.mcp.kb` exposes `load_verified_catalog()`, `load_unverified_records()`, `load_source_snapshot_hashes()`, and indexes.
+- Added `app/mcp/kb/citation_resolver.py` as the deterministic adapter: resolves citation refs (source_id/id/Act number/title match) to catalog records, runs `check_legal_citation(record)`, and maps to verdicts `verified|unverified|unknown` with provenance for verified records.
+- `check_legal_citation` is strict (`LegalRecord` extra=forbid) and blocks metadata-only content/status; resolver filters catalog dict to LegalRecord fields before validation. Verified-catalog records currently fail gate for metadata-only/status-unverified cases, so they surface as `unverified` (with reasons) rather than `verified` — this matches "fail closed" safety.
+- Research/drafting services emit `audit.emit(tool=..., action=...citation_gate, details={...counts...})` (async, existing sink). Registry now re-raises typed `MCPError` subclasses (e.g. `UnverifiedAnswerError`) without wrapping.
+- Drafting sets `requires_human_approval=True` when any citation is unknown or unverified (and refuses all-unknown).

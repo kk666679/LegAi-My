@@ -36,7 +36,7 @@ import {
   Workflow,
   type LucideIcon,
 } from "lucide-react";
-import { DashboardShell } from "@/components/lawmate/DashboardShell";
+import { DashboardShell } from "@/components/dashboard";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";

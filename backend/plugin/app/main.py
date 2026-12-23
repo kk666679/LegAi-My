@@ -14,6 +14,7 @@ from app.agents import get_available_agent_types
 from app.api.v1.legal import router as legal_router
 from app.api.v1.matters import router as matters_router
 from app.api.v1.modules import router as modules_router
+from app.api.v1.integrations import router as integrations_router
 from app.core.config import get_settings
 from app.core.db import engine, get_db
 from app.core.logging import configure_logging, get_logger
@@ -64,6 +65,7 @@ app = FastAPI(
 app.include_router(matters_router)
 app.include_router(legal_router)
 app.include_router(modules_router)
+app.include_router(integrations_router)
 app.add_middleware(TracingMiddleware)
 app.add_middleware(
     CORSMiddleware,

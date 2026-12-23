@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from typing import Any
+from uuid import uuid4
 
 from sqlalchemy import text
 
@@ -94,34 +95,30 @@ class ResearchService:
         unverified_count = sum(1 for v in verdicts if v.status == "unverified")
         unknown_count = sum(1 for v in verdicts if v.status == "unknown")
 
+        query_id = str(uuid4())
+        audit_payload = {
+            "action": "research.citation_gate",
+            "tenant_id": tenant_id or matter_id,
+            "query_id": query_id,
+            "query": query,
+            "total_citations": len(verdicts),
+            "verified": verified_count,
+            "unverified": unverified_count,
+            "unknown": unknown_count,
+            "warnings": warnings,
+        }
         await self.audit.emit(
             tool="research.citation_gate",
             ok=unknown_count == 0,
             actor_id=actor_id,
             matter_id=matter_id,
-            details={
-                "action": "research.citation_gate",
-                "tenant_id": tenant_id or matter_id,
-                "query": query,
-                "total_citations": len(verdicts),
-                "verified": verified_count,
-                "unverified": unverified_count,
-                "unknown": unknown_count,
-                "warnings": warnings,
-            },
+            details=audit_payload,
         )
 
         if verdicts and unknown_count == len(verdicts):
             raise UnverifiedAnswerError(
                 "All citations were unknown and removed; refusing to return an unsourced answer.",
-                details={
-                    "query": query,
-                    "total_citations": len(verdicts),
-                    "verified": verified_count,
-                    "unverified": unverified_count,
-                    "unknown": unknown_count,
-                    "warnings": warnings,
-                },
+                details=audit_payload,
             )
 
         if verified_count > 0 and unknown_count == 0 and unverified_count == 0:
@@ -132,6 +129,7 @@ class ResearchService:
             verification_status = "draft_unverified"
 
         response = ResearchResponse(
+            query_id=query_id,
             query=query,
             results=[ResearchResult.model_validate(r) for r in filtered_rows],
             count=len(filtered_rows),

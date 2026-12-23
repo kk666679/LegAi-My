@@ -5,7 +5,7 @@ from app.mcp.services.research_service import ResearchService
 
 
 def register_research_tools(registry: MCPToolRegistry, service: ResearchService | None = None) -> None:
-    svc = service or ResearchService()
+    svc = service or ResearchService(audit=getattr(registry, "audit", None))
 
     async def research_search(args):
         return await svc.search(
@@ -13,6 +13,8 @@ def register_research_tools(registry: MCPToolRegistry, service: ResearchService 
             matter_id=args.get("matter_id"),
             jurisdiction=str(args.get("jurisdiction", "MY")),
             limit=int(args.get("limit", 10)),
+            actor_id=str(args.get("actor_id")) if args.get("actor_id") is not None else None,
+            tenant_id=str(args.get("tenant_id")) if args.get("tenant_id") is not None else None,
         )
 
     registry.register(ToolDef(

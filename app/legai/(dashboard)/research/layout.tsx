@@ -1,6 +1,6 @@
 // app/legai/research/layout.tsx
 import * as React from "react";
-import { DashboardShell } from "@/components/lawmate/DashboardShell";
+import { DashboardShell } from "@/components/dashboard";
 import { ResearchSidebar } from "./_components/research-sidebar";
 
 export const metadata = {

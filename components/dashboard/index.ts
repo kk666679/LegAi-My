@@ -146,3 +146,9 @@ export {
   toFileSlug,
   artifactHeader,
 } from "@/components/dashboard/export";
+
+// Shell / layout (single source of truth)
+export { DashboardShell } from "@/components/dashboard/DashboardShell";
+export type { DashboardShellProps, DashboardShellVariant } from "@/components/dashboard/DashboardShell";
+export { DashboardLayout } from "@/components/dashboard/DashboardLayout";
+export { Sidebar, SidebarWithCollapse } from "@/components/dashboard/DashboardSidebar";

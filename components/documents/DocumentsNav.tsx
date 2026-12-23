@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, LayoutGrid } from "lucide-react";
-import { NAVIGATION_GROUPS, type NavChild } from "@/lib/navigation";
+import { NAVIGATION_GROUPS, type NavLeaf } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
@@ -28,17 +28,31 @@ import {
  */
 
 const DOCUMENTS_GROUP_LABEL = "Documents";
+const DOCUMENTS_PARENT_LABEL = "Documents";
 
 /** Reads the Documents routes out of the canonical navigation config. */
-export function getDocumentsNavItems(): NavChild[] {
-  return (
-    NAVIGATION_GROUPS.find((g) => g.label === DOCUMENTS_GROUP_LABEL)?.items ?? []
-  );
+export function getDocumentsNavItems(): NavLeaf[] {
+  // Legacy: top-level group named "Documents".
+  const legacy = NAVIGATION_GROUPS.find((g) => g.label === DOCUMENTS_GROUP_LABEL);
+  if (legacy?.items?.length) return legacy.items;
+
+  // Current: "Document Management" group contains a "Documents" parent with children.
+  for (const group of NAVIGATION_GROUPS) {
+    for (const item of group.items) {
+      if (item.label === DOCUMENTS_PARENT_LABEL && item.children?.length) {
+        return item.children;
+      }
+    }
+  }
+  return [];
 }
 
 /** True when `href` is the section (or a child route of the section). */
-function isItemActive(pathname: string, item: NavChild): boolean {
-  const prefix = item.matchPrefix ?? item.href;
+function isItemActive(pathname: string, item: NavLeaf): boolean {
+  const href = item.href ?? "";
+  if (!href) return false;
+  if (item.exact || href === "/legai") return pathname === href;
+  const prefix = item.matchPrefix ?? href;
   return pathname === prefix || pathname.startsWith(`${prefix}/`);
 }
 

@@ -106,6 +106,23 @@ class Settings(BaseSettings):
     # Additive coexistence schema for live Prisma DB. Empty = default/public.
     db_schema: str = "legal_platform"
 
+    # Integrations
+    integration_encryption_key: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("INTEGRATION_ENCRYPTION_KEY", "ENCRYPTION_KEY"),
+    )
+    google_client_id: str | None = None
+    google_client_secret: str | None = None
+    google_redirect_uri: str | None = None
+    microsoft_client_id: str | None = None
+    microsoft_client_secret: str | None = None
+    microsoft_redirect_uri: str | None = None
+    microsoft_tenant_id: str = "common"
+    openai_api_key: str | None = None
+    anthropic_api_key: str | None = None
+    frontend_base_url: str = Field(default="http://localhost:3000", validation_alias=AliasChoices("FRONTEND_BASE_URL", "NEXT_PUBLIC_APP_URL", "APP_URL"))
+    backend_public_url: str = Field(default="http://localhost:8000", validation_alias=AliasChoices("BACKEND_PUBLIC_URL", "PUBLIC_BACKEND_URL"))
+
     @field_validator("retrieval_backend")
     @classmethod
     def _pg_only(cls, v: str) -> str:

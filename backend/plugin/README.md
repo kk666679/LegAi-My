@@ -298,7 +298,9 @@ flowchart LR
   CITGATE --> COMPLETE[Completed or failed + audit]
 ```
 
-### MCP request lifecycle (current)
+### MCP
+
+> Python 3.14+: `mcp==2.3.0` requires `starlette>=0.48.0` (pinned in `pyproject.toml`/`requirements.txt`). request lifecycle (current)
 
 ```mermaid
 sequenceDiagram

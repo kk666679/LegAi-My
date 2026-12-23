@@ -1,5 +1,5 @@
 import * as React from "react";
-import { DashboardShell } from "@/components/lawmate/DashboardShell";
+import { DashboardShell } from "@/components/dashboard";
 import { AutomationsSidebar } from "./_components/sidebar";
 
 export default function AutomationsLayout({ children }: { children: React.ReactNode }) {

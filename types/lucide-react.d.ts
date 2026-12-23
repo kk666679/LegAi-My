@@ -194,6 +194,8 @@ declare module 'lucide-react' {
   export const PlayCircle: any
   export const PlayIcon: any
   export const Plug: any
+  export const PlugZap: any
+  export const Unplug: any
   export const Plus: any
   export const PlusIcon: any
   export const Printer: any

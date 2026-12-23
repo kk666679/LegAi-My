@@ -76,13 +76,20 @@ import {
 
 ## App Router integration
 
-Dashboard pages under `app/legai/(dashboard)` should consume this library
-through its public barrel (`@/components/dashboard`). Keep route/domain
-translation in the owning route tree—for example, research view models belong
-in `app/legai/(dashboard)/research/_components/legai-dashboard-adapters.ts`—
-so this package remains independent of route-specific data and orchestration.
-The shared application shell is exposed to legacy callers through
-`@/components/lawmate/DashboardShell`.
+`@/components/dashboard` is the single source of truth for the dashboard shell
+and workspace primitives.
+
+- **Shell (canonical):** `DashboardShell` (+ `DashboardShellVariant` = `workspace` |
+  `focus` | `bare`), `DashboardLayout`, `Sidebar`/`SidebarWithCollapse`. All
+  `/app/legai/(dashboard)/*` layouts import `DashboardShell` from
+  `@/components/dashboard`.
+- **Legacy shim:** `@/components/lawmate/DashboardShell` re-exports the dashboard
+  shell for backward compatibility; do not add logic there.
+- **Workspace primitives:** metrics/state/IRAC/sources/artifacts/usage/activity/
+  saved-research exported from this barrel.
+- Keep route/domain translation in the owning route tree (e.g.
+  `app/legai/(dashboard)/research/_components/legai-dashboard-adapters.ts`) so
+  this package stays independent of route-specific orchestration.
 
 ## Component reference
 

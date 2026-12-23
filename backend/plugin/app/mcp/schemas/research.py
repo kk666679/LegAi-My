@@ -42,6 +42,7 @@ class ResearchResult(BaseModel):
 
 
 class ResearchResponse(BaseModel):
+    query_id: str | None = None
     query: str
     results: list[ResearchResult] = Field(default_factory=list)
     count: int = 0

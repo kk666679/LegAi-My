@@ -20,12 +20,19 @@ VERIFIED_DOMAIN_MAP_PATH = DATA_DIR / "lom_verified_domain_map.json"
 
 
 @lru_cache(maxsize=1)
-def load_verified_catalog() -> list[dict[str, Any]]:
-    """Load the verified LOM catalog (list of LegalRecord-shaped dicts)."""
+def load_verified_catalog_records() -> list[dict[str, Any]]:
+    """Load the verified LOM catalog as a list of LegalRecord-shaped dicts."""
     data = json.loads(VERIFIED_CATALOG_PATH.read_text(encoding="utf-8"))
     if not isinstance(data, list):
         raise ValueError("lom_verified_catalog.json must be a JSON list")
     return data
+
+
+@lru_cache(maxsize=1)
+def load_verified_catalog() -> dict[str, dict[str, Any]]:
+    """Load the verified LOM catalog indexed by record id (non-empty dict)."""
+    records = load_verified_catalog_records()
+    return {str(r.get("id")): r for r in records if isinstance(r, dict) and r.get("id")}
 
 
 @lru_cache(maxsize=1)
@@ -58,14 +65,14 @@ def load_verified_domain_map() -> dict[str, Any]:
 @lru_cache(maxsize=1)
 def verified_catalog_by_id() -> dict[str, dict[str, Any]]:
     """Index verified catalog records by record id."""
-    return {str(r.get("id")): r for r in load_verified_catalog() if r.get("id")}
+    return load_verified_catalog()
 
 
 @lru_cache(maxsize=1)
 def verified_catalog_by_act_no() -> dict[int, dict[str, Any]]:
     """Index verified catalog records by act number (non-null)."""
     out: dict[int, dict[str, Any]] = {}
-    for r in load_verified_catalog():
+    for r in load_verified_catalog_records():
         act_no = r.get("actNo")
         if isinstance(act_no, int):
             out[act_no] = r
@@ -91,6 +98,7 @@ __all__ = [
     "reconcile",
     "schemas",
     "load_verified_catalog",
+    "load_verified_catalog_records",
     "load_unverified_records",
     "load_source_snapshot_hashes",
     "load_verified_domain_map",
