@@ -20,7 +20,7 @@ export default function CorporatePage() {
         title="Corporate Legal"
         description="Corporate documents, contract management, governance frameworks, compliance tracking, and risk intelligence for legal departments."
         breadcrumbs={[
-          { label: 'Solutions', href: '/solutions' },
+          { label: 'Solutions', href: '/legai/solutions' },
           { label: 'Corporate' },
         ]}
         actions={

@@ -4,13 +4,9 @@ import uuid
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
+from fastapi import HTTPException
 from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
-
-def _http_error(status_code: int, detail: str):
-    from fastapi import HTTPException
-    return HTTPException(status_code=status_code, detail=detail)
-
 
 from app.models.agent import AgentRun, HumanApproval
 from app.models.audit import AuditEvent
@@ -18,7 +14,15 @@ from app.models.document import DocumentRecord
 from app.models.matter import Matter
 from app.models.rbac import MatterMember, User
 from app.schemas.common import decode_cursor, encode_cursor
-from app.schemas.matter import AlertOut, MatterCreate, MatterEventCreate, MatterOut, MatterTimelineEventOut, MatterUpdate
+from app.schemas.matter import (
+    MatterCreate,
+    MatterEventCreate,
+    MatterUpdate,
+)
+
+
+def _http_error(status_code: int, detail: str):
+    return HTTPException(status_code=status_code, detail=detail)
 
 
 def _utcnow() -> datetime:
@@ -259,16 +263,17 @@ class MatterService:
         user_id = str(user.get("id")) if user else None
         uid = _parse_user_uuid(user)
         if uid is not None:
-            session.add(
-                MatterMember(
-                    matter_id=matter.id,
-                    user_id=uid,
-                    role="owner",
-                    permissions={"read": True, "write": True, "admin": True},
+            # Only create membership when the referenced user exists (dev fallback may be synthetic).
+            user_exists = (await session.execute(select(User.id).where(User.id == uid))).scalar_one_or_none()
+            if user_exists is not None:
+                session.add(
+                    MatterMember(
+                        matter_id=matter.id,
+                        user_id=uid,
+                        role="owner",
+                        permissions={"read": True, "write": True, "admin": True},
+                    )
                 )
-            )
-        elif not user_id:
-            pass
 
         from app.services.audit import append_audit_event
 

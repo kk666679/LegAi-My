@@ -3,7 +3,6 @@
 import * as React from "react";
 import { useParams } from "next/navigation";
 import { apiClient } from "@/clients";
-import { DashboardShell } from "@/components/lawmate/DashboardShell";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -22,39 +21,34 @@ export default function DebateDetailPage() {
 
   if (isLoading) {
     return (
-      <DashboardShell>
-        <div className="space-y-6 p-4 lg:p-6">
-          <DebateNavigation />
-          <Skeleton className="h-8 w-64" />
-          <Skeleton className="h-40 w-full" />
-        </div>
-      </DashboardShell>
+      <div className="space-y-6">
+        <DebateNavigation />
+        <Skeleton className="h-8 w-64" />
+        <Skeleton className="h-40 w-full" />
+      </div>
     );
   }
 
   if (isError || !data) {
     return (
-      <DashboardShell>
-        <div className="space-y-6 p-4 lg:p-6">
-          <DebateNavigation />
-          <div className="text-center py-12">
-            <Swords className="size-12 mx-auto text-destructive" />
-            <h2 className="mt-4 text-xl font-semibold">Debate not found</h2>
-            <p className="mt-2 text-muted-foreground">The debate job you're looking for doesn't exist or you don't have access.</p>
-            <Button asChild className="mt-4"><Link href="/legai/debate">Back to debates</Link></Button>
-          </div>
+      <div className="space-y-6">
+        <DebateNavigation />
+        <div className="text-center py-12">
+          <Swords className="size-12 mx-auto text-destructive" />
+          <h2 className="mt-4 text-xl font-semibold">Debate not found</h2>
+          <p className="mt-2 text-muted-foreground">The debate job you're looking for doesn't exist or you don't have access.</p>
+          <Button asChild className="mt-4"><Link href="/legai/debate">Back to debates</Link></Button>
         </div>
-      </DashboardShell>
+      </div>
     );
   }
 
   const rounds = Array.isArray(data.rounds) ? data.rounds : [];
 
   return (
-    <DashboardShell>
-      <div className="space-y-6">
-        <DebateNavigation />
-        <PageHeader
+    <div className="space-y-6">
+      <DebateNavigation />
+      <PageHeader
           title="Debate Result"
           description={
             <>
@@ -108,6 +102,5 @@ export default function DebateDetailPage() {
           </div>
         )}
       </div>
-    </DashboardShell>
   );
 }

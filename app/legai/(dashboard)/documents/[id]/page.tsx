@@ -4,7 +4,6 @@ import * as React from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { apiClient } from "@/clients";
-import { DashboardShell } from "@/components/lawmate/DashboardShell";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -54,7 +53,7 @@ export default function DocumentDetailPage() {
 
   if (loading) {
     return (
-      <DashboardShell>
+      <>
         <div className="space-y-6 p-4 lg:p-6">
           <div className="flex items-center gap-4">
             <Skeleton className="h-8 w-48" />
@@ -67,13 +66,13 @@ export default function DocumentDetailPage() {
             <TabsContent value="preview"><div className="p-4 space-y-4">{Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-20 w-full" />)}</div></TabsContent>
           </Tabs>
         </div>
-      </DashboardShell>
+      </>
     );
   }
 
   if (failed || !document.data) {
     return (
-      <DashboardShell>
+      <>
         <div className="space-y-6 p-4 lg:p-6">
           <div className="text-center py-12">
             <FileText className="size-12 mx-auto text-destructive" />
@@ -82,14 +81,14 @@ export default function DocumentDetailPage() {
             <Button asChild className="mt-4"><Link href="/legai/documents">Back to documents</Link></Button>
           </div>
         </div>
-      </DashboardShell>
+      </>
     );
   }
 
   const doc = document.data;
 
   return (
-    <DashboardShell>
+    <>
       <div className="space-y-6">
         <PageHeader
           title={doc.title}
@@ -323,7 +322,7 @@ export default function DocumentDetailPage() {
           </TabsContent>
         </Tabs>
       </div>
-    </DashboardShell>
+    </>
   );
 }
 

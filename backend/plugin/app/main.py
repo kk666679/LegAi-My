@@ -10,6 +10,8 @@ from prometheus_client import make_asgi_app
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agents import get_available_agent_types
+from app.api.v1.legal import router as legal_router
+from app.api.v1.matters import router as matters_router
 from app.core.config import get_settings
 from app.core.db import engine, get_db
 from app.core.logging import configure_logging, get_logger
@@ -19,10 +21,7 @@ from app.core.tracing import TracingMiddleware, configure_tracing
 from app.mcp.server import lifecycle as mcp_lifecycle
 from app.mcp.server import mcp
 from app.schemas.agent import AgentRunAccepted, AgentRunOut, AgentRunRequest
-from app.schemas.document import DocumentOut, DocumentStatusOut
-from app.schemas.matter import MatterOut
-from app.api.v1.matters import router as matters_router
-from app.api.v1.legal import router as legal_router
+from app.schemas.document import DocumentOut
 from app.schemas.rag import RAGQueryRequest, RAGQueryResponse
 from app.services.agents import AgentService
 from app.services.approvals import ApprovalService
@@ -116,6 +115,7 @@ async def health():
 async def login(body: dict, session: AsyncSession = Depends(get_db)):
     """Authenticate user and return JWT token."""
     from sqlalchemy import select
+
     from app.core.security import create_access_token, verify_password
     from app.models.rbac import User
 
@@ -142,8 +142,9 @@ async def login(body: dict, session: AsyncSession = Depends(get_db)):
 
     # Development-only fallback for local bootstrap; never in production.
     if settings.app_env == "development" and settings.allow_dev_login:
-        token = create_access_token(subject=email, settings=settings, extra={"role": "lawyer", "email": email})
-        return {"access_token": token, "token_type": "bearer", "user": {"id": email, "email": email, "role": "lawyer", "dev_fallback": True}}
+        dev_user_id = "00000000-0000-0000-0000-000000000001"
+        token = create_access_token(subject=dev_user_id, settings=settings, extra={"role": "dev", "email": email, "name": "Development User"})
+        return {"access_token": token, "token_type": "bearer", "user": {"id": dev_user_id, "email": email, "name": "Development User", "role": "dev", "dev_fallback": True}}
 
     raise HTTPException(status_code=401, detail="Invalid credentials")
 
@@ -152,6 +153,7 @@ async def login(body: dict, session: AsyncSession = Depends(get_db)):
 async def get_current_user_info(user: dict = Depends(current_user), session: AsyncSession = Depends(get_db)):
     # Enrich token claims with DB user profile when available.
     from sqlalchemy import select
+
     from app.models.rbac import User
 
     user_id = str(user.get("id") or "")
@@ -330,7 +332,7 @@ async def upload_document(
     except Exception as exc:
         from app.services.documents import DocumentIngestionError
         if isinstance(exc, DocumentIngestionError):
-            raise HTTPException(status_code=400, detail=str(exc))
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
         raise
     status_obj = await DocumentService.get_ingestion_status(session, matter_id=matter_id, doc_id=rec.id)
     payload = DocumentOut.model_validate(rec).model_dump()
@@ -375,8 +377,8 @@ async def list_documents_global(
 ):
     """List documents across matters the user can access (matter-scoped authorization)."""
     from sqlalchemy import select
+
     from app.models.document import DocumentRecord
-    from app.services.matters import MatterService
 
     visible = await MatterService._visible_matter_ids(session, user)
     if visible == []:
@@ -422,8 +424,8 @@ async def documents_stats_global(
 ):
     """Aggregate document stats across matters the user can access."""
     from sqlalchemy import select
+
     from app.models.document import DocumentRecord
-    from app.services.matters import MatterService
 
     visible = await MatterService._visible_matter_ids(session, user)
     if visible == []:

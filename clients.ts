@@ -60,10 +60,13 @@ function resolveFastApiEndpoint(namespace: string, procedure: string, input?: un
 
   if (namespace === "documents") {
     if ((procedure === "list" || procedure === "getByMatter") && matterId) return { path: `/v1/matters/${matterId}/documents`, method: "GET" };
+    if ((procedure === "list" || procedure === "getByMatter") && !matterId) return { path: "/v1/documents", method: "GET" };
+    if (procedure === "stats" && !matterId) return { path: "/v1/documents/stats", method: "GET" };
+    if ((procedure === "create" || procedure === "upload") && matterId) return { path: `/v1/matters/${matterId}/documents`, method: "POST" };
     if (procedure === "getById" && matterId && docId) return { path: `/v1/matters/${matterId}/documents/${docId}`, method: "GET" };
+    if (procedure === "getById" && !matterId && docId) return { path: `/v1/documents/${docId}`, method: "GET" };
     if (procedure === "delete" && matterId && docId) return { path: `/v1/matters/${matterId}/documents/${docId}`, method: "DELETE" };
-    if (procedure === "status" && matterId && docId) return { path: `/v1/matters/${matterId}/documents/${docId}/status`, method: "GET" };
-    // Global list not supported by plugin; return empty via client normalization.
+    if ((procedure === "status" || procedure === "getStatus") && matterId && docId) return { path: `/v1/matters/${matterId}/documents/${docId}/status`, method: "GET" };
   }
 
   if (namespace === "hitl") {
@@ -134,7 +137,8 @@ function normalize(namespace: string, procedure: string, data: unknown): unknown
     if (procedure === "getRiskScores") {
       if (Array.isArray(payload)) return payload;
       if (Array.isArray(p.items)) return p.items;
-      return []; // unavailable => empty, UI shows "No risk scores"
+      if (p && p.available === false) return { available: false, items: [], reason: p.reason ?? "Risk scoring service not configured" };
+      return [];
     }
     if (procedure === "getAlerts") {
       const items = Array.isArray(payload) ? payload : Array.isArray(p.items) ? p.items : [];
@@ -143,9 +147,28 @@ function normalize(namespace: string, procedure: string, data: unknown): unknown
   }
 
   if (namespace === "documents") {
-    if (procedure === "list") {
-      const items = Array.isArray(payload) ? payload : Array.isArray(r.documents) ? r.documents : Array.isArray(p.items) ? p.items : [];
-      return { documents: items, total: r.count ?? p.total ?? items.length, nextCursor: null, hasMore: false };
+    const normDoc = (d: any) => ({
+      ...d,
+      matterId: d.matterId ?? d.matter_id,
+      matter_id: d.matter_id ?? d.matterId,
+      docType: d.docType ?? d.doc_type,
+      doc_type: d.doc_type ?? d.docType,
+      title: d.title ?? d.filename ?? d.name,
+      name: d.name ?? d.filename ?? d.title,
+      createdAt: d.createdAt ?? d.created_at,
+      updatedAt: d.updatedAt ?? d.updated_at ?? d.createdAt ?? d.created_at,
+      status: d.status ?? (d.meta?.status ?? 'uploaded'),
+      progress: typeof d.progress === 'number' ? d.progress : (d.status === 'completed' ? 100 : d.status === 'failed' ? 100 : 0),
+      error: d.error ?? d.meta?.error ?? null,
+      chunkCount: d.chunkCount ?? d.chunk_count ?? d.meta?.chunk_count ?? 0,
+      hasEmbeddings: d.hasEmbeddings ?? d.has_embeddings ?? d.meta?.has_embeddings ?? false,
+    });
+    if (procedure === "list" || procedure === "getByMatter") {
+      const items = (Array.isArray(payload) ? payload : Array.isArray(r.documents) ? r.documents : Array.isArray(p.items) ? p.items : []).map(normDoc);
+      return { documents: items, total: r.count ?? r.total ?? p.total ?? items.length, nextCursor: r.nextCursor ?? p.nextCursor ?? null, hasMore: Boolean(r.hasMore ?? p.hasMore ?? false) };
+    }
+    if (["getById", "create", "upload", "status", "getStatus"].includes(procedure)) {
+      return normDoc(payload ?? {});
     }
   }
 
@@ -166,16 +189,42 @@ async function restRequest(namespace: string, procedure: string, input?: unknown
     throw new Error(`Not connected: ${namespace}.${procedure} is not implemented by the FastAPI plugin.`);
   }
 
-  // Special-case documents.list without matterId -> not supported globally.
-  if (namespace === "documents" && (procedure === "list" || procedure === "stats") && !pickId(input, "matterId", "matter_id")) {
-    if (procedure === "stats") return { total: 0, byStatus: {} };
-    return { documents: [], total: 0, nextCursor: null, hasMore: false };
+  const r = asRecord(input);
+
+  // Multipart upload: browser FormData -> Next relay -> FastAPI.
+  if (namespace === "documents" && (procedure === "create" || procedure === "upload")) {
+    const matterId = pickId(input, "matterId", "matter_id");
+    if (!matterId) throw new Error("matterId is required for document upload");
+    const form = new FormData();
+    const file = (r.file as any) ?? (r.document as any);
+    if (!(file instanceof File) && !(typeof Blob !== "undefined" && file instanceof Blob)) {
+      throw new Error("file is required for document upload");
+    }
+    form.append("file", file as Blob, (file as File).name || "upload.bin");
+    const qs = new URLSearchParams();
+    for (const k of ["jurisdiction", "language", "doc_type", "docType"]) {
+      const v = r[k];
+      if (v) qs.set(k === "docType" ? "doc_type" : k, String(v));
+    }
+    const token = getToken();
+    const res = await fetch(`/api/v1/matters/${matterId}/documents${qs.toString() ? `?${qs}` : ""}`, {
+      method: "POST",
+      headers: { ...(token ? { authorization: `Bearer ${token}` } : {}) },
+      body: form,
+    });
+    const text = await res.text();
+    let data: unknown = null;
+    if (text) { try { data = JSON.parse(text); } catch { data = text; } }
+    if (!res.ok) {
+      const msg = (typeof data === "object" && data && ((data as any).detail || (data as any).message || (data as any).error?.message)) || `Upload failed (${res.status})`;
+      throw new Error(String(msg));
+    }
+    return normalize(namespace, procedure, data);
   }
 
   const endpoint = resolveFastApiEndpoint(namespace, procedure, input);
   let path = `/api/v1${endpoint.path.replace(/^\/v1/, "")}`;
   let body: string | undefined;
-  const r = asRecord(input);
 
   if (endpoint.method === "GET") {
     const search = new URLSearchParams();
@@ -276,7 +325,14 @@ function procedureProxy(namespace: string): UnknownRecord {
 export const apiClient: any = new Proxy({} as UnknownRecord, {
   get(_target, namespace: string) {
     if (namespace === "useUtils") {
-      return () => apiClient;
+      return () => ({
+        matters: {
+          list: { invalidate: async () => undefined },
+          stats: { invalidate: async () => undefined },
+          getTimeline: { invalidate: async () => undefined },
+        },
+        clients: { list: { invalidate: async () => undefined } },
+      });
     }
     return procedureProxy(namespace);
   },

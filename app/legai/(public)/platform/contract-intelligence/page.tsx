@@ -20,7 +20,7 @@ export default function ContractIntelligencePage() {
         title="Contract Intelligence"
         description="Upload contracts and let AI extract key terms, identify risks, detect playbook deviations, and generate redlines — with human verification at every step."
         breadcrumbs={[
-          { label: 'Platform', href: '/platform' },
+          { label: 'Platform', href: '/legai/platform' },
           { label: 'Contract Intelligence' },
         ]}
         actions={
@@ -98,7 +98,7 @@ export default function ContractIntelligencePage() {
               <Link href="/legai/contracts">Open Contract Analyzer</Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/platform">Back to Platform</Link>
+              <Link href="/legai/platform">Back to Platform</Link>
             </Button>
           </div>
         </div>

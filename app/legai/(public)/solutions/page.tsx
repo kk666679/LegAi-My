@@ -18,32 +18,32 @@ const SOLUTIONS = [
     icon: <Building2 className="size-5" />,
     title: 'Law Firms',
     description: 'Matter lifecycle, client management, legal research, drafting, billing intelligence, knowledge management, and team analytics.',
-    href: '/solutions/law-firms',
+    href: '/legai/solutions/law-firms',
     badge: 'Popular',
   },
   {
     icon: <Briefcase className="size-5" />,
     title: 'In-House Legal',
     description: 'Contract lifecycle, obligations tracking, risk monitoring, regulatory alerts, legal requests, and executive reporting.',
-    href: '/solutions/in-house',
+    href: '/legai/solutions/in-house',
   },
   {
     icon: <Gavel className="size-5" />,
     title: 'Litigation',
     description: 'Case chronology, evidence management, authority research, argument preparation, debate simulation, and deadline monitoring.',
-    href: '/solutions/litigation',
+    href: '/legai/solutions/litigation',
   },
   {
     icon: <FileSignature className="size-5" />,
     title: 'Corporate',
     description: 'Corporate documents, contracts, governance, compliance, risk management, and board/legal workflows.',
-    href: '/solutions/corporate',
+    href: '/legai/solutions/corporate',
   },
   {
     icon: <Shield className="size-5" />,
     title: 'Compliance',
     description: 'Regulatory monitoring, framework mapping, obligations tracking, controls, evidence, alerts, and audit.',
-    href: '/solutions/compliance',
+    href: '/legai/solutions/compliance',
   },
 ];
 
@@ -107,7 +107,7 @@ export default function SolutionsPage() {
           </p>
           <div className="flex gap-3 justify-center">
             <Button asChild>
-              <Link href="/platform">Explore Platform</Link>
+              <Link href="/legai/platform">Explore Platform</Link>
             </Button>
             <Button asChild variant="outline">
               <Link href="/legai">Open Workspace</Link>

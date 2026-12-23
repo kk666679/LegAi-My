@@ -1,5 +1,12 @@
 from legal_kb.provenance import build_chunk, sha256_text
-from legal_kb.schemas import LegalRecord, SourceTimeline, SystemTimeline, Verification, VerificationState, EffectiveStatus
+from legal_kb.schemas import (
+    EffectiveStatus,
+    LegalRecord,
+    SourceTimeline,
+    SystemTimeline,
+    Verification,
+    VerificationState,
+)
 
 
 def test_chunk_inherits_source_timeline_and_gets_own_hash():

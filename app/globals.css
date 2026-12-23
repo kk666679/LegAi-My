@@ -189,12 +189,79 @@ body {
 
 html {
   font-size: 16px;
+  width: 100%;
+  min-height: 100%;
   overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
+  width: 100%;
   min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
   overflow-x: hidden;
+  overscroll-behavior-x: none;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+[role="button"],
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+main,
+section,
+article,
+aside,
+nav {
+  min-width: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+pre,
+code,
+kbd,
+samp {
+  overflow-wrap: anywhere;
+}
+
+[data-radix-popper-content-wrapper] {
+  max-width: calc(100vw - 1rem) !important;
+}
+
+[role="dialog"],
+[role="alertdialog"] {
+  max-width: calc(100vw - 1.5rem);
+  max-height: calc(100dvh - 1.5rem);
 }
 
 @layer utilities {
@@ -223,7 +290,6 @@ body {
 
 
 @media (max-width: 640px) {
-  html { font-size: 14px; }
   :root {
     --spacing-card-padding: 1.25rem;
     --spacing-section-gap: 1.5rem;
@@ -363,6 +429,148 @@ body {
 }
 @media (min-width: 768px) {
   .responsive-flex { flex-direction: row; align-items: center; }
+}
+
+.responsive-page {
+  width: 100%;
+  max-width: 1600px;
+  min-width: 0;
+  margin-inline: auto;
+  padding:
+    max(1.25rem, env(safe-area-inset-top))
+    max(1rem, env(safe-area-inset-right))
+    max(1.25rem, env(safe-area-inset-bottom))
+    max(1rem, env(safe-area-inset-left));
+}
+
+.responsive-stack {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.responsive-grid-4 {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.responsive-table {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.responsive-table table {
+  min-width: 640px;
+}
+
+.viewport-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  min-width: 0;
+  width: 100%;
+}
+
+.mobile-only {
+  display: block;
+}
+
+.desktop-only {
+  display: none;
+}
+
+.full-bleed {
+  width: 100%;
+  max-width: none;
+}
+
+@media (min-width: 480px) {
+  .responsive-page {
+    padding-inline: clamp(1.25rem, 4vw, 2rem);
+  }
+
+  .responsive-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .responsive-page {
+    padding: 1.5rem clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .responsive-grid-4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mobile-only {
+    display: none;
+  }
+
+  .desktop-only {
+    display: block;
+  }
+}
+
+@media (min-width: 1024px) {
+  .responsive-page {
+    padding-block: 2rem;
+  }
+
+  .responsive-grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1536px) {
+  .responsive-page {
+    padding-inline: 3rem;
+  }
+
+  .responsive-grid-4 {
+    gap: 1.75rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .responsive-stack > * {
+    width: 100%;
+  }
+
+  [role="dialog"],
+  [role="alertdialog"] {
+    width: calc(100vw - 1rem);
+  }
+
+  .glass-card {
+    max-width: 100%;
+  }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+  [role="dialog"],
+  [role="alertdialog"] {
+    max-height: calc(100dvh - 0.75rem);
+  }
+}
+
+@media (pointer: coarse) {
+  button,
+  [role="button"],
+  input[type="checkbox"],
+  input[type="radio"] {
+    min-height: 44px;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    min-height: auto;
+  }
 }
 
 /* Utilities */
@@ -600,10 +808,30 @@ html, body {
 /* Branded focus states */
 .focus-brand:focus-visible {
   outline: none;
-  ring: 2px;
-  ring-color: hsl(var(--ring));
-  ring-offset: 2px;
-  ring-offset-color: hsl(var(--background));
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+@media print {
+  html,
+  body {
+    min-height: auto;
+    overflow: visible;
+  }
+
+  .responsive-table {
+    overflow: visible;
+  }
+
+  .responsive-table table {
+    min-width: 0;
+  }
+
+  .mobile-only,
+  nav,
+  [role="navigation"] {
+    display: none !important;
+  }
 }
 
 /* Empty state branding */

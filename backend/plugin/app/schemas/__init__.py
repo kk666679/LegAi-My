@@ -1,2 +1,3 @@
+from app.schemas.common import APIResponse, ErrorResponse, PaginatedResponse
 
-from app.schemas.common import APIResponse, PaginatedResponse, ErrorResponse
+__all__ = ["APIResponse", "ErrorResponse", "PaginatedResponse"]

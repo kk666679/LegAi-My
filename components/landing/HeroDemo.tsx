@@ -1,7 +1,7 @@
 // components/landing/HeroDemo.tsx
-import { GlassPanel } from "@/components/legai/GlassPanel";
+import { GlassPanel } from "@/components/shared/GlassPanel";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import LegalTimeline from "@/components/legai/LegalTimeline/LegalTimeline";
+import LegalTimeline from "@/components/timeline/LegalTimeline";
 import { AIWidget } from "@/components/ai/aiwidget";
 
 export function HeroDemo() {

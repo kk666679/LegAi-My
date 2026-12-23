@@ -27,7 +27,7 @@ export default function HITLSecurityPage() {
         title="Human-in-the-Loop Controls"
         description="Six-level authorization framework. Every agent action is classified before execution. Levels 2+ require explicit human approval."
         breadcrumbs={[
-          { label: 'Security', href: '/security' },
+          { label: 'Security', href: '/legai/security' },
           { label: 'HITL Controls' },
         ]}
         actions={

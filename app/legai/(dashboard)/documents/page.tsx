@@ -2,9 +2,8 @@
 
 import * as React from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { Plus, Upload, Filter, X, FileText, Search, BookTemplate, Sparkles, Star, Share2, Library, Archive, Trash2, History } from "lucide-react";
+import { Upload, Filter, X, FileText, BookTemplate, Sparkles, Star, Share2, Library, Archive, Trash2, History } from "lucide-react";
 import { apiClient } from "@/clients";
-import { DashboardShell } from "@/components/lawmate/DashboardShell";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -15,11 +14,10 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Skeleton } from "@/components/ui/skeleton";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { EmptyState } from "@/components/shared/EmptyState";
-import { UploadDialog } from "@/components/lawmate/UploadDialog";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 
-const DOC_STATUS = ["draft", "review", "approved", "archived"] as const;
+const DOC_STATUS = ["uploaded", "queued", "processing", "completed", "failed", "draft", "review", "approved", "archived"] as const;
 const DOC_TYPE = [
   "CONTRACT", "BRIEF", "MOTION", "MEMORANDUM", "PLEADING", "AGREEMENT", "LETTER", "OTHER"
 ] as const;
@@ -27,14 +25,24 @@ const DOC_TYPE = [
 type DocStatus = typeof DOC_STATUS[number];
 type DocType = typeof DOC_TYPE[number];
 
-const STATUS_LABELS: Record<DocStatus, string> = {
+const STATUS_LABELS: Record<string, string> = {
+  uploaded: "Uploaded",
+  queued: "Queued",
+  processing: "Processing",
+  completed: "Indexed",
+  failed: "Failed",
   draft: "Draft",
   review: "Review",
   approved: "Approved",
   archived: "Archived",
 };
 
-const STATUS_COLORS: Record<DocStatus, string> = {
+const STATUS_COLORS: Record<string, string> = {
+  uploaded: "bg-gray-100 text-gray-700",
+  queued: "bg-amber-100 text-amber-700",
+  processing: "bg-blue-100 text-blue-700",
+  completed: "bg-green-100 text-green-700",
+  failed: "bg-red-100 text-red-700",
   draft: "bg-gray-100 text-gray-700",
   review: "bg-blue-100 text-blue-700",
   approved: "bg-green-100 text-green-700",
@@ -44,7 +52,6 @@ const STATUS_COLORS: Record<DocStatus, string> = {
 export default function DocumentsPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [uploadOpen, setUploadOpen] = React.useState(false);
 
   const getParam = (key: string) => searchParams.get(key) ?? undefined;
 
@@ -59,7 +66,13 @@ export default function DocumentsPage() {
     cursor: getParam("cursor") ?? undefined,
   };
 
-  const { data, isLoading, isError, error, refetch } = apiClient.documents.list.useQuery(filters);
+  const { data, isLoading, isError, error, refetch } = apiClient.documents.list.useQuery(filters, {
+    staleTime: 10_000,
+    refetchInterval: (q: any) => {
+      const docs = (q?.state?.data as any)?.documents ?? [];
+      return docs.some((d: any) => ["uploaded", "queued", "processing"].includes(d.status)) ? 5000 : false;
+    },
+  });
   const stats = apiClient.documents.stats.useQuery(undefined, { staleTime: 30_000 });
 
   const documents = data?.documents ?? [];
@@ -93,11 +106,11 @@ export default function DocumentsPage() {
   };
 
   return (
-    <DashboardShell>
+    <>
       <div className="space-y-6">
         <PageHeader
           title="Documents"
-          description="Manage legal documents across your workspace."
+          description="Matter-scoped documents ingested by the FastAPI plugin."
           actions={
             <>
               {hasActiveFilters && (
@@ -105,11 +118,8 @@ export default function DocumentsPage() {
                   <X className="size-3.5" /> Clear filters
                 </Button>
               )}
-              <Button variant="outline" size="sm" onClick={() => setUploadOpen(true)} className="gap-1.5">
-                <Upload className="size-3.5" /> Upload
-              </Button>
-              <Button onClick={() => router.push("/legai/documents/new")} size="sm" className="gap-1.5">
-                <Plus className="size-3.5" /> New document
+              <Button variant="outline" size="sm" onClick={() => router.push("/legai/matters")} className="gap-1.5">
+                <Upload className="size-3.5" /> Upload via Matter
               </Button>
             </>
           }
@@ -317,9 +327,7 @@ export default function DocumentsPage() {
               <EmptyState
                 icon={FileText}
                 title="No documents found"
-                description="Upload a contract, brief or memorandum to analyse it with AI."
-                action="Upload document"
-                actionHref="/legai/documents/new"
+                description="Upload documents from a matter to ingest them for matter-scoped retrieval. Global upload is gated until a matter is selected."
               />
             ) : (
               <ScrollArea className="max-h-[600px]">
@@ -329,26 +337,27 @@ export default function DocumentsPage() {
                       <TableHead className="w-[350px]">Document</TableHead>
                       <TableHead className="w-[150px]">Type</TableHead>
                       <TableHead className="w-[120px]">Status</TableHead>
-                      <TableHead className="w-[80px]">Version</TableHead>
+                      <TableHead className="w-[80px]">Chunks</TableHead>
                       <TableHead className="w-[130px]">Updated</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {documents.map((d: { id: string; title: string; docType: string; status: string; version: number; updatedAt: string }) => (
+                    {documents.map((d: any) => (
                       <TableRow key={d.id} className="cursor-pointer hover:bg-accent/40" onClick={() => router.push(`/legai/documents/${d.id}/preview`)}>
                         <TableCell className="font-medium">
-                          <div className="truncate">{d.title}</div>
+                          <div className="truncate">{d.title ?? d.filename}</div>
+                          <div className="text-xs text-muted-foreground truncate">{d.matterId ? `Matter ${String(d.matterId).slice(0, 8)}` : ""}{d.error ? ` · ${d.error}` : ""}</div>
                         </TableCell>
                         <TableCell>
-                          <Badge variant="secondary" className="text-xs">{d.docType}</Badge>
+                          <Badge variant="secondary" className="text-xs">{d.docType ?? d.doc_type ?? "document"}</Badge>
                         </TableCell>
                         <TableCell>
-                          <Badge variant="outline" className={cn(STATUS_COLORS[d.status as DocStatus])}>
-                            {STATUS_LABELS[d.status as DocStatus] ?? d.status}
+                          <Badge variant="outline" className={cn(STATUS_COLORS[d.status] ?? "bg-gray-100 text-gray-700")}>
+                            {STATUS_LABELS[d.status] ?? d.status}
                           </Badge>
                         </TableCell>
-                        <TableCell className="text-sm text-muted-foreground">v{d.version}</TableCell>
-                        <TableCell className="text-sm text-muted-foreground">{formatDate(d.updatedAt)}</TableCell>
+                        <TableCell className="text-sm text-muted-foreground">{d.chunkCount ?? d.chunk_count ?? 0}</TableCell>
+                        <TableCell className="text-sm text-muted-foreground">{formatDate(d.updatedAt ?? d.created_at)}</TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
@@ -372,8 +381,7 @@ export default function DocumentsPage() {
         </Card>
       </div>
 
-      <UploadDialog open={uploadOpen} onOpenChange={setUploadOpen} />
-    </DashboardShell>
+    </>
   );
 }
 

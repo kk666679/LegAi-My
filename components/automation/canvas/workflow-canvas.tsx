@@ -73,7 +73,7 @@ function CanvasInner({
         nodeTypes={nodeTypes as NodeTypes}
         defaultViewport={{ x: 30, y: 30, zoom: 0.65 }}
         proOptions={{ hideAttribution: true }}
-        colorMode={dark ? "dark" : "light"}
+        forceColorMode={dark ? 'dark' : 'light'}
         fitView
         minZoom={0.2}
         maxZoom={2}

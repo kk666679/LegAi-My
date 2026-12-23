@@ -2,8 +2,7 @@
 // app/legai/research/_components/research-compare.tsx
 import * as React from "react";
 import { useResearch } from "./use-research";
-import { SourceCard } from "@/components/dashboard/SourceCard";
-import { DashboardStateBoundary } from "@/components/dashboard/DashboardState";
+import { DashboardStateBoundary, SourceCard } from "@/components/dashboard";
 import { toDashboardStatus } from "./legai-dashboard-adapters";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";

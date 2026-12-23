@@ -190,9 +190,9 @@ function LoginForm() {
 
           <p className="mt-6 text-center text-xs text-muted-foreground">
             By signing in, you agree to our{" "}
-            <Link href="/terms" className="hover:underline">Terms of Service</Link>{" "}
+            <Link href="/legai/terms" className="hover:underline">Terms of Service</Link>{" "}
             and{" "}
-            <Link href="/privacy" className="hover:underline">Privacy Policy</Link>
+            <Link href="/legai/privacy" className="hover:underline">Privacy Policy</Link>
             .
           </p>
         </div>

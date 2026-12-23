@@ -4,7 +4,6 @@ import * as React from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Plus, Upload, Filter, X, FileCheck, Search, Users, Calendar, ScrollText, BookOpen, FileText, ShieldAlert, BarChart3 } from "lucide-react";
 import { apiClient } from "@/clients";
-import { DashboardShell } from "@/components/lawmate/DashboardShell";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -115,7 +114,7 @@ export default function ContractsPage() {
   };
 
   return (
-    <DashboardShell>
+    <>
       <div className="space-y-6">
         <PageHeader
           title="Contracts"
@@ -403,7 +402,7 @@ export default function ContractsPage() {
       </div>
 
       <CreateContractDialog open={createOpen} onOpenChange={setCreateOpen} onSubmit={handleCreateContract} />
-    </DashboardShell>
+    </>
   );
 }
 

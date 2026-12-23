@@ -8,8 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { toast } from "sonner";
-import { SourceCard } from "@/components/dashboard/SourceCard";
-import { CitationList } from "@/components/dashboard/SourceList";
+import { CitationList, SourceCard } from "@/components/dashboard";
 import { useResearch } from "./use-research";
 import { toDashboardCitations, toDashboardSource } from "./legai-dashboard-adapters";
 

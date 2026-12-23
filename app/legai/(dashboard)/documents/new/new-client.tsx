@@ -53,46 +53,8 @@ export function NewDocumentPage() {
 
   const handleUpload = () => {
     if (files.length === 0) { toast.error("Choose at least one file to upload"); return; }
-    startTransition(async () => {
-      const uploaded = await Promise.all(files.map(async (file) => {
-        try {
-          const formData = new FormData();
-          formData.append("file", file);
-          const response = await fetch("/api/blob/upload", { method: "POST", body: formData });
-          if (!response.ok) throw new Error(`Upload failed (${response.status})`);
-          const blob = await response.json() as {
-            pathname?: string;
-            size?: number;
-            contentType?: string;
-          };
-          if (!blob.pathname) throw new Error("Upload returned no pathname");
-
-          const fileUrl = `${window.location.origin}/api/blob/file?pathname=${encodeURIComponent(blob.pathname)}`;
-          const created = await docMutations.create({
-            title: file.name,
-            content: `Uploaded file: ${file.name}`,
-            docType: "OTHER",
-            fileUrl,
-            fileSize: blob.size ?? file.size,
-            mimeType: blob.contentType ?? file.type,
-          });
-          return { id: created.id, name: file.name };
-        } catch (err) {
-          return {
-            error: err instanceof Error ? err.message : `Failed to upload ${file.name}`,
-            name: file.name,
-          };
-        }
-      }));
-
-      const successfulUploads = uploaded.filter((result): result is { id: string; name: string } => "id" in result);
-      const failedUploads = uploaded.filter((result): result is { error: string; name: string } => "error" in result);
-      successfulUploads.forEach(({ name }) => toast.success(`Uploaded ${name}`));
-      failedUploads.forEach(({ name, error }) => toast.error(`${name}: ${error}`));
-
-      const lastCreatedId = successfulUploads.at(-1)?.id;
-      if (lastCreatedId) router.push(`/legai/documents/${lastCreatedId}/preview`);
-    });
+    toast.error("Select a matter before uploading (M2 requires matter-scoped ingestion).");
+    router.push("/legai/matters");
   };
 
   return (

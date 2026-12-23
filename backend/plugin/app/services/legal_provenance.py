@@ -1,8 +1,7 @@
 from __future__ import annotations
 
 import uuid
-from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from sqlalchemy import select
@@ -18,7 +17,7 @@ def _parse_dt(value: Any) -> datetime | None:
     if value is None:
         return None
     if isinstance(value, datetime):
-        return value if value.tzinfo else value.replace(tzinfo=timezone.utc)
+        return value if value.tzinfo else value.replace(tzinfo=UTC)
     if isinstance(value, str):
         s = value.strip()
         if not s:
@@ -26,7 +25,7 @@ def _parse_dt(value: Any) -> datetime | None:
         if s.endswith("Z"):
             s = s[:-1] + "+00:00"
         dt = datetime.fromisoformat(s)
-        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+        return dt if dt.tzinfo else dt.replace(tzinfo=UTC)
     return None
 
 
@@ -68,7 +67,7 @@ def evaluate_citation_gate(record: dict[str, Any], requested_date: str | None = 
     if not verified_at:
         reasons.append("Missing verification timestamp")
     else:
-        if datetime.now(timezone.utc) - verified_at > MAX_VERIFICATION_AGE:
+        if datetime.now(UTC) - verified_at > MAX_VERIFICATION_AGE:
             reasons.append("Verification is stale")
 
     if requested_date is not None:

@@ -28,12 +28,12 @@ export default function TemplatesPage() {
         title="Document Templates"
         description="Legal document templates for Malaysian practice. Used by the AI Drafting agent with citation validation."
         breadcrumbs={[
-          { label: 'Resources', href: '/resources' },
+          { label: 'Resources', href: '/legai/resources' },
           { label: 'Templates' },
         ]}
         actions={
           <Button asChild>
-            <Link href="/platform/document-drafting">Open Drafting <ArrowRight className="ml-2 size-4" /></Link>
+            <Link href="/legai/platform/document-drafting">Open Drafting <ArrowRight className="ml-2 size-4" /></Link>
           </Button>
         }
       />

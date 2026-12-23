@@ -1,4 +1,4 @@
-// app/legai/research/_components/legai-dashboard-adapters.ts
+// app/legai/(dashboard)/research/_components/legai-dashboard-adapters.ts
 //
 // LegalAI → dashboard view-model bridge.
 //
@@ -9,23 +9,23 @@
 // citations, dates, URLs, or scores — missing fields render gracefully
 // downstream via the dashboard's own fallbacks.
 
-import type {
-  ActivityItem,
-  Citation,
-  DashboardMetric,
-  DashboardStatus,
-  DocumentArtifact,
-  IRACAnalysis,
-  Jurisdiction,
-  Query,
-  QueryResult,
-  QueryStatus,
-  SavedResearchItem,
-  Source,
-  Workflow,
-  WorkflowStatus,
-} from "@/components/dashboard/types";
-import { toIRACStage } from "@/components/dashboard/adapters";
+import {
+  toIRACStage,
+  type ActivityItem,
+  type Citation,
+  type DashboardMetric,
+  type DashboardStatus,
+  type DocumentArtifact,
+  type IRACAnalysis,
+  type Jurisdiction,
+  type Query,
+  type QueryResult,
+  type QueryStatus,
+  type SavedResearchItem,
+  type Source,
+  type Workflow,
+  type WorkflowStatus,
+} from "@/components/dashboard";
 import { AUTHORITY_COURT_LABELS } from "./types";
 import type {
   Authority,

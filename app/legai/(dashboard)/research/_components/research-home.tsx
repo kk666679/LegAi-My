@@ -9,9 +9,7 @@ import { ResearchSearchBar } from "./research-search-bar";
 import { ResearchScopeSelector } from "./research-scope-selector";
 import { SessionCard } from "./session-card";
 import { useResearch } from "./use-research";
-import { DashboardMetrics } from "@/components/dashboard/DashboardMetrics";
-import { RecentActivityFeed } from "@/components/dashboard/RecentActivityFeed";
-import { SavedResearch } from "@/components/dashboard/SavedResearch";
+import { DashboardMetrics, RecentActivityFeed, SavedResearch } from "@/components/dashboard";
 import { apiClient } from "@/clients";
 import {
   toDashboardActivity,

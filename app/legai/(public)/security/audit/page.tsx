@@ -17,7 +17,7 @@ export default function AuditSecurityPage() {
         title="Audit Trail"
         description="Hash-chain immutable audit logging. Every action recorded: Who → What → Why → Data Used → AI Model → Tools → Result → Approval → Timestamp."
         breadcrumbs={[
-          { label: 'Security', href: '/security' },
+          { label: 'Security', href: '/legai/security' },
           { label: 'Audit' },
         ]}
         actions={

@@ -5,6 +5,7 @@ import { StudioOutline, type OutlineSection } from "./studio-outline";
 import { StudioEditor } from "./studio-editor";
 import { StudioToolbar, type StudioTemplate } from "./studio-toolbar";
 import { StudioAIPanel, type StudioAIAction, type StudioAIMessage } from "./studio-ai-panel";
+import type { AIClassification } from "@/components/ai/legal";
 
 export interface StudioLayoutProps {
   title: string;
@@ -23,6 +24,8 @@ export interface StudioLayoutProps {
   running?: string | null;
   aiActions?: StudioAIAction[];
   onAIAction?: (id: string, label: string) => void;
+  classification?: AIClassification;
+  onClassificationChange?: (classification: AIClassification) => void;
   composerSlot?: React.ReactNode;
   onSave?: () => void;
   onExport?: (format: "PDF" | "DOCX" | "TXT" | "MD") => void;
@@ -43,7 +46,19 @@ export function StudioLayout(props: StudioLayoutProps) {
       }
       outline={<StudioOutline sections={props.sections} activeId={props.activeSectionId} onSelect={props.onSectionSelect} onAdd={props.onSectionAdd} onReorder={props.onSectionReorder} />}
       editor={<StudioEditor value={props.body} onChange={props.onBodyChange} title={props.title} subtitle={props.templates?.find((t) => t.id === props.templateId)?.label} status={props.status ?? "Draft"} />}
-      aiPanel={<StudioAIPanel messages={props.messages} running={props.running} actions={props.aiActions} onAction={props.onAIAction} composerSlot={props.composerSlot} />}
+      aiPanel={
+        <StudioAIPanel
+          messages={props.messages}
+          running={props.running}
+          actions={props.aiActions}
+          onAction={props.onAIAction}
+          composerSlot={props.composerSlot}
+          classification={props.classification}
+          onClassificationChange={props.onClassificationChange}
+          documentTitle={props.title}
+          documentBody={props.body}
+        />
+      }
     />
   );
 }

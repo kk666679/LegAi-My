@@ -151,7 +151,7 @@ export default function PricingPage() {
                 variant={plan.popular ? 'default' : 'outline'}
                 asChild
               >
-                <Link href="/request-access">
+                <Link href="/legai/request-access">
                   Start with {BRAND.name} <ArrowRight className="ml-2 size-4" />
                 </Link>
               </Button>
@@ -278,10 +278,10 @@ export default function PricingPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Button asChild size="lg">
-              <Link href="/request-access">Request Access</Link>
+              <Link href="/legai/request-access">Request Access</Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link href="/contact">Contact Sales</Link>
+              <Link href="/legai/contact">Contact Sales</Link>
             </Button>
           </div>
         </div>

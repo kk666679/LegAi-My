@@ -5,7 +5,6 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { CheckCircle2, XCircle, Clock, Filter, X, AlertTriangle } from "lucide-react";
 import Link from "next/link";
 import { apiClient } from "@/clients";
-import { DashboardShell } from "@/components/lawmate/DashboardShell";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -95,7 +94,7 @@ export default function HITLPage() {
   };
 
   return (
-    <DashboardShell>
+    <>
       <div className="space-y-6">
         <PageHeader
           title="Human-in-the-Loop"
@@ -275,6 +274,6 @@ export default function HITLPage() {
           </CardContent>
         </Card>
       </div>
-    </DashboardShell>
+    </>
   );
 }

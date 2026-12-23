@@ -74,6 +74,16 @@ import {
 } from "@/components/dashboard";
 ```
 
+## App Router integration
+
+Dashboard pages under `app/legai/(dashboard)` should consume this library
+through its public barrel (`@/components/dashboard`). Keep route/domain
+translation in the owning route tree—for example, research view models belong
+in `app/legai/(dashboard)/research/_components/legai-dashboard-adapters.ts`—
+so this package remains independent of route-specific data and orchestration.
+The shared application shell is exposed to legacy callers through
+`@/components/lawmate/DashboardShell`.
+
 ## Component reference
 
 ### DashboardMetrics

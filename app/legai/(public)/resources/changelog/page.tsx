@@ -59,7 +59,7 @@ export default function ChangelogPage() {
         title="Changelog"
                 description={`Platform updates, new features, and improvements to ${BRAND.name}.`}
         breadcrumbs={[
-          { label: 'Resources', href: '/resources' },
+          { label: 'Resources', href: '/legai/resources' },
           { label: 'Changelog' },
         ]}
       />

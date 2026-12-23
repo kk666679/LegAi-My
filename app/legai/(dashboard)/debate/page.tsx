@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { Swords, Plus, Search } from "lucide-react";
 import Link from "next/link";
 import { apiClient } from "@/clients";
-import { DashboardShell } from "@/components/lawmate/DashboardShell";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -31,8 +30,7 @@ export default function DebatePage() {
   );
 
   return (
-    <DashboardShell>
-      <div className="space-y-6">
+    <div className="space-y-6">
         <PageHeader
           title="Debate & Research"
           description="Multi-agent legal debate and research simulation."
@@ -157,6 +155,5 @@ export default function DebatePage() {
           </CardContent>
         </Card>
       </div>
-    </DashboardShell>
   );
 }

@@ -20,7 +20,7 @@ export default function LawFirmsPage() {
         title="For Law Firms"
         description="Streamline your firm's operations with AI-powered matter management, research, drafting, billing intelligence, and knowledge management."
         breadcrumbs={[
-          { label: 'Solutions', href: '/solutions' },
+          { label: 'Solutions', href: '/legai/solutions' },
           { label: 'Law Firms' },
         ]}
         actions={

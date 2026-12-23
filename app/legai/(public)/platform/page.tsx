@@ -19,43 +19,43 @@ const PLATFORM_FEATURES = [
     icon: <Briefcase className="size-5" />,
     title: 'Matter Management',
     description: 'Full matter lifecycle with risk scores, deadlines, HITL controls, and AI-powered insights across litigation and corporate matters.',
-    href: '/platform/matter-management',
+    href: '/legai/platform/matter-management',
   },
   {
     icon: <FileSignature className="size-5" />,
     title: 'Contract Intelligence',
     description: 'Upload, analyze, and redline contracts. Extract key terms, identify risk, detect playbook deviations, and chat with your contracts.',
-    href: '/platform/contract-intelligence',
+    href: '/legai/platform/contract-intelligence',
   },
   {
     icon: <BookOpen className="size-5" />,
     title: 'Legal Research',
     description: 'Evidence-first legal research with semantic search, citation verification, and IRAC analysis. Malaysian case law and legislation.',
-    href: '/platform/legal-research',
+    href: '/legai/platform/legal-research',
   },
   {
     icon: <FileText className="size-5" />,
     title: 'Document Drafting',
     description: 'AI-assisted drafting for Writs, Affidavits, Submissions, Letters, and more. With citation validation and human review workflow.',
-    href: '/platform/document-drafting',
+    href: '/legai/platform/document-drafting',
   },
   {
     icon: <Scale className="size-5" />,
     title: 'Evidence Management',
     description: 'Structured evidence tracking with source provenance, confidence scoring, and cross-reference capabilities.',
-    href: '/platform/evidence',
+    href: '/legai/platform/legal-research',
   },
   {
     icon: <Bot className="size-5" />,
     title: 'AI Agent Swarm',
     description: '12 specialized AI agents handling retrieval, analysis, drafting, validation, debate, monitoring, and more. All under human control.',
-    href: '/agents',
+    href: '/legai/agents/public',
   },
   {
     icon: <Eye className="size-5" />,
     title: 'Human-in-the-Loop',
     description: 'Six-level authorization framework (L0–L5). Every high-impact action requires explicit human approval before execution.',
-    href: '/security/hitl',
+    href: '/legai/security/hitl',
   },
   {
     icon: <BarChart3 className="size-5" />,
@@ -67,7 +67,7 @@ const PLATFORM_FEATURES = [
     icon: <Shield className="size-5" />,
     title: 'AI Governance',
     description: 'Model registry, data classification enforcement, hallucination detection, kill switch, and comprehensive audit trail.',
-    href: '/security/ai-governance',
+    href: '/legai/security/ai-governance',
   },
   {
     icon: <AlertTriangle className="size-5" />,
@@ -105,7 +105,7 @@ export default function PlatformPage() {
               </Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/pricing">View Pricing</Link>
+              <Link href="/legai/pricing">View Pricing</Link>
             </Button>
           </div>
         }
@@ -189,7 +189,7 @@ export default function PlatformPage() {
               <Link href="/legai">Open {BRAND.name} Workspace</Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link href="/pricing">View Pricing</Link>
+              <Link href="/legai/pricing">View Pricing</Link>
             </Button>
           </div>
         </div>

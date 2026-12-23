@@ -2,8 +2,7 @@
 // app/legai/research/_components/research-citations.tsx
 import * as React from "react";
 import { useResearch } from "./use-research";
-import { CitationList, SourceList } from "@/components/dashboard/SourceList";
-import { DashboardStateBoundary } from "@/components/dashboard/DashboardState";
+import { CitationList, DashboardStateBoundary, SourceList } from "@/components/dashboard";
 import {
   toDashboardCitations,
   toDashboardSources,

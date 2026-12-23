@@ -17,7 +17,7 @@ export default function AIGovernancePage() {
         title="AI Governance"
         description="Model registry, data classification enforcement, hallucination detection, cost tracking, and emergency kill switch. Every AI action is governed."
         breadcrumbs={[
-          { label: 'Security', href: '/security' },
+          { label: 'Security', href: '/legai/security' },
           { label: 'AI Governance' },
         ]}
         actions={

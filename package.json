@@ -122,6 +122,13 @@
   "engines": {
     "node": ">=24"
   },
+  "overrides": {
+    "effect": "^3.22.5",
+    "linkify-it": "5.0.1",
+    "mysql2": "^3.25.0",
+    "linkify-it": "5.0.2",
+    "katex": "0.18.2"
+  },
   "author": "Kurnia",
   "license": "MIT",
   "allowScripts": {

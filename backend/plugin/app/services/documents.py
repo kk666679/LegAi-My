@@ -278,7 +278,7 @@ class DocumentService:
 
         chunks = cls._chunk_text(extracted_text)
 
-        async with session.begin():
+        async def _do_ingest() -> DocumentRecord:
             await session.execute(
                 sql_text("SELECT set_config('app.matter_id', :mid, true)"),
                 {"mid": str(matter_id)},
@@ -369,7 +369,15 @@ class DocumentService:
             )
             session.add(rec)
 
-        await session.refresh(rec)
+            await session.flush()
+            await session.refresh(rec)
+            return rec
+
+        if session.in_transaction():
+            rec = await _do_ingest()
+        else:
+            async with session.begin():
+                rec = await _do_ingest()
 
         # Best-effort embedding generation; ingestion succeeds even when embeddings unavailable.
         try:
@@ -378,7 +386,7 @@ class DocumentService:
             emb = await get_embedding_service(session)
             embed_result = await emb.embed_document_chunks(
                 matter_id=str(matter_id),
-                legal_document_id=int(legal_document_id),
+                legal_document_id=int(rec.legal_document_id),
             )
             rec.meta = {**(rec.meta or {}), "embedding": embed_result}
             session.add(rec)
@@ -387,7 +395,7 @@ class DocumentService:
         except Exception as exc:
             log.warning("document_embedding_failed", matter_id=str(matter_id), doc_id=str(rec.id), error=str(exc))
 
-        log.info("document_ingested", matter_id=str(matter_id), doc_id=rec.id, legal_doc_id=legal_document_id, chunks=len(chunks))
+        log.info("document_ingested", matter_id=str(matter_id), doc_id=rec.id, legal_doc_id=rec.legal_document_id, chunks=len(chunks))
         return rec
 
     @staticmethod

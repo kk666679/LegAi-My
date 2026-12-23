@@ -46,11 +46,13 @@ import { LegalDisclaimer } from "@/components/lawmate/LegalDisclaimer";
 import { CreateMatterDialog } from "@/components/lawmate/CreateMatterDialog";
 import { UploadDialog } from "@/components/lawmate/UploadDialog";
 import { QuickPromptSheet } from "@/components/lawmate/QuickPromptSheet";
-import { CreditUsageDashboard } from "@/components/dashboard/CreditUsageDashboard";
-import { RecentActivityFeed } from "@/components/dashboard/RecentActivityFeed";
-import type { UsageSummary, ActivityItem, SavedResearchItem } from "@/components/dashboard/types";
-import { toDashboardSavedItems, toDashboardActivity } from "@/app/legai/(dashboard)/research/_components/legai-dashboard-adapters";
-import { DashboardStateBoundary } from "@/components/dashboard/DashboardState";
+import {
+  CreditUsageDashboard,
+  DashboardStateBoundary,
+  RecentActivityFeed,
+  type ActivityItem,
+  type UsageSummary,
+} from "@/components/dashboard";
 import { apiClient } from "@/clients";
 import { useAuth } from "@/components/auth-provider";
 import { PermissionGate } from "@/components/shared/PermissionGate";

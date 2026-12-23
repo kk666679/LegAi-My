@@ -28,7 +28,7 @@ export default function RBACPage() {
         title="Role-Based Access Control"
         description="Granular permission control with four roles. Authorization enforced server-side — never relying on hidden UI elements."
         breadcrumbs={[
-          { label: 'Security', href: '/security' },
+          { label: 'Security', href: '/legai/security' },
           { label: 'RBAC' },
         ]}
         actions={

@@ -1,7 +1,14 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from legal_kb.evidence import build_legal_evidence
-from legal_kb.schemas import LegalRecord, SourceTimeline, SystemTimeline, Verification, VerificationState, EffectiveStatus
+from legal_kb.schemas import (
+    EffectiveStatus,
+    LegalRecord,
+    SourceTimeline,
+    SystemTimeline,
+    Verification,
+    VerificationState,
+)
 
 
 def test_evidence_object_blocks_unverified():
@@ -28,7 +35,7 @@ def test_evidence_object_allows_fully_verified():
         id='lom-act-1',
         actNo=1,
         sourceTimeline=SourceTimeline(effectiveStatus=EffectiveStatus.in_force, commencedAt='2000-01-01'),
-        systemTimeline=SystemTimeline(verifiedAt=datetime.now(timezone.utc).isoformat(), sourceSnapshotId='snap-1'),
+        systemTimeline=SystemTimeline(verifiedAt=datetime.now(UTC).isoformat(), sourceSnapshotId='snap-1'),
         verification=Verification(
             sourceVerification=VerificationState.verified,
             contentVerification=VerificationState.verified,

@@ -10,9 +10,7 @@ import { ResearchSearchBar } from "./research-search-bar";
 import { AuthorityFilters } from "./authority-filters";
 import { ResearchResultsHeader } from "./research-results-header";
 import { ResearchLoading, ResearchEmpty } from "./research-states";
-import { SourceList } from "@/components/dashboard/SourceList";
-import { QueryResults } from "@/components/dashboard/QueryResults";
-import { DashboardStateBoundary } from "@/components/dashboard/DashboardState";
+import { DashboardStateBoundary, QueryResults, SourceList } from "@/components/dashboard";
 import {
   toDashboardQueryResult,
   toDashboardSources,

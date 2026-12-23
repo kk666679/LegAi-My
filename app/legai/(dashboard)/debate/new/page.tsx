@@ -1,7 +1,6 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { DashboardShell } from "@/components/lawmate/DashboardShell";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { DebateSetup } from "@/components/debate/debate-setup";
 import { apiClient } from "@/clients";
@@ -21,8 +20,7 @@ export default function NewDebatePage() {
   };
 
   return (
-    <DashboardShell>
-      <div className="space-y-6">
+    <div className="space-y-6">
         <PageHeader
           title="Start a debate"
           description="Submit a legal question for multi-agent adversarial analysis."
@@ -34,6 +32,5 @@ export default function NewDebatePage() {
           error={startDebate.error?.message}
         />
       </div>
-    </DashboardShell>
   );
 }

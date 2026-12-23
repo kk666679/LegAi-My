@@ -3,10 +3,12 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { useResearch } from "./use-research";
-import { DashboardMetrics } from "@/components/dashboard/DashboardMetrics";
-import { RecentActivityFeed } from "@/components/dashboard/RecentActivityFeed";
-import { SourceSummaryLine } from "@/components/dashboard/SourceList";
-import { DashboardStateBoundary } from "@/components/dashboard/DashboardState";
+import {
+  DashboardMetrics,
+  DashboardStateBoundary,
+  RecentActivityFeed,
+  SourceSummaryLine,
+} from "@/components/dashboard";
 import {
   toDashboardActivity,
   toDashboardMetrics,

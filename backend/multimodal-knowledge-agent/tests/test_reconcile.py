@@ -1,8 +1,12 @@
 import json
 from pathlib import Path
 
-from legal_kb.reconcile import audit_domain_map, build_report, load_jsonl, normalize_seed_record
-
+from legal_kb.reconcile import (
+    audit_domain_map,
+    build_report,
+    load_jsonl,
+    normalize_seed_record,
+)
 
 BASE = Path(__file__).resolve().parents[1] / "datasets"
 

@@ -20,7 +20,7 @@ export default function LegalResearchPage() {
         title="Legal Research"
         description="Evidence-first legal research powered by pgVector semantic search, hybrid retrieval, and citation verification. Every conclusion linked to its source."
         breadcrumbs={[
-          { label: 'Platform', href: '/platform' },
+          { label: 'Platform', href: '/legai/platform' },
           { label: 'Legal Research' },
         ]}
         actions={
@@ -98,7 +98,7 @@ export default function LegalResearchPage() {
               <Link href="/legai/research">Start Legal Research</Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/platform">Back to Platform</Link>
+              <Link href="/legai/platform">Back to Platform</Link>
             </Button>
           </div>
         </div>

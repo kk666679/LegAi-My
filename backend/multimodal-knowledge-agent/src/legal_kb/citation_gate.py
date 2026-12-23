@@ -1,9 +1,16 @@
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
-from .schemas import CitationCheckResult, EffectiveStatus, LegalRecord, SourceTimeline, SystemTimeline, VerificationState
+from .schemas import (
+    CitationCheckResult,
+    EffectiveStatus,
+    LegalRecord,
+    SourceTimeline,
+    SystemTimeline,
+    VerificationState,
+)
 
 MAX_VERIFICATION_AGE = timedelta(days=30)
 VALID_STATUSES = {
@@ -18,7 +25,7 @@ def _parse_dt(value: Any) -> datetime | None:
     if value is None:
         return None
     if isinstance(value, datetime):
-        return value if value.tzinfo else value.replace(tzinfo=timezone.utc)
+        return value if value.tzinfo else value.replace(tzinfo=UTC)
     if isinstance(value, str):
         s = value.strip()
         if not s:
@@ -26,7 +33,7 @@ def _parse_dt(value: Any) -> datetime | None:
         if s.endswith("Z"):
             s = s[:-1] + "+00:00"
         dt = datetime.fromisoformat(s)
-        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+        return dt if dt.tzinfo else dt.replace(tzinfo=UTC)
     return None
 
 
@@ -40,7 +47,7 @@ def _parse_date(value: Any) -> datetime | None:
         if not s:
             return None
         try:
-            return datetime.fromisoformat(s.replace("Z", "+00:00"))
+            return datetime.fromisoformat(s)
         except ValueError:
             return None
     return None
@@ -74,7 +81,7 @@ def check_legal_citation(
     if not verified_at:
         reasons.append("Missing verification timestamp")
     else:
-        ref_now = now or datetime.now(timezone.utc)
+        ref_now = now or datetime.now(UTC)
         if ref_now - verified_at > max_age:
             reasons.append("Verification is stale")
 

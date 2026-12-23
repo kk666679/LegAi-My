@@ -25,7 +25,7 @@ const AGENTS = [
     capabilities: ['Semantic search', 'Hybrid retrieval', 'Citation ranking', 'Evidence selection'],
     hitlLevel: 0,
     dataClasses: ['public', 'internal'],
-    href: '/agents/public/public/retrieval',
+    href: '/legai/agents/public/retrieval',
   },
   {
     id: 'analysis',
@@ -36,7 +36,7 @@ const AGENTS = [
     capabilities: ['IRAC reasoning', 'LLM cascade', 'Confidence scoring', 'Authority verification'],
     hitlLevel: 1,
     dataClasses: ['public', 'internal', 'confidential'],
-    href: '/agents/public/public/analysis',
+    href: '/legai/agents/public/analysis',
   },
   {
     id: 'drafting',
@@ -47,7 +47,7 @@ const AGENTS = [
     capabilities: ['Writ generation', 'Affidavit drafting', 'Submission writing', 'Template rendering'],
     hitlLevel: 2,
     dataClasses: ['public', 'internal', 'confidential'],
-    href: '/agents/public/drafting',
+    href: '/legai/agents/public/drafting',
   },
   {
     id: 'validation',
@@ -58,7 +58,7 @@ const AGENTS = [
     capabilities: ['Citation check', 'Hallucination detection', 'Cross-reference', 'Quality scoring'],
     hitlLevel: 1,
     dataClasses: ['public', 'internal', 'confidential'],
-    href: '/agents/public/validation',
+    href: '/legai/agents/public/validation',
   },
   {
     id: 'audit',
@@ -69,7 +69,7 @@ const AGENTS = [
     capabilities: ['Audit logging', 'Hash chain', 'Legal hold', 'PDPA compliance'],
     hitlLevel: 0,
     dataClasses: ['public', 'internal', 'confidential', 'privileged'],
-    href: '/agents/public/audit',
+    href: '/legai/agents/public/audit',
   },
   {
     id: 'orchestrator',
@@ -80,7 +80,7 @@ const AGENTS = [
     capabilities: ['Workflow DAG', 'Parallel fan-out', 'Agent coordination', 'Result aggregation'],
     hitlLevel: 2,
     dataClasses: ['public', 'internal', 'confidential'],
-    href: '/agents/public/orchestrator',
+    href: '/legai/agents/public/orchestrator',
   },
   {
     id: 'privacy',
@@ -91,7 +91,7 @@ const AGENTS = [
     capabilities: ['PII redaction', 'Consent management', 'Data minimisation', 'Privacy scoring'],
     hitlLevel: 2,
     dataClasses: ['public', 'internal', 'confidential', 'privileged'],
-    href: '/agents/public/privacy',
+    href: '/legai/agents/public/privacy',
   },
   {
     id: 'debate',
@@ -102,7 +102,7 @@ const AGENTS = [
     capabilities: ['Argument generation', 'Counter-argument', 'Adjudication', 'Confidence scoring'],
     hitlLevel: 1,
     dataClasses: ['public', 'internal', 'confidential'],
-    href: '/agents/public/debate',
+    href: '/legai/agents/public/debate',
   },
   {
     id: 'monitoring',
@@ -113,7 +113,7 @@ const AGENTS = [
     capabilities: ['Change detection', 'Trend analysis', 'Alert dispatch', 'Subscription management'],
     hitlLevel: 0,
     dataClasses: ['public', 'internal'],
-    href: '/agents/public/monitoring',
+    href: '/legai/agents/public/monitoring',
   },
   {
     id: 'indexing',
@@ -124,7 +124,7 @@ const AGENTS = [
     capabilities: ['Document ingestion', 'Embedding generation', 'Index management', 'Deduplication'],
     hitlLevel: 0,
     dataClasses: ['public', 'internal', 'confidential'],
-    href: '/agents/public/indexing',
+    href: '/legai/agents/public/indexing',
   },
   {
     id: 'testing',
@@ -135,7 +135,7 @@ const AGENTS = [
     capabilities: ['Gold evaluation', 'Adversarial testing', 'Benchmarking', 'Regression detection'],
     hitlLevel: 0,
     dataClasses: ['public', 'internal'],
-    href: '/agents/public/testing',
+    href: '/legai/agents/public/testing',
   },
   {
     id: 'ai-developer',
@@ -146,7 +146,7 @@ const AGENTS = [
     capabilities: ['Code generation', 'Refactoring', 'Technical analysis', 'Documentation'],
     hitlLevel: 2,
     dataClasses: ['internal'],
-    href: '/agents',
+    href: '/legai/agents/public',
   },
 ];
 

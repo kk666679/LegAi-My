@@ -7,7 +7,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.db import get_db
 from app.core.security import current_user
-from app.schemas.common import APIResponse
 from app.schemas.matter import (
     AlertOut,
     AttentionOut,

@@ -2,8 +2,7 @@
 // app/legai/research/_components/research-reasoning.tsx
 import * as React from "react";
 import { useResearch } from "./use-research";
-import { IRACReasoningTimeline } from "@/components/dashboard/IRACReasoningTimeline";
-import { AgentWorkflowExplorer } from "@/components/dashboard/AgentWorkflowExplorer";
+import { AgentWorkflowExplorer, IRACReasoningTimeline } from "@/components/dashboard";
 import {
   toDashboardIRAC,
   toDashboardSources,

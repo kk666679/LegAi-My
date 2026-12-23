@@ -28,7 +28,7 @@ export default function DocumentationPage() {
         title="Documentation"
                 description={`Technical documentation for the ${BRAND.name} platform. Architecture, API, deployment, and integration guides.`}
         breadcrumbs={[
-          { label: 'Resources', href: '/resources' },
+          { label: 'Resources', href: '/legai/resources' },
           { label: 'Documentation' },
         ]}
       />
@@ -61,7 +61,7 @@ export default function DocumentationPage() {
               </Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/resources">Back to Resources</Link>
+              <Link href="/legai/resources">Back to Resources</Link>
             </Button>
           </div>
         </div>

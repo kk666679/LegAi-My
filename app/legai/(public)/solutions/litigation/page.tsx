@@ -20,7 +20,7 @@ export default function LitigationPage() {
         title="For Litigation"
         description="Case chronology, evidence management, authority research, argument preparation, multi-agent debate, and deadline monitoring."
         breadcrumbs={[
-          { label: 'Solutions', href: '/solutions' },
+          { label: 'Solutions', href: '/legai/solutions' },
           { label: 'Litigation' },
         ]}
         actions={

@@ -20,12 +20,12 @@ export default function DocumentDraftingPage() {
         title="Document Drafting"
         description="AI-assisted drafting for Writs, Affidavits, Submissions, Letters, and more. Every draft validated, versioned, and reviewed before use."
         breadcrumbs={[
-          { label: 'Platform', href: '/platform' },
+          { label: 'Platform', href: '/legai/platform' },
           { label: 'Document Drafting' },
         ]}
         actions={
           <Button asChild>
-            <Link href="/platform/document-drafting">Open Drafting Studio <ArrowRight className="ml-2 size-4" /></Link>
+            <Link href="/legai/platform/document-drafting">Open Drafting Studio <ArrowRight className="ml-2 size-4" /></Link>
           </Button>
         }
       />
@@ -101,10 +101,10 @@ export default function DocumentDraftingPage() {
           </p>
           <div className="flex gap-3 justify-center">
             <Button asChild>
-              <Link href="/platform/document-drafting">Open Drafting Studio</Link>
+              <Link href="/legai/platform/document-drafting">Open Drafting Studio</Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/platform">Back to Platform</Link>
+              <Link href="/legai/platform">Back to Platform</Link>
             </Button>
           </div>
         </div>

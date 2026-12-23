@@ -5,20 +5,20 @@ import { usePathname } from "next/navigation";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const TABS = (id: string) => [
-  { href: `/matters/${id}/overview`,   label: "Overview" },
-  { href: `/matters/${id}/tasks`,      label: "Tasks" },
-  { href: `/matters/${id}/deadlines`,  label: "Deadlines" },
-  { href: `/matters/${id}/time`,       label: "Time" },
-  { href: `/matters/${id}/billing`,    label: "Billing" },
-  { href: `/matters/${id}/documents`,  label: "Documents" },
-  { href: `/matters/${id}/parties`,    label: "Parties" },
-  { href: `/matters/${id}/team`,       label: "Team" },
-  { href: `/matters/${id}/notes`,      label: "Notes" },
-  { href: `/matters/${id}/conflicts`,  label: "Conflicts" },
-  { href: `/matters/${id}/permissions`, label: "Permissions" },
-  { href: `/matters/${id}/ai`,         label: "AI" },
-  { href: `/matters/${id}/activity`,   label: "Activity" },
-  { href: `/matters/${id}/analytics`,  label: "Analytics" },
+  { href: `/legai/matters/${id}/overview`,   label: "Overview" },
+  { href: `/legai/matters/${id}/tasks`,      label: "Tasks" },
+  { href: `/legai/matters/${id}/deadlines`,  label: "Deadlines" },
+  { href: `/legai/matters/${id}/time`,       label: "Time" },
+  { href: `/legai/matters/${id}/billing`,    label: "Billing" },
+  { href: `/legai/matters/${id}/documents`,  label: "Documents" },
+  { href: `/legai/matters/${id}/parties`,    label: "Parties" },
+  { href: `/legai/matters/${id}/team`,       label: "Team" },
+  { href: `/legai/matters/${id}/notes`,      label: "Notes" },
+  { href: `/legai/matters/${id}/conflicts`,  label: "Conflicts" },
+  { href: `/legai/matters/${id}/permissions`, label: "Permissions" },
+  { href: `/legai/matters/${id}/ai`,         label: "AI" },
+  { href: `/legai/matters/${id}/activity`,   label: "Activity" },
+  { href: `/legai/matters/${id}/analytics`,  label: "Analytics" },
 ];
 
 export function MatterScopedNav({ id }: { id: string }) {

@@ -20,7 +20,7 @@ export default function InHousePage() {
         title="In-House Legal"
         description="Contract lifecycle management, obligations tracking, risk monitoring, regulatory alerts, and executive reporting — purpose-built for in-house legal teams."
         breadcrumbs={[
-          { label: 'Solutions', href: '/solutions' },
+          { label: 'Solutions', href: '/legai/solutions' },
           { label: 'In-House Legal' },
         ]}
         actions={

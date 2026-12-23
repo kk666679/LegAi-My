@@ -5,8 +5,6 @@ from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.services.agents import AgentService
-
 
 class MCPAgentService:
     async def dispatch(
@@ -56,6 +54,8 @@ class MCPAgentService:
                 "matter_id": matter_id,
                 "goal": goal,
             }
+
+        from app.services.agents import AgentService
 
         run = await AgentService.create_run(session, matter_id=mid, agent_type=agent_type, goal=goal, user=user)
         return {

@@ -5,7 +5,6 @@ import { useParams, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { apiClient } from "@/clients";
-import { DashboardShell } from "@/components/lawmate/DashboardShell";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -65,7 +64,7 @@ export default function ContractDetailPage() {
 
   if (loading) {
     return (
-      <DashboardShell>
+      <>
         <div className="space-y-6 p-4 lg:p-6">
           <div className="flex items-center gap-4">
             <Skeleton className="h-8 w-48" />
@@ -78,13 +77,13 @@ export default function ContractDetailPage() {
             <TabsContent value="overview"><div className="p-4 space-y-4">{Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-20 w-full" />)}</div></TabsContent>
           </Tabs>
         </div>
-      </DashboardShell>
+      </>
     );
   }
 
   if (failed || !contract.data) {
     return (
-      <DashboardShell>
+      <>
         <div className="space-y-6 p-4 lg:p-6">
           <div className="text-center py-12">
             <FileText className="size-12 mx-auto text-destructive" />
@@ -93,7 +92,7 @@ export default function ContractDetailPage() {
             <Button asChild className="mt-4"><Link href="/legai/contracts">Back to contracts</Link></Button>
           </div>
         </div>
-      </DashboardShell>
+      </>
     );
   }
 
@@ -116,7 +115,7 @@ export default function ContractDetailPage() {
   const playbook = c.playbook as Record<string, unknown> | null | undefined;
 
   return (
-    <DashboardShell>
+    <>
       <div className="space-y-6">
         <PageHeader
           title={c.title}
@@ -328,6 +327,6 @@ export default function ContractDetailPage() {
           </TabsContent>
         </Tabs>
       </div>
-    </DashboardShell>
+    </>
   );
 }

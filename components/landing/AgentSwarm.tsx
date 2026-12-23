@@ -1,6 +1,6 @@
 "use client";
 
-import { AIOrb } from "@/components/legai/AIOrb";
+import { AIOrb } from "@/components/ai/ai-orb";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { motion } from "framer-motion";
 

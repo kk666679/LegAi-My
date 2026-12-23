@@ -4,7 +4,6 @@ from pathlib import Path
 from legal_kb.domain_map import apply_domain_map_corrections
 from legal_kb.reconcile import audit_domain_map
 
-
 BASE = Path(__file__).resolve().parents[1] / "datasets"
 
 

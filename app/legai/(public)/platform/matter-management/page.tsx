@@ -20,7 +20,7 @@ export default function MatterManagementPage() {
         title="Matter Management"
         description="Manage your entire matter lifecycle — from intake to closure — with AI-powered risk intelligence, deadline tracking, and human-in-the-loop controls."
         breadcrumbs={[
-          { label: 'Platform', href: '/platform' },
+          { label: 'Platform', href: '/legai/platform' },
           { label: 'Matter Management' },
         ]}
         actions={
@@ -114,7 +114,7 @@ export default function MatterManagementPage() {
               <Link href="/legai/matters">Open Matter Registry</Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/platform">Back to Platform</Link>
+              <Link href="/legai/platform">Back to Platform</Link>
             </Button>
           </div>
         </div>

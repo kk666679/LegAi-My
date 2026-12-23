@@ -5,7 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.db import get_db
 from app.core.security import current_user
-from app.services.legal_provenance import LegalProvenanceService, evaluate_citation_gate
+from app.services.legal_provenance import LegalProvenanceService
 
 router = APIRouter(prefix="/v1/legal", tags=["legal"])
 
@@ -41,6 +41,7 @@ async def get_citation_audit(
     session: AsyncSession = Depends(get_db),
 ):
     from sqlalchemy import select
+
     from app.models.legal_provenance import LegalCitationAudit
 
     rows = (await session.execute(

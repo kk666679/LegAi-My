@@ -52,7 +52,7 @@ export default function DataClassificationPage() {
         title="Data Classification"
         description="Four-tier data classification with enforced model restrictions. The backend prevents unsafe model selection — the UI reflects these restrictions."
         breadcrumbs={[
-          { label: 'Security', href: '/security' },
+          { label: 'Security', href: '/legai/security' },
           { label: 'Data Classification' },
         ]}
         actions={

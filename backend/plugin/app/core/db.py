@@ -1,8 +1,8 @@
 from __future__ import annotations
 
+import asyncio
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from functools import lru_cache
 from typing import Any
 
 from sqlalchemy import MetaData, text
@@ -39,26 +39,55 @@ class Base(DeclarativeBase):
     metadata = MetaData(schema=_schema_name(), naming_convention=NAMING_CONVENTION)
 
 
-@lru_cache(maxsize=1)
+_ENGINE_CACHE: dict[int, tuple[asyncio.AbstractEventLoop, AsyncEngine]] = {}
+_SESSIONMAKER_CACHE: dict[int, async_sessionmaker[AsyncSession]] = {}
+
+
+def _current_event_loop() -> asyncio.AbstractEventLoop:
+    try:
+        loop = asyncio.get_event_loop()
+    except RuntimeError:
+        loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
+    return loop
+
+
 def get_engine() -> AsyncEngine:
+    loop = _current_event_loop()
+    cached = _ENGINE_CACHE.get(id(loop))
+    if cached is not None and cached[0] is loop and not loop.is_closed():
+        return cached[1]
+
+    # Drop stale entries for closed loops before creating a new engine.
+    for loop_id, (cached_loop, _) in list(_ENGINE_CACHE.items()):
+        if cached_loop.is_closed():
+            _ENGINE_CACHE.pop(loop_id, None)
+            _SESSIONMAKER_CACHE.pop(loop_id, None)
+
     settings = get_settings()
     connect_args: dict[str, Any] = {}
     schema = settings.db_schema.strip()
     if schema:
         # asyncpg uses server_settings for search_path; psycopg uses options.
         connect_args["server_settings"] = {"search_path": f"{schema},public"}
-    return create_async_engine(
+    engine = create_async_engine(
         settings.database_url,
         pool_size=settings.db_pool_size,
         max_overflow=settings.db_max_overflow,
         pool_pre_ping=True,
         connect_args=connect_args,
     )
+    _ENGINE_CACHE[id(loop)] = (loop, engine)
+    return engine
 
 
-@lru_cache(maxsize=1)
 def get_sessionmaker() -> async_sessionmaker[AsyncSession]:
-    return async_sessionmaker(get_engine(), expire_on_commit=False, class_=AsyncSession)
+    loop = _current_event_loop()
+    sessionmaker = _SESSIONMAKER_CACHE.get(id(loop))
+    if sessionmaker is None or id(loop) not in _ENGINE_CACHE or _ENGINE_CACHE[id(loop)][0].is_closed():
+        sessionmaker = async_sessionmaker(get_engine(), expire_on_commit=False, class_=AsyncSession)
+        _SESSIONMAKER_CACHE[id(loop)] = sessionmaker
+    return sessionmaker
 
 
 # Backwards-compatible module attributes (lazy proxies would be nicer; keep simple).
@@ -67,9 +96,10 @@ class _LazyEngine:
         return getattr(get_engine(), name)
 
     async def dispose(self):
-        get_engine.cache_clear()
-        get_sessionmaker.cache_clear()
-        await get_engine().dispose()
+        for _, engine in list(_ENGINE_CACHE.values()):
+            await engine.dispose()
+        _ENGINE_CACHE.clear()
+        _SESSIONMAKER_CACHE.clear()
 
 
 class _LazySessionLocal:

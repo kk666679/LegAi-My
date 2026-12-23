@@ -8,12 +8,12 @@ import Link from "next/link";
 import { Logo } from "@/components/navigation/Logo";
 
 const NAV_LINKS = [
-  { label: "Platform", href: "/platform" },
-  { label: "Solutions", href: "/solutions" },
-  { label: "AI Agents", href: "/agents" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "Security", href: "/security" },
-  { label: "Resources", href: "/resources" },
+  { label: "Platform", href: "/legai/platform" },
+  { label: "Solutions", href: "/legai/solutions" },
+  { label: "AI Agents", href: "/legai/agents/public" },
+  { label: "Pricing", href: "/legai/pricing" },
+  { label: "Security", href: "/legai/security" },
+  { label: "Resources", href: "/legai/resources" },
 ];
 
 export function Navbar() {

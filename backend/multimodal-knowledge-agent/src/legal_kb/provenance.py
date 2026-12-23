@@ -2,10 +2,16 @@ from __future__ import annotations
 
 import hashlib
 import json
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import Any
 
-from .schemas import LegalChunk, LegalRecord, LegalReference, SourceTimeline, SystemTimeline, VerificationState
+from .schemas import (
+    LegalChunk,
+    LegalRecord,
+    LegalReference,
+    SystemTimeline,
+    VerificationState,
+)
 
 
 def canonical_json(value: Any) -> str:

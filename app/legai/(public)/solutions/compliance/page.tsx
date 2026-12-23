@@ -20,7 +20,7 @@ export default function CompliancePage() {
         title="Compliance"
         description="Regulatory monitoring, framework mapping, obligations tracking, controls, evidence, alerts, and audit — built for Malaysian compliance requirements."
         breadcrumbs={[
-          { label: 'Solutions', href: '/solutions' },
+          { label: 'Solutions', href: '/legai/solutions' },
           { label: 'Compliance' },
         ]}
         actions={

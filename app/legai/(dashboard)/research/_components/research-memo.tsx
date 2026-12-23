@@ -16,8 +16,7 @@ import {
 } from "@/components/ui/select";
 import { toast } from "sonner";
 import { useResearch } from "./use-research";
-import { DocumentArtifactsResults } from "@/components/dashboard/DocumentArtifactsResults";
-import { DashboardStateBoundary } from "@/components/dashboard/DashboardState";
+import { DashboardStateBoundary, DocumentArtifactsResults } from "@/components/dashboard";
 import {
   toDashboardArtifacts,
   toDashboardCitations,

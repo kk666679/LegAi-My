@@ -45,7 +45,7 @@ interface CreateMatterDialogProps {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   onSubmit?: (data: {
-    clientId: string;
+    clientId?: string;
     title: string;
     matterType: string;
     priority: string;
@@ -78,21 +78,23 @@ export function CreateMatterDialog({
     "medium",
   );
   const [description, setDescription] = useState("");
+  // Client domain is not connected to FastAPI in M1; keep matter creation unblocked.
+  const clientsEnabled = false;
   const clientsQuery = apiClient.clients.list.useQuery(
     { search: clientSearch || undefined, limit: 25 },
-    { enabled: open, retry: false },
+    { enabled: open && clientsEnabled, retry: false },
   );
   const createMatter = apiClient.matters.create.useMutation();
   const utils = apiClient.useUtils();
 
   const submit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!title.trim() || !clientId) return;
+    if (!title.trim()) return;
 
     try {
       if (onSubmit) {
         await onSubmit({
-          clientId,
+          ...(clientId ? { clientId } : {}),
           title: title.trim(),
           matterType,
           priority,
@@ -101,9 +103,9 @@ export function CreateMatterDialog({
         });
       } else {
         await createMatter.mutateAsync({
-          clientId,
+          ...(clientId ? { client_id: clientId } : {}),
           title: title.trim(),
-          matterType,
+          matter_type: matterType,
           priority,
           jurisdiction: "MY",
           description: description.trim() || undefined,
@@ -173,7 +175,7 @@ export function CreateMatterDialog({
 
           <div className="space-y-2">
             <Label htmlFor="matter-client-search" className="text-xs">
-              Client *
+              Client (optional until client module is connected)
             </Label>
             <Input
               id="matter-client-search"
@@ -211,11 +213,7 @@ export function CreateMatterDialog({
               <p className="text-xs text-muted-foreground">Loading clients…</p>
             ) : (
               <p className="text-xs text-muted-foreground">
-                No matching clients.{" "}
-                <Link className="text-primary underline" href="/legai/clients">
-                  Create a client first
-                </Link>
-                .
+                Client linking is not connected in M1. You can create a matter now and link a client later.
               </p>
             )}
           </div>
@@ -292,12 +290,7 @@ export function CreateMatterDialog({
           <Button
             type="submit"
             form="create-matter-form"
-            disabled={
-              createMatter.isPending ||
-              !title.trim() ||
-              !clientId ||
-              clientsQuery.isError
-            }
+            disabled={createMatter.isPending || !title.trim()}
             className="gap-2"
           >
             {createMatter.isPending && (

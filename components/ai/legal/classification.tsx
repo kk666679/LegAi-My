@@ -3,15 +3,15 @@
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 
-type Classification = 'public' | 'internal' | 'confidential' | 'privileged';
+export type AIClassification = 'public' | 'internal' | 'confidential' | 'privileged';
 
 export interface ClassificationIndicatorProps {
-  classification: Classification;
+  classification: AIClassification;
   className?: string;
   showLabel?: boolean;
 }
 
-const config: Record<Classification, { color: string; label: string; models: string }> = {
+const config: Record<AIClassification, { color: string; label: string; models: string }> = {
   public: { color: 'bg-green-100 text-green-800 border-green-200', label: 'PUBLIC', models: 'All permitted models' },
   internal: { color: 'bg-blue-100 text-blue-800 border-blue-200', label: 'INTERNAL', models: 'Approved models only' },
   confidential: { color: 'bg-orange-100 text-orange-800 border-orange-200', label: 'CONFIDENTIAL', models: 'Local-only approved models' },

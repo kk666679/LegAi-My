@@ -116,7 +116,6 @@ def test_get_matter_document(monkeypatch):
 
     class _Rec:
         id = doc_id
-        matter_id = matter_id
         filename = "contract.pdf"
         content_type = "application/pdf"
         storage_uri = "/tmp/secret"
@@ -158,7 +157,6 @@ def test_upload_document(monkeypatch):
 
     class _Rec:
         id = doc_id
-        matter_id = matter_id
         filename = "upload.txt"
         content_type = "text/plain"
         storage_uri = "/tmp/secret"

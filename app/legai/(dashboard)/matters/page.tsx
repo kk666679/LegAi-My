@@ -5,7 +5,6 @@ import { useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Plus, Upload, Filter, X, Clock, Star, CalendarClock, ShieldAlert, BarChart3, Briefcase, PauseCircle, CheckCircle2, Archive } from "lucide-react";
 import { apiClient } from "@/clients";
-import { DashboardShell } from "@/components/lawmate/DashboardShell";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -109,9 +108,20 @@ export default function MattersPage() {
     } catch { return "—"; }
   };
 
-  const handleCreateMatter = async (data: { clientId: string; title: string; matterType: string; priority: string; jurisdiction: string; court?: string; caseNumber?: string; description?: string; assignedTo?: string; deadlineAt?: string }) => {
+  const handleCreateMatter = async (data: { clientId?: string; title: string; matterType: string; priority: string; jurisdiction: string; court?: string; caseNumber?: string; description?: string; assignedTo?: string; deadlineAt?: string }) => {
     try {
-      await apiClient.matters.create.mutateAsync(data);
+      await apiClient.matters.create.mutateAsync({
+        title: data.title,
+        description: data.description,
+        jurisdiction: data.jurisdiction || "MY",
+        matter_type: data.matterType,
+        priority: data.priority,
+        court: data.court,
+        case_number: data.caseNumber,
+        assigned_to: data.assignedTo,
+        deadline_at: data.deadlineAt,
+        ...(data.clientId ? { client_id: data.clientId } : {}),
+      });
       refetch();
       setCreateOpen(false);
     } catch (err) {
@@ -120,7 +130,7 @@ export default function MattersPage() {
   };
 
   return (
-    <DashboardShell>
+    <>
       <div className="space-y-6">
         <PageHeader
           title="Matters"
@@ -177,7 +187,7 @@ export default function MattersPage() {
             </CardHeader>
             <CardContent>
               <div className="text-3xl font-bold tabular-nums text-amber-600">
-                {attention.data?.deadlineSoon.length ?? 0}
+                {(attention.data?.deadlineSoon ?? attention.data?.deadline_soon ?? []).length ?? 0}
               </div>
             </CardContent>
           </Card>
@@ -446,6 +456,6 @@ export default function MattersPage() {
       </div>
 
       <CreateMatterDialog open={createOpen} onOpenChange={setCreateOpen} onSubmit={handleCreateMatter} />
-    </DashboardShell>
+    </>
   );
 }

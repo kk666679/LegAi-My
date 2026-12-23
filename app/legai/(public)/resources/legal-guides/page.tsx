@@ -28,7 +28,7 @@ export default function LegalGuidesPage() {
         title="Legal Guides"
         description="Practical guides for Malaysian legal practice. From civil litigation to Syariah family law."
         breadcrumbs={[
-          { label: 'Resources', href: '/resources' },
+          { label: 'Resources', href: '/legai/resources' },
           { label: 'Legal Guides' },
         ]}
       />

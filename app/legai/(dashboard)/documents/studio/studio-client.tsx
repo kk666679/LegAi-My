@@ -1,6 +1,7 @@
 "use client";
 import * as React from "react";
 import { StudioLayout, type OutlineSection, type StudioAIMessage, type StudioTemplate } from "@/components/documents";
+import type { AIClassification } from "@/components/ai/legal";
 
 const TEMPLATES: StudioTemplate[] = [
   { id: "employment", label: "Employment Agreement" },
@@ -27,6 +28,7 @@ export function StudioPageClient() {
   const [sections] = React.useState(INITIAL_OUTLINE);
   const [activeSectionId, setActiveSectionId] = React.useState<string>("terms");
   const [messages] = React.useState<StudioAIMessage[]>([]);
+  const [classification, setClassification] = React.useState<AIClassification>("confidential");
 
   return (
     <StudioLayout
@@ -41,6 +43,8 @@ export function StudioPageClient() {
       body={body}
       onBodyChange={setBody}
       messages={messages}
+      classification={classification}
+      onClassificationChange={setClassification}
       onSave={() => { /* POST /api/documents */ }}
       onExport={() => { /* POST /api/documents/export */ }}
     />

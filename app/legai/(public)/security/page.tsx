@@ -18,49 +18,49 @@ const SECURITY_FEATURES = [
     icon: <Lock className="size-5" />,
     title: 'Tenant Isolation',
     description: 'Every query, mutation, and AI action is scoped to your organisation. No data leakage between tenants.',
-    href: '/security/tenant-isolation',
+    href: '/legai/security/data-classification',
   },
   {
     icon: <Key className="size-5" />,
     title: 'RBAC',
     description: 'Four roles — admin, lawyer, paralegal, viewer — with granular permission control.',
-    href: '/security/rbac',
+    href: '/legai/security/rbac',
   },
   {
     icon: <Database className="size-5" />,
     title: 'Data Classification',
     description: 'Four data classes — public, internal, confidential, privileged — with model restrictions.',
-    href: '/security/data-classification',
+    href: '/legai/security/data-classification',
   },
   {
     icon: <Eye className="size-5" />,
     title: 'AI Governance',
     description: 'Model registry, hallucination detection, cost tracking, and emergency kill switch.',
-    href: '/security/ai-governance',
+    href: '/legai/security/ai-governance',
   },
   {
     icon: <FileCheck className="size-5" />,
     title: 'Audit Trail',
     description: 'Hash-chain immutable audit log. Every action recorded: who, what, why, evidence, model, result.',
-    href: '/security/audit',
+    href: '/legai/security/audit',
   },
   {
     icon: <Shield className="size-5" />,
     title: 'Privacy Controls',
     description: 'PII redaction, consent management, data minimisation, and PDPA compliance.',
-    href: '/security/privacy',
+    href: '/legai/security/privacy',
   },
   {
     icon: <AlertTriangle className="size-5" />,
     title: 'HITL Controls',
     description: 'Six-level authorization framework. No high-impact action executes without human approval.',
-    href: '/security/hitl',
+    href: '/legai/security/hitl',
   },
   {
     icon: <Server className="size-5" />,
     title: 'Prompt Injection Defense',
     description: 'Uploaded documents treated as adversarial input. Input sanitization and output verification.',
-    href: '/security',
+    href: '/legai/security',
   },
 ];
 
@@ -74,7 +74,7 @@ export default function SecurityPage() {
         badge="Enterprise"
         actions={
           <Button asChild>
-            <Link href="/security/rbac">View RBAC <ArrowRight className="ml-2 size-4" /></Link>
+            <Link href="/legai/security/rbac">View RBAC <ArrowRight className="ml-2 size-4" /></Link>
           </Button>
         }
       />
@@ -129,8 +129,8 @@ export default function SecurityPage() {
             Every feature built with security as a foundation, not an afterthought. Authorization on the server. Audit at every layer.
           </p>
           <div className="flex gap-3 justify-center">
-            <Button asChild><Link href="/security/rbac">View RBAC</Link></Button>
-            <Button asChild variant="outline"><Link href="/security/data-classification">Data Classification</Link></Button>
+            <Button asChild><Link href="/legai/security/rbac">View RBAC</Link></Button>
+            <Button asChild variant="outline"><Link href="/legai/security/data-classification">Data Classification</Link></Button>
           </div>
         </div>
       </Section>

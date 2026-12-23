@@ -33,7 +33,7 @@ export default function CaseLawPage() {
         title="Case Law Resources"
                 description={`Curated Malaysian case law organized by practice area. Searchable through the ${BRAND.name} research engine.`}
         breadcrumbs={[
-          { label: 'Resources', href: '/resources' },
+          { label: 'Resources', href: '/legai/resources' },
           { label: 'Case Law' },
         ]}
         actions={

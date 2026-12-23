@@ -67,10 +67,10 @@ export function AllDeadlinesPage() {
     try {
       await addEvent.mutateAsync({
         matterId,
-        eventType: "DEADLINE",
+        event_type: "deadline",
         title: title.trim(),
         description: description.trim() || undefined,
-        eventDate,
+        event_date: eventDate,
       });
     } catch (error) {
       toast.error("Could not add deadline", {
@@ -80,7 +80,7 @@ export function AllDeadlinesPage() {
     }
 
     try {
-      await updateMatter.mutateAsync({ id: matterId, deadlineAt: eventDate });
+      await updateMatter.mutateAsync({ id: matterId, deadline_at: eventDate });
     } catch (error) {
       toast.error("Deadline event created, but the matter deadline date could not be updated", {
         description: error instanceof Error ? error.message : "Refresh the matter and try again.",

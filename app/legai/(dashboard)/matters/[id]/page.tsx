@@ -4,7 +4,6 @@ import * as React from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { apiClient } from "@/clients";
-import { DashboardShell } from "@/components/lawmate/DashboardShell";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -61,15 +60,21 @@ export default function MatterDetailPage() {
 
   const documents = apiClient.documents.list.useQuery(
     { matterId: id, limit: 20 },
-    { enabled: !!id, staleTime: 30_000 }
+    { enabled: !!id, staleTime: 10_000, refetchInterval: (q: any) => {
+      const docs = (q?.state?.data as any)?.documents ?? [];
+      return docs.some((d: any) => ["uploaded","queued","processing"].includes(d.status)) ? 5000 : false;
+    } }
   );
+  const uploadDocument = apiClient.documents.create.useMutation();
+  const deleteDocument = apiClient.documents.delete.useMutation();
+  const [uploadError, setUploadError] = React.useState<string | null>(null);
 
   const loading = matter.isLoading;
   const failed = matter.isError;
 
   if (loading) {
     return (
-      <DashboardShell>
+      <>
         <div className="space-y-6 p-4 lg:p-6">
           <div className="flex items-center gap-4">
             <Skeleton className="h-8 w-48" />
@@ -87,13 +92,13 @@ export default function MatterDetailPage() {
             <TabsContent value="overview"><div className="p-4 space-y-4">{Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-20 w-full" />)}</div></TabsContent>
           </Tabs>
         </div>
-      </DashboardShell>
+      </>
     );
   }
 
   if (failed || !matter.data) {
     return (
-      <DashboardShell>
+      <>
         <div className="space-y-6 p-4 lg:p-6">
           <div className="text-center py-12">
             <AlertTriangle className="size-12 mx-auto text-destructive" />
@@ -102,7 +107,7 @@ export default function MatterDetailPage() {
             <Button asChild className="mt-4"><Link href="/legai/matters">Back to matters</Link></Button>
           </div>
         </div>
-      </DashboardShell>
+      </>
     );
   }
 
@@ -119,7 +124,7 @@ export default function MatterDetailPage() {
   };
 
   return (
-    <DashboardShell>
+    <>
       <div className="space-y-6">
         <PageHeader
           title={m.title}
@@ -282,22 +287,22 @@ export default function MatterDetailPage() {
               <CardContent>
                 {riskScores.isLoading ? (
                   <Skeleton className="h-20 w-full" />
-                ) : riskScores.data && riskScores.data.length > 0 ? (
+                ) : Array.isArray((riskScores.data as any)?.items ?? riskScores.data) && ((riskScores.data as any)?.items ?? riskScores.data).length > 0 ? (
                   <div className="space-y-2">
-                    {riskScores.data.map((r: { id: string; riskType: string; reasoning: string; level: string; score: number }) => (
+                    {(((riskScores.data as any)?.items ?? riskScores.data) as any[]).map((r: any) => (
                       <div key={r.id} className="flex items-center justify-between p-3 rounded-md border bg-card/40">
                         <div>
-                          <p className="font-medium text-sm">{r.riskType}</p>
-                          <p className="text-xs text-muted-foreground">{r.reasoning}</p>
+                          <p className="font-medium text-sm">{r.riskType ?? r.category ?? r.label ?? "Risk"}</p>
+                          <p className="text-xs text-muted-foreground">{r.reasoning ?? r.reason ?? "No details"}</p>
                         </div>
-                        <Badge variant={r.level === "critical" ? "destructive" : r.level === "high" ? "secondary" : "outline"}>
-                          {r.level} ({Math.round(r.score * 100)}%)
+                        <Badge variant={(r.level ?? "").toLowerCase() === "critical" || (r.level ?? "").toLowerCase() === "high" ? "destructive" : "outline"}>
+                          {r.level ?? r.label ?? "n/a"}{typeof r.score === "number" ? ` (${Math.round(r.score <= 1 ? r.score * 100 : r.score)}%)` : ""}
                         </Badge>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <p className="text-sm text-muted-foreground">No risk scores available</p>
+                  <p className="text-sm text-muted-foreground">{(riskScores.data as any)?.reason ?? "No risk scores available"}</p>
                 )}
               </CardContent>
             </Card>
@@ -305,37 +310,84 @@ export default function MatterDetailPage() {
 
           <TabsContent value="documents" className="space-y-4">
             <Card>
-              <CardHeader>
+              <CardHeader className="flex flex-row items-center justify-between gap-4">
                 <CardTitle className="flex items-center gap-2">
-                  <FileText className="size-4" /> Related Documents
+                  <FileText className="size-4" /> Matter Documents
                 </CardTitle>
+                <label className="inline-flex cursor-pointer items-center">
+                  <input
+                    type="file"
+                    className="hidden"
+                    accept=".pdf,.docx,.doc,.txt,.md,.html,.htm,.rtf"
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      e.target.value = "";
+                      if (!file) return;
+                      setUploadError(null);
+                      try {
+                        await uploadDocument.mutateAsync({ matterId: id, file });
+                        void documents.refetch();
+                        void timeline.refetch();
+                      } catch (err) {
+                        setUploadError(err instanceof Error ? err.message : "Upload failed");
+                      }
+                    }}
+                  />
+                  <span className={cn("inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium", uploadDocument.isPending ? "opacity-60" : "hover:bg-accent")}>
+                    {uploadDocument.isPending ? "Uploading..." : "Upload document"}
+                  </span>
+                </label>
               </CardHeader>
               <CardContent>
+                {uploadError && <p className="mb-3 text-sm text-destructive">{uploadError}</p>}
                 {documents.isLoading ? (
                   <Skeleton className="h-40 w-full" />
-                ) : documents.data?.documents.length === 0 ? (
+                ) : ((documents.data as any)?.documents?.length ?? 0) === 0 ? (
                   <EmptyState
                     icon={FileText}
                     title="No documents"
-                    description="Documents linked to this matter's client will appear here."
+                    description="Upload a document to this matter. It will be stored, extracted, and indexed for matter-scoped search."
                   />
                 ) : (
                   <div className="space-y-2">
-                    {documents.data?.documents.map((d: { id: string; title: string; docType: string; version: number; updatedAt: string; status: string }) => (
-                      <Link
-                        key={d.id}
-                        href={`/legai/documents/${d.id}/preview`}
-                        className="flex items-center gap-3 rounded-md border p-3 transition-colors hover:bg-accent/40"
-                      >
+                    {((documents.data as any)?.documents ?? []).map((d: any) => (
+                      <div key={d.id} className="flex items-center gap-3 rounded-md border p-3">
                         <FileText className="size-5 text-muted-foreground" />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-medium">{d.title}</p>
+                          <p className="truncate text-sm font-medium">{d.title ?? d.filename}</p>
                           <p className="text-xs text-muted-foreground">
-                            {d.docType} · v{d.version} · {formatDate(d.updatedAt)}
+                            {(d.docType ?? d.doc_type ?? "document")} · {d.chunkCount ?? d.chunk_count ?? 0} chunks · {formatDate(d.updatedAt ?? d.created_at)}
                           </p>
+                          {d.error ? <p className="text-xs text-destructive mt-1">{d.error}</p> : null}
+                          {["uploaded","queued","processing"].includes(d.status) ? (
+                            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted">
+                              <div className="h-full bg-primary transition-all" style={{ width: `${d.progress ?? 20}%` }} />
+                            </div>
+                          ) : null}
                         </div>
-                        <Badge variant="outline">{d.status}</Badge>
-                      </Link>
+                        <div className="flex items-center gap-2">
+                          <Badge variant={d.status === "failed" ? "destructive" : d.status === "completed" ? "secondary" : "outline"}>
+                            {d.status ?? "uploaded"}
+                          </Badge>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            disabled={deleteDocument.isPending}
+                            onClick={async () => {
+                              if (!confirm(`Delete ${d.filename ?? d.title}?`)) return;
+                              try {
+                                await deleteDocument.mutateAsync({ matterId: id, documentId: d.id });
+                                void documents.refetch();
+                                void timeline.refetch();
+                              } catch (err) {
+                                setUploadError(err instanceof Error ? err.message : "Delete failed");
+                              }
+                            }}
+                          >
+                            Delete
+                          </Button>
+                        </div>
+                      </div>
                     ))}
                   </div>
                 )}
@@ -402,7 +454,7 @@ export default function MatterDetailPage() {
           </TabsContent>
         </Tabs>
       </div>
-    </DashboardShell>
+    </>
   );
 }
 

@@ -17,7 +17,7 @@ export default function PrivacyPage() {
         title="Privacy Controls"
         description="PII redaction, consent management, data minimisation, and PDPA compliance. Privacy by design, not as an afterthought."
         breadcrumbs={[
-          { label: 'Security', href: '/security' },
+          { label: 'Security', href: '/legai/security' },
           { label: 'Privacy' },
         ]}
       />

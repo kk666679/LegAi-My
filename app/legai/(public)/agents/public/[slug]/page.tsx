@@ -196,7 +196,7 @@ export default async function AgentDetailPage({ params }: { params: Promise<{ sl
         title={agent.name}
         description={agent.description}
         breadcrumbs={[
-          { label: 'AI Agents', href: '/agents/public' },
+          { label: 'AI Agents', href: '/legai/agents/public' },
           { label: agent.name },
         ]}
         actions={
@@ -205,7 +205,7 @@ export default async function AgentDetailPage({ params }: { params: Promise<{ sl
               <Link href="/legai/hitl">Agent Control Center <ArrowRight className="ml-2 size-4" /></Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/agents/public">All Agents</Link>
+              <Link href="/legai/agents/public">All Agents</Link>
             </Button>
           </div>
         }

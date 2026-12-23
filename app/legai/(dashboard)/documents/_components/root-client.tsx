@@ -64,21 +64,17 @@ export function DocumentsRootPage() {
   const handleUploadFiles = async (files: File[]) => {
     for (const file of files) {
       try {
+        const matterId = (filters as any)?.matterId ?? (filters as any)?.matter_id;
+        if (!matterId) throw new Error("Select a matter before uploading (M2 requires matter-scoped ingestion).");
         const fd = new FormData();
         fd.append("file", file);
-        const res = await fetch("/api/blob/upload", { method: "POST", body: fd });
-        if (!res.ok) throw new Error(`Upload failed (${res.status})`);
-        const blob = await res.json() as { pathname?: string; size?: number; contentType?: string };
-        if (!blob.pathname) throw new Error("Upload returned no pathname");
-        const fileUrl = `${typeof window !== "undefined" ? window.location.origin : ""}/api/blob/file?pathname=${encodeURIComponent(blob.pathname)}`;
-        await docMutations.create({
-          title: file.name,
-          content: `Uploaded file: ${file.name}`,
-          docType: "OTHER",
-          fileUrl,
-          fileSize: blob.size ?? file.size,
-          mimeType: blob.contentType ?? file.type,
+        const res = await fetch(`/api/v1/matters/${matterId}/documents`, {
+          method: "POST",
+          body: fd,
+          headers: { ...(typeof window !== "undefined" && localStorage.getItem("legai_token") ? { authorization: `Bearer ${localStorage.getItem("legai_token")}` } : {}) },
         });
+        const payload = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error((payload as any)?.detail || (payload as any)?.error?.message || `Upload failed (${res.status})`);
         toast.success(`Uploaded ${file.name}`);
       } catch (err) {
         toast.error(err instanceof Error ? err.message : `Failed to upload ${file.name}`);

@@ -53,7 +53,7 @@ export function Hero() {
             style={{ transitionDelay: "300ms" }}
           >
             <a
-              href="/request-access"
+              href="/legai/request-access"
               className="group inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[hsl(var(--brand-blue))] to-[hsl(var(--brand-indigo))] px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-[0_16px_40px_-16px_hsl(var(--brand-blue))] transition-all hover:shadow-[0_20px_50px_-14px_hsl(var(--brand-blue))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Request early access

@@ -8,18 +8,18 @@ const FOOTER_HREFS: Record<string, string> = {
   "Legal Research": "/legai/research",
   "Document Drafting": "/legai/draft",
   Compliance: "/legai/compliance",
-  "Corporate Legal": "/solutions/corporate-legal",
-  "Law Firms": "/solutions/law-firms",
+  "Corporate Legal": "/legai/solutions/corporate",
+  "Law Firms": "/legai/solutions/law-firms",
   Risk: "/legai/risk",
-  "Legal Operations": "/solutions/legal-operations",
-  About: "/about",
-  Security: "/security",
-  Careers: "/careers",
-  Contact: "/contact",
-  Documentation: "/resources/documentation",
-  Insights: "/resources/insights",
-  Blog: "/resources/blog",
-  FAQ: "/resources/faq",
+  "Legal Operations": "/legai/solutions/in-house",
+  About: "/legai/about",
+  Security: "/legai/security",
+  Careers: "/legai/careers",
+  Contact: "/legai/contact",
+  Documentation: "/legai/resources/documentation",
+  Insights: "/legai/resources/legal-guides",
+  Blog: "/legai/resources/changelog",
+  FAQ: "/legai/resources",
 };
 
 const COLUMNS = [
@@ -63,7 +63,7 @@ export function SiteFooter() {
                 {col.links.map((link) => (
                   <li key={link}>
                     <a
-                      href={FOOTER_HREFS[link] ?? "/contact"}
+                      href={FOOTER_HREFS[link] ?? "/legai/contact"}
                       className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                     >
                       {link}
