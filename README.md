@@ -18,7 +18,7 @@ Combines pgVector RAG, a 12-worker BullMQ agent swarm, REST, Ollama, and Next.js
 ```
 ┌─────────────────────────────────────────────────────────┐
 │  Next.js 16 Frontend  (port 3000)                       │
-│  /legalai/*  ·  /dashboard/*  ·  REST React Query       │
+│  /legai/*  ·  /dashboard/*  ·  REST React Query       │
 └────────────────────┬────────────────────────────────────┘
                      │ REST over HTTP
 ┌────────────────────▼────────────────────────────────────┐
@@ -96,30 +96,30 @@ npm run dev
 
 ## Frontend Pages
 
-All pages live under `/legalai/` with a collapsible sidebar nav.
+All pages live under `/legai/` with a collapsible sidebar nav.
 
 | Route | Description |
 |---|---|
 | `/` | Landing page — platform overview |
 | `/dashboard` | Agent swarm status, recent activity, quick actions |
-| `/legalai` | IRAC legal chat (Issue / Law / Analysis / Conclusion) |
-| `/legalai/agent` | AI Copilot — 6 specialized agents with evidence panel |
-| `/legalai/matters` | Matter registry — risk scores, deadlines, HITL actions |
-| `/legalai/clients` | Client registry with conflict-check status |
-| `/legalai/contracts` | Contract analyzer — risk heatmap, IRAC, redline chat |
-| `/legalai/draft` | Document drafting — Writ, Affidavit, Submission, etc. |
-| `/legalai/research` | Evidence-first legal research with citation verification |
-| `/legalai/debate` | Multi-agent argument simulation |
-| `/legalai/hitl` | Agent Control Center — L0–L5 HITL authorization |
-| `/legalai/governance` | AI Governance — model registry, data classes, kill switch |
-| `/legalai/risk` | Proactive alerts and evidence-grounded risk scores |
-| `/legalai/monitor` | Legal change monitoring and alert subscriptions |
-| `/legalai/audit` | Immutable audit trail viewer |
-| `/legalai/compliance` | Regulatory framework mapping |
-| `/legalai/analytics` | Executive dashboard — AI ROI, team utilization |
-| `/legalai/billing` | Billing intelligence and time entry suggestions |
-| `/legalai/search` | Universal search across all entity types |
-| `/legalai/insights` | Legal timeline and developments |
+| `/legai` | IRAC legal chat (Issue / Law / Analysis / Conclusion) |
+| `/legai/agent` | AI Copilot — 6 specialized agents with evidence panel |
+| `/legai/matters` | Matter registry — risk scores, deadlines, HITL actions |
+| `/legai/clients` | Client registry with conflict-check status |
+| `/legai/contracts` | Contract analyzer — risk heatmap, IRAC, redline chat |
+| `/legai/draft` | Document drafting — Writ, Affidavit, Submission, etc. |
+| `/legai/research` | Evidence-first legal research with citation verification |
+| `/legai/debate` | Multi-agent argument simulation |
+| `/legai/hitl` | Agent Control Center — L0–L5 HITL authorization |
+| `/legai/governance` | AI Governance — model registry, data classes, kill switch |
+| `/legai/risk` | Proactive alerts and evidence-grounded risk scores |
+| `/legai/monitor` | Legal change monitoring and alert subscriptions |
+| `/legai/audit` | Immutable audit trail viewer |
+| `/legai/compliance` | Regulatory framework mapping |
+| `/legai/analytics` | Executive dashboard — AI ROI, team utilization |
+| `/legai/billing` | Billing intelligence and time entry suggestions |
+| `/legai/search` | Universal search across all entity types |
+| `/legai/insights` | Legal timeline and developments |
 | `/dashboard/query` | Direct agent query interface |
 | `/dashboard/debate` | Debate setup and transcript viewer |
 
@@ -158,7 +158,7 @@ Query
 
 ## HITL Authorization Levels
 
-Every agent action is classified before execution. Levels 2+ require explicit human approval via the Agent Control Center (`/legalai/hitl`).
+Every agent action is classified before execution. Levels 2+ require explicit human approval via the Agent Control Center (`/legai/hitl`).
 
 | Level | Name | Behaviour |
 |---|---|---|
@@ -301,7 +301,7 @@ npm run test:gold        # Run gold eval dataset against live system
 
 ```bash
 # Database
-DATABASE_URL=postgresql://user:pass@localhost:5432/legalai
+DATABASE_URL=postgresql://user:pass@localhost:5432/legai
 
 # Redis
 REDIS_HOST=localhost

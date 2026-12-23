@@ -20,7 +20,8 @@ from app.mcp.server import lifecycle as mcp_lifecycle
 from app.mcp.server import mcp
 from app.schemas.agent import AgentRunAccepted, AgentRunOut, AgentRunRequest
 from app.schemas.document import DocumentOut
-from app.schemas.matter import MatterCreate, MatterOut
+from app.schemas.matter import MatterOut
+from app.api.v1.matters import router as matters_router
 from app.schemas.rag import RAGQueryRequest, RAGQueryResponse
 from app.services.agents import AgentService
 from app.services.approvals import ApprovalService
@@ -57,6 +58,8 @@ app = FastAPI(
     default_response_class=ORJSONResponse,
     lifespan=lifespan,
 )
+
+app.include_router(matters_router)
 app.add_middleware(TracingMiddleware)
 app.add_middleware(
     CORSMiddleware,
@@ -110,28 +113,42 @@ async def health():
 @app.post("/v1/auth/login")
 async def login(body: dict, session: AsyncSession = Depends(get_db)):
     """Authenticate user and return JWT token."""
-    from app.core.security import create_access_token
-    email = body.get("email", "")
-    password = body.get("password", "")
-    # In production, verify against users table
-    # For now, accept dev login
+    from sqlalchemy import select
+    from app.core.security import create_access_token, verify_password
+    from app.models.rbac import User
+
+    email = str(body.get("email", "")).strip().lower()
+    password = str(body.get("password", ""))
     if not email or not password:
         raise HTTPException(status_code=400, detail="Email and password required")
-    token = create_access_token(subject=email, settings=settings, extra={"role": "lawyer"})
-    return {"access_token": token, "token_type": "bearer"}
+
+    user = (await session.execute(select(User).where(User.email == email))).scalar_one_or_none()
+    if user is not None:
+        if not user.is_active:
+            raise HTTPException(status_code=403, detail="User is inactive")
+        if user.password_hash:
+            if not verify_password(password, user.password_hash):
+                raise HTTPException(status_code=401, detail="Invalid credentials")
+        elif settings.app_env != "development":
+            raise HTTPException(status_code=401, detail="Invalid credentials")
+        token = create_access_token(
+            subject=str(user.id),
+            settings=settings,
+            extra={"role": user.role, "email": user.email, "name": user.full_name},
+        )
+        return {"access_token": token, "token_type": "bearer", "user": {"id": str(user.id), "email": user.email, "name": user.full_name, "role": user.role}}
+
+    # Development-only fallback for local bootstrap; never in production.
+    if settings.app_env == "development" and settings.allow_dev_login:
+        token = create_access_token(subject=email, settings=settings, extra={"role": "lawyer", "email": email})
+        return {"access_token": token, "token_type": "bearer", "user": {"id": email, "email": email, "role": "lawyer", "dev_fallback": True}}
+
+    raise HTTPException(status_code=401, detail="Invalid credentials")
 
 
 @app.get("/v1/auth/me")
 async def get_current_user_info(user: dict = Depends(current_user)):
     return user
-
-
-@app.get("/v1/matters", response_model=list[MatterOut])
-async def list_matters(
-    user: dict = Depends(current_user),
-    session: AsyncSession = Depends(get_db),
-):
-    return await MatterService.list_by_user(session, user)
 
 
 @app.get("/v1/matters/{matter_id}/documents")
@@ -158,13 +175,63 @@ async def get_document(
 
 
 @app.get("/v1/matters/{matter_id}/approvals")
-async def list_approvals(
+async def list_matter_approvals(
     matter_id: uuid.UUID,
     user: dict = Depends(require_matter_access),
     session: AsyncSession = Depends(get_db),
 ):
     approvals = await ApprovalService.list_pending(session, matter_id)
-    return {"approvals": approvals, "count": len(approvals)}
+    return {"approvals": [ApprovalService.serialize(a) for a in approvals], "count": len(approvals)}
+
+
+@app.get("/v1/approvals")
+async def list_approvals(
+    status: str | None = None,
+    matterId: uuid.UUID | None = None,
+    agentName: str | None = None,
+    limit: int = 20,
+    cursor: str | None = None,
+    user: dict = Depends(current_user),
+    session: AsyncSession = Depends(get_db),
+):
+    offset = int(cursor) if cursor and cursor.isdigit() else 0
+    safe_limit = max(1, min(limit, 100))
+    actions, total = await ApprovalService.list_approvals(
+        session,
+        user=user,
+        status=status,
+        matter_id=matterId,
+        agent_name=agentName,
+        limit=safe_limit,
+        offset=offset,
+    )
+    next_offset = offset + safe_limit
+    return {
+        "actions": actions,
+        "count": total,
+        "nextCursor": str(next_offset) if next_offset < total else None,
+        "hasMore": next_offset < total,
+    }
+
+
+@app.get("/v1/approvals/stats")
+async def approvals_stats(
+    user: dict = Depends(current_user),
+    session: AsyncSession = Depends(get_db),
+):
+    return await ApprovalService.stats(session, user=user)
+
+
+@app.get("/v1/approvals/{approval_id}")
+async def get_approval(
+    approval_id: uuid.UUID,
+    user: dict = Depends(current_user),
+    session: AsyncSession = Depends(get_db),
+):
+    approval = await ApprovalService.get_for_user(session, approval_id, user=user)
+    if approval is None:
+        raise HTTPException(status_code=404, detail="Approval not found")
+    return approval
 
 
 @app.post("/v1/approvals/{approval_id}/approve")
@@ -178,8 +245,8 @@ async def approve_action(
     if approval is None:
         raise HTTPException(status_code=404, detail="Approval not found")
     await require_matter_write(approval.matter_id, user, session)
-    approval = await ApprovalService.approve(session, approval_id, str(user.get("id")), body.get("notes"))
-    return approval
+    updated = await ApprovalService.approve(session, approval_id, str(user.get("id")), body.get("notes"))
+    return ApprovalService.serialize(updated)
 
 
 @app.post("/v1/approvals/{approval_id}/reject")
@@ -193,8 +260,8 @@ async def reject_action(
     if approval is None:
         raise HTTPException(status_code=404, detail="Approval not found")
     await require_matter_write(approval.matter_id, user, session)
-    approval = await ApprovalService.reject(session, approval_id, str(user.get("id")), body.get("notes"))
-    return approval
+    updated = await ApprovalService.reject(session, approval_id, str(user.get("id")), body.get("notes") or body.get("reason"))
+    return ApprovalService.serialize(updated)
 
 
 @app.get("/v1/matters/{matter_id}/audit")
@@ -205,15 +272,6 @@ async def list_audit_events(
 ):
     events = await get_audit_events(session, matter_id)
     return {"events": events, "count": len(events)}
-
-
-@app.post("/v1/matters", response_model=MatterOut, status_code=201)
-async def create_matter(
-    body: MatterCreate,
-    user: dict = Depends(current_user),
-    session: AsyncSession = Depends(get_db),
-):
-    return await MatterService.create(session, user, body)
 
 
 @app.post("/v1/matters/{matter_id}/documents", response_model=DocumentOut, status_code=202)

@@ -28,7 +28,7 @@
         "memory_bank_write"
       ]
     },
-    "openclaw-legalai": {
+    "openclaw-legai": {
       "type": "stdio",
       "command": "npm",
       "args": ["run", "openclaw:gateway"],

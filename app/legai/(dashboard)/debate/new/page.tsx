@@ -17,7 +17,7 @@ export default function NewDebatePage() {
     rounds: number;
   }) => {
     const result = await startDebate.mutateAsync(input);
-    router.push(`/legalai/debate/${result.jobId}`);
+    router.push(`/legai/debate/${result.jobId}`);
   };
 
   return (

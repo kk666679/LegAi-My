@@ -1,5 +1,5 @@
 "use client";
-// app/legalai/settings/_components/sidebar.tsx
+// app/legai/settings/_components/sidebar.tsx
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -22,30 +22,30 @@ const GROUPS: Array<{ title: string; items: NavItem[] }> = [
   {
     title: "Account",
     items: [
-      { href: "/legalai/settings", label: "Overview", description: "Workspace at a glance", icon: <Settings2 className="size-4" />, exact: true },
-      { href: "/legalai/settings/profile", label: "Profile", description: "Your name, photo, and bio", icon: <User className="size-4" /> },
-      { href: "/legalai/settings/security", label: "Security", description: "Password, sessions, 2FA", icon: <ShieldCheck className="size-4" /> },
+      { href: "/legai/settings", label: "Overview", description: "Workspace at a glance", icon: <Settings2 className="size-4" />, exact: true },
+      { href: "/legai/settings/profile", label: "Profile", description: "Your name, photo, and bio", icon: <User className="size-4" /> },
+      { href: "/legai/settings/security", label: "Security", description: "Password, sessions, 2FA", icon: <ShieldCheck className="size-4" /> },
     ],
   },
   {
     title: "Workspace",
     items: [
-      { href: "/legalai/settings/users", label: "Team", description: "Members and roles", icon: <Users className="size-4" /> },
-      { href: "/legalai/settings/integrations", label: "Integrations", description: "Connect external tools", icon: <Plug className="size-4" /> },
+      { href: "/legai/settings/users", label: "Team", description: "Members and roles", icon: <Users className="size-4" /> },
+      { href: "/legai/settings/integrations", label: "Integrations", description: "Connect external tools", icon: <Plug className="size-4" /> },
     ],
   },
   {
     title: "AI",
     items: [
-      { href: "/legalai/settings/ai", label: "AI preferences", description: "Models, thresholds, tone", icon: <Bot className="size-4" /> },
-      { href: "/legalai/settings/byok", label: "API keys (BYOK)", description: "Bring your own provider keys", icon: <KeyRound className="size-4" /> },
+      { href: "/legai/settings/ai", label: "AI preferences", description: "Models, thresholds, tone", icon: <Bot className="size-4" /> },
+      { href: "/legai/settings/byok", label: "API keys (BYOK)", description: "Bring your own provider keys", icon: <KeyRound className="size-4" /> },
     ],
   },
   {
     title: "Preferences",
     items: [
-      { href: "/legalai/settings/notifications", label: "Notifications", description: "Email, in-app, digests", icon: <Bell className="size-4" /> },
-      { href: "/legalai/settings/appearance", label: "Appearance", description: "Theme, density, motion", icon: <Palette className="size-4" /> },
+      { href: "/legai/settings/notifications", label: "Notifications", description: "Email, in-app, digests", icon: <Bell className="size-4" /> },
+      { href: "/legai/settings/appearance", label: "Appearance", description: "Theme, density, motion", icon: <Palette className="size-4" /> },
     ],
   },
 ];

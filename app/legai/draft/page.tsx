@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FileText, Sparkles, CheckCircle2, ArrowRight } from "lucide-react";
-import { ModulePage, type ModuleStat } from "@/app/legalai/(dashboard)/_components/module-page";
+import { ModulePage, type ModuleStat } from "@/app/legai/(dashboard)/_components/module-page";
 
 const stats: ModuleStat[] = [
   { label: "Drafts in process", value: "12", hint: "Across matters", tone: "default" },
@@ -16,8 +16,8 @@ export default function DraftPage() {
       description="Create, review, and validate draft legal documents with AI-supported workflow controls."
       actions={
         <div className="flex items-center gap-2">
-          <Link href="/legalai/matters/new" className="inline-flex items-center rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground">Create draft</Link>
-          <Link href="/legalai/documents" className="inline-flex items-center rounded-md border px-3 py-2 text-sm font-medium">Open document library</Link>
+          <Link href="/legai/matters/new" className="inline-flex items-center rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground">Create draft</Link>
+          <Link href="/legai/documents" className="inline-flex items-center rounded-md border px-3 py-2 text-sm font-medium">Open document library</Link>
         </div>
       }
       stats={stats}

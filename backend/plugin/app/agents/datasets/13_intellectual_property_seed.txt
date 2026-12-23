@@ -9,15 +9,15 @@ Section: Ratio:
 Passing off protects unregistered trade marks and goodwill. The three elements of passing off are: (1) goodwill or reputation in the plaintiff's mark; (2) misrepresentation by the defendant; and (3) damage or likelihood of damage to the plaintiff's goodwill: Reckitt & Colman Products Ltd v Borden Inc [1990] 1 All ER 873 (applied in Malaysia).
 
 Section: FACTS:
-A company has used the mark "LEGALAI" in Malaysia for legal software services since 2020. A competitor began using the mark "LEGAL-AI" for identical services in 2024. The plaintiff applies for an injunction and damages for trade mark infringement and passing off.
+A company has used the mark "LEGAI" in Malaysia for legal software services since 2020. A competitor began using the mark "LEGAI-MY" for identical services in 2024. The plaintiff applies for an injunction and damages for trade mark infringement and passing off.
 
 Section: ISSUES:
-(1) Whether the registered trade mark "LEGALAI" is infringed by "LEGAL-AI".
+(1) Whether the registered trade mark "LEGAI" is infringed by "LEGAI-MY".
 (2) Whether the elements of passing off are established.
 (3) What remedies are available.
 
 Section: DECISION:
-The marks are confusingly similar. Use of "LEGAL-AI" for identical services infringes the registered mark under section 54 of the Trade Marks Act 2019. The elements of passing off are established. An injunction, delivery up, and damages (or account of profits at the plaintiff's election) are granted.
+The marks are confusingly similar. Use of "LEGAI-MY" for identical services infringes the registered mark under section 54 of the Trade Marks Act 2019. The elements of passing off are established. An injunction, delivery up, and damages (or account of profits at the plaintiff's election) are granted.
 
 ---
 

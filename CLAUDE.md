@@ -24,7 +24,7 @@ The platform covers matter management, contract intelligence, legal research, hu
 ```mermaid
 flowchart TB
     subgraph Frontend["Next.js 16 Frontend (port 3000)"]
-        UI["/legalai/* · /dashboard/* · REST React Query"]
+        UI["/legai/* · /dashboard/* · REST React Query"]
     end
 
     subgraph Backend["FastAPI (port 8000)"]
@@ -237,7 +237,7 @@ Every agent action is classified by one of six levels:
 - **L4 (Controlled Auto)** – pre‑approved low‑risk workflows.
 - **L5 (Prohibited)** – never autonomous.
 
-The **Agent Control Center** (`/legalai/hitl`) provides a UI for approval workflows.
+The **Agent Control Center** (`/legai/hitl`) provides a UI for approval workflows.
 
 ### AI Safety Rules (Non‑Negotiable)
 1. No fabrication of legal authorities or citations.
@@ -306,7 +306,7 @@ Models are restricted by data class:
 Critical variables (see `.env.example`):
 
 ```bash
-DATABASE_URL=postgresql://user:pass@localhost:5432/legalai
+DATABASE_URL=postgresql://user:pass@localhost:5432/legai
 REDIS_HOST=localhost
 REDIS_PORT=6379
 OLLAMA_URL=http://localhost:11434

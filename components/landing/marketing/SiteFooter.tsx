@@ -3,14 +3,14 @@ import { BRAND } from "@/lib/brand";
 import { Logo } from "@/components/navigation/Logo";
 
 const FOOTER_HREFS: Record<string, string> = {
-  "AI Agents": "/legalai/agent",
-  "Regulatory Timeline": "/legalai/monitor",
-  "Legal Research": "/legalai/research",
-  "Document Drafting": "/legalai/draft",
-  Compliance: "/legalai/compliance",
+  "AI Agents": "/legai/agent",
+  "Regulatory Timeline": "/legai/monitor",
+  "Legal Research": "/legai/research",
+  "Document Drafting": "/legai/draft",
+  Compliance: "/legai/compliance",
   "Corporate Legal": "/solutions/corporate-legal",
   "Law Firms": "/solutions/law-firms",
-  Risk: "/legalai/risk",
+  Risk: "/legai/risk",
   "Legal Operations": "/solutions/legal-operations",
   About: "/about",
   Security: "/security",

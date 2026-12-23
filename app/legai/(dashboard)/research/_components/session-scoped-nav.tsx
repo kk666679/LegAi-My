@@ -1,17 +1,17 @@
 "use client";
-// app/legalai/research/_components/session-scoped-nav.tsx
+// app/legai/research/_components/session-scoped-nav.tsx
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const TABS = (id: string) => [
-  { href: `/legalai/research/${id}/results`, label: "Results" },
-  { href: `/legalai/research/${id}/reasoning`, label: "Reasoning" },
-  { href: `/legalai/research/${id}/citations`, label: "Citations" },
-  { href: `/legalai/research/${id}/timeline`, label: "Timeline" },
-  { href: `/legalai/research/${id}/memo`, label: "Memo" },
-  { href: `/legalai/research/${id}/overview`, label: "Overview" },
+  { href: `/legai/research/${id}/results`, label: "Results" },
+  { href: `/legai/research/${id}/reasoning`, label: "Reasoning" },
+  { href: `/legai/research/${id}/citations`, label: "Citations" },
+  { href: `/legai/research/${id}/timeline`, label: "Timeline" },
+  { href: `/legai/research/${id}/memo`, label: "Memo" },
+  { href: `/legai/research/${id}/overview`, label: "Overview" },
 ];
 
 export function SessionScopedNav({ id }: { id: string }) {

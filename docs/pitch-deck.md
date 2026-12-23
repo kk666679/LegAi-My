@@ -31,7 +31,7 @@ v1.0 MVP Ready | Built on Next.js + pgVector + Ollama Swarm
 | 🤖 **Legal Chat** | MY case law RAG + IRAC reasoning |
 | 📑 **Smart Templates** | Auto-generate NDAs/employment contracts |
 
-**MVP Live**: /legalai (IRAC chat) + /contracts (analyzer pipeline)
+**MVP Live**: /legai (IRAC chat) + /contracts (analyzer pipeline)
 
 ---
 
@@ -134,7 +134,7 @@ Infra: Docker (Postgres/Redis/Ollama ready)
 
 **Use of Funds**: 40% Eng, 30% Data, 20% Marketing, 10% Ops
 
-**Contact**: [email] | Demo: localhost:3000/legalai
+**Contact**: [email] | Demo: localhost:3000/legai
 
 ---
 

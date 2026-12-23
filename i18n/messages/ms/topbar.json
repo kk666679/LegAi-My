@@ -23,5 +23,20 @@
   "settings": "Tetapan",
   "aiSettings": "Tetapan AI",
   "teamAndUsers": "Pasukan & pengguna",
-  "signOut": "Log keluar"
+  "signOut": "Log keluar",
+  "newContract": "Kontrak baru",
+  "commandPlaceholder": "Cari LawMate, jalankan arahan, atau pergi ke halaman…",
+  "noResultsFor": "Tiada hasil untuk “{{query}}”",
+  "tryDifferentSearch": "Cuba istilah carian lain",
+  "quickActions": "Tindakan pantas",
+  "results": "Hasil",
+  "actionsGroup": "Tindakan",
+  "navigateGroup": "Navigasi",
+  "navigateHint": "navigasi",
+  "selectHint": "pilih",
+  "closeHint": "tutup",
+  "home": "Laman Utama",
+  "docs": "Dokumen",
+  "matters": "Perkara",
+  "primaryNav": "Utama"
 }

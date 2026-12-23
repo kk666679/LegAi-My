@@ -59,7 +59,7 @@ export function ProductDashboard() {
             <span className="size-2.5 rounded-full bg-rose-400/70" />
             <span className="size-2.5 rounded-full bg-amber-400/70" />
             <span className="size-2.5 rounded-full bg-emerald-400/70" />
-            <span className="ml-3 font-mono text-xs text-muted-foreground">app.legalai.my/overview</span>
+            <span className="ml-3 font-mono text-xs text-muted-foreground">app.legai.my/overview</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-[220px_1fr]">

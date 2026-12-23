@@ -52,15 +52,16 @@ export default function MatterDetailPage() {
   const id = params.id as string;
   const [activeTab, setActiveTab] = React.useState("overview");
 
-  const matter = apiClient.matters.getById.useQuery(id, { staleTime: 30_000 });
+  const matter = apiClient.matters.getById.useQuery({ id }, { staleTime: 30_000 });
   const timeline = apiClient.matters.getTimeline.useQuery({ matterId: id }, { staleTime: 30_000 });
   const alerts = apiClient.matters.getAlerts.useQuery({ matterId: id, limit: 20 }, { staleTime: 30_000 });
   const riskScores = apiClient.matters.getRiskScores.useQuery({ matterId: id }, { staleTime: 30_000 });
-  const stats = apiClient.matters.stats.useQuery(undefined, { staleTime: 60_000 });
+  const stats = apiClient.matters.getStats.useQuery({ matterId: id }, { staleTime: 60_000 });
+  const attention = apiClient.matters.getAttentionRequired.useQuery(undefined, { staleTime: 30_000 });
 
   const documents = apiClient.documents.list.useQuery(
-    { clientId: matter.data?.clientId, limit: 20 },
-    { enabled: !!matter.data?.clientId, staleTime: 30_000 }
+    { matterId: id, limit: 20 },
+    { enabled: !!id, staleTime: 30_000 }
   );
 
   const loading = matter.isLoading;
@@ -98,7 +99,7 @@ export default function MatterDetailPage() {
             <AlertTriangle className="size-12 mx-auto text-destructive" />
             <h2 className="mt-4 text-xl font-semibold">Matter not found</h2>
             <p className="mt-2 text-muted-foreground">The matter you're looking for doesn't exist or you don't have access.</p>
-            <Button asChild className="mt-4"><Link href="/legalai/matters">Back to matters</Link></Button>
+            <Button asChild className="mt-4"><Link href="/legai/matters">Back to matters</Link></Button>
           </div>
         </div>
       </DashboardShell>
@@ -110,7 +111,8 @@ export default function MatterDetailPage() {
   const handleStatusChange = async (status: string) => {
     try {
       await apiClient.matters.update.mutateAsync({ id, status: status as any });
-      matter.refetch();
+      void matter.refetch();
+      void timeline.refetch();
     } catch (err) {
       console.error("Failed to update matter:", err);
     }
@@ -127,7 +129,7 @@ export default function MatterDetailPage() {
               {m.client && (
                 <>
                   <span className="mx-2">·</span>
-                  <Link href={`/legalai/clients/${m.clientId}`} className="text-primary hover:underline">
+                  <Link href={`/legai/clients/${m.clientId}`} className="text-primary hover:underline">
                     {m.client.name}
                   </Link>
                 </>
@@ -247,22 +249,26 @@ export default function MatterDetailPage() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  {matter.data && (() => {
-                    const attention = apiClient.matters.getAttentionRequired.useQuery(undefined);
-                    if (attention.isLoading) return <Skeleton className="h-20 w-full" />;
-                    if (!attention.data?.deadlineSoon.length) return <p className="text-sm text-muted-foreground">No imminent deadlines</p>;
-                    return (
-                      <div className="space-y-2">
-                        {attention.data.deadlineSoon.slice(0, 5).map((d: { id: string; title: string; client?: { name: string } | null; deadlineAt: string }) => (
-                          <div key={d.id} className="p-3 rounded-md border bg-card/40">
-                            <p className="font-medium text-sm">{d.title}</p>
-                            <p className="text-xs text-muted-foreground">{d.client?.name}</p>
-                            <p className="text-xs text-amber-600 font-medium">{formatDate(d.deadlineAt)}</p>
-                          </div>
-                        ))}
-                      </div>
-                    );
-                  })()}
+                  {attention.isLoading ? (
+                    <Skeleton className="h-20 w-full" />
+                  ) : (attention.data?.deadlineSoon ?? []).filter((d: any) => d.id === id || d.matterId === id).length > 0 ? (
+                    <div className="space-y-2">
+                      {(attention.data?.deadlineSoon ?? []).filter((d: any) => d.id === id || d.matterId === id).slice(0, 5).map((d: any) => (
+                        <div key={d.id} className="p-3 rounded-md border bg-card/40">
+                          <p className="font-medium text-sm">{d.title}</p>
+                          <p className="text-xs text-muted-foreground">{d.client?.name ?? ""}</p>
+                          <p className="text-xs text-amber-600 font-medium">{formatDate(d.deadlineAt ?? d.deadline_at)}</p>
+                        </div>
+                      ))}
+                    </div>
+                  ) : m.deadlineAt ? (
+                    <div className="p-3 rounded-md border bg-card/40">
+                      <p className="font-medium text-sm">{m.title}</p>
+                      <p className="text-xs text-amber-600 font-medium">{formatDate(m.deadlineAt)}</p>
+                    </div>
+                  ) : (
+                    <p className="text-sm text-muted-foreground">No imminent deadlines</p>
+                  )}
                 </CardContent>
               </Card>
             </div>
@@ -318,7 +324,7 @@ export default function MatterDetailPage() {
                     {documents.data?.documents.map((d: { id: string; title: string; docType: string; version: number; updatedAt: string; status: string }) => (
                       <Link
                         key={d.id}
-                        href={`/legalai/documents/${d.id}/preview`}
+                        href={`/legai/documents/${d.id}/preview`}
                         className="flex items-center gap-3 rounded-md border p-3 transition-colors hover:bg-accent/40"
                       >
                         <FileText className="size-5 text-muted-foreground" />

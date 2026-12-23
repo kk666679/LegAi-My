@@ -5,12 +5,12 @@ import { usePathname } from "next/navigation";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const TABS = (id: string) => [
-  { href: `/legalai/contracts/${id}`, label: "Overview" },
-  { href: `/legalai/contracts/${id}?tab=obligations`, label: "Obligations" },
-  { href: `/legalai/contracts/${id}?tab=risks`, label: "Risks" },
-  { href: `/legalai/contracts/${id}?tab=playbook`, label: "Playbook" },
-  { href: `/legalai/contracts/${id}?tab=versions`, label: "Versions" },
-  { href: `/legalai/contracts/${id}?tab=ai`, label: "AI" },
+  { href: `/legai/contracts/${id}`, label: "Overview" },
+  { href: `/legai/contracts/${id}?tab=obligations`, label: "Obligations" },
+  { href: `/legai/contracts/${id}?tab=risks`, label: "Risks" },
+  { href: `/legai/contracts/${id}?tab=playbook`, label: "Playbook" },
+  { href: `/legai/contracts/${id}?tab=versions`, label: "Versions" },
+  { href: `/legai/contracts/${id}?tab=ai`, label: "AI" },
 ];
 
 export function ContractScopedNav({ id }: { id: string }) {

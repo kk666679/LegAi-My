@@ -14,140 +14,202 @@ type UnknownRecord = Record<string, unknown>;
 interface FastApiEndpoint {
   path: string;
   method: "GET" | "POST" | "PATCH" | "DELETE";
-  unsupported?: string;
 }
 
-function resolveFastApiEndpoint(
-  namespace: string,
-  procedure: string,
-  input?: unknown,
-): FastApiEndpoint {
-  const record =
-    input && typeof input === "object" && !Array.isArray(input)
-      ? (input as UnknownRecord)
-      : {};
-  const asString = (value: unknown) =>
-    typeof value === "string" ? value : undefined;
-  const stringId = asString(input);
-  const matterId =
-    asString(record.matterId) ??
-    asString(record.matter_id) ??
-    asString(record.id);
-  const docId =
-    asString(record.documentId) ??
-    asString(record.docId) ??
-    asString(record.doc_id) ??
-    (typeof input === "string" ? input : undefined);
-  const runId = asString(record.runId) ?? asString(record.run_id) ?? stringId;
+function asRecord(input: unknown): UnknownRecord {
+  return input && typeof input === "object" && !Array.isArray(input) ? (input as UnknownRecord) : {};
+}
+function asString(v: unknown): string | undefined {
+  return typeof v === "string" && v.length > 0 ? v : undefined;
+}
+function pickId(input: unknown, ...keys: string[]): string | undefined {
+  if (typeof input === "string") return input;
+  const r = asRecord(input);
+  for (const k of keys) {
+    const v = asString(r[k]);
+    if (v) return v;
+  }
+  return undefined;
+}
+
+function resolveFastApiEndpoint(namespace: string, procedure: string, input?: unknown): FastApiEndpoint {
+  const r = asRecord(input);
+  const matterId = pickId(input, "matterId", "matter_id", "id");
+  const docId = pickId(r.documentId ?? r.docId ?? r.doc_id ?? (namespace === "documents" && procedure === "getById" ? input : undefined));
+  const approvalId = pickId(input, "approvalId", "id");
+  const runId = pickId(input, "runId", "run_id", "id");
 
   if (namespace === "auth") {
-    if (procedure === "login" || procedure === "signup" || procedure === "register") {
-      return { path: "/v1/auth/login", method: "POST" };
-    }
-    if (procedure === "me" || procedure === "listUsers") {
-      return { path: "/v1/auth/me", method: "GET" };
-    }
-    if (procedure === "logout") {
-      return { path: "", method: "POST", unsupported: "logout is handled locally; FastAPI exposes no logout endpoint" };
-    }
+    if (procedure === "login" || procedure === "signup" || procedure === "register") return { path: "/v1/auth/login", method: "POST" };
+    if (procedure === "me" || procedure === "listUsers") return { path: "/v1/auth/me", method: "GET" };
   }
 
   if (namespace === "matters") {
     if (procedure === "list") return { path: "/v1/matters", method: "GET" };
     if (procedure === "create") return { path: "/v1/matters", method: "POST" };
-    if (procedure === "getById" && matterId) {
-      return { path: `/v1/matters/${matterId}`, method: "GET", unsupported: "FastAPI has no get-matter-by-id endpoint" };
-    }
+    if (procedure === "stats") return { path: "/v1/matters/stats", method: "GET" };
+    if (procedure === "getAttentionRequired" || procedure === "attention") return { path: "/v1/matters/attention", method: "GET" };
+    if (procedure === "getById" && matterId) return { path: `/v1/matters/${matterId}`, method: "GET" };
+    if (procedure === "update" && matterId) return { path: `/v1/matters/${matterId}`, method: "PATCH" };
+    if (procedure === "getStats" && matterId) return { path: `/v1/matters/${matterId}/stats`, method: "GET" };
+    if (procedure === "getTimeline" && matterId) return { path: `/v1/matters/${matterId}/timeline`, method: "GET" };
+    if (procedure === "addEvent" && matterId) return { path: `/v1/matters/${matterId}/events`, method: "POST" };
+    if (procedure === "getRiskScores" && matterId) return { path: `/v1/matters/${matterId}/risk-scores`, method: "GET" };
+    if (procedure === "getAlerts" && matterId) return { path: `/v1/matters/${matterId}/alerts`, method: "GET" };
   }
 
-  if (namespace === "documents" && matterId) {
-    if (procedure === "list") {
-      return { path: `/v1/matters/${matterId}/documents`, method: "GET" };
-    }
-    if (procedure === "getById" && docId) {
-      return { path: `/v1/matters/${matterId}/documents/${docId}`, method: "GET" };
-    }
-    if (procedure === "create") {
-      return { path: `/v1/matters/${matterId}/documents`, method: "POST" };
-    }
-    if (procedure === "delete" && docId) {
-      return { path: `/v1/matters/${matterId}/documents/${docId}`, method: "DELETE" };
-    }
+  if (namespace === "documents") {
+    if ((procedure === "list" || procedure === "getByMatter") && matterId) return { path: `/v1/matters/${matterId}/documents`, method: "GET" };
+    if (procedure === "getById" && matterId && docId) return { path: `/v1/matters/${matterId}/documents/${docId}`, method: "GET" };
+    if (procedure === "delete" && matterId && docId) return { path: `/v1/matters/${matterId}/documents/${docId}`, method: "DELETE" };
+    if (procedure === "status" && matterId && docId) return { path: `/v1/matters/${matterId}/documents/${docId}/status`, method: "GET" };
+    // Global list not supported by plugin; return empty via client normalization.
   }
 
-  if (namespace === "hitl" && matterId) {
-    if (procedure === "listAll" || procedure === "listPending") {
-      return { path: `/v1/matters/${matterId}/approvals`, method: "GET" };
-    }
-    const approvalId =
-      asString(record.approvalId) ??
-      asString(record.id) ??
-      stringId;
-    if (procedure === "approve" && approvalId) {
-      return { path: `/v1/approvals/${approvalId}/approve`, method: "POST" };
-    }
-    if (procedure === "reject" && approvalId) {
-      return { path: `/v1/approvals/${approvalId}/reject`, method: "POST" };
-    }
+  if (namespace === "hitl") {
+    if (procedure === "listAll" || procedure === "list") return { path: "/v1/approvals", method: "GET" };
+    if (procedure === "stats") return { path: "/v1/approvals/stats", method: "GET" };
+    if (procedure === "getById" && approvalId) return { path: `/v1/approvals/${approvalId}`, method: "GET" };
+    if (procedure === "listPending" && matterId) return { path: `/v1/matters/${matterId}/approvals`, method: "GET" };
+    if (procedure === "approve" && approvalId) return { path: `/v1/approvals/${approvalId}/approve`, method: "POST" };
+    if (procedure === "reject" && approvalId) return { path: `/v1/approvals/${approvalId}/reject`, method: "POST" };
   }
 
-  if (namespace === "agents" && matterId) {
-    if (procedure === "retrieve") {
-      return { path: `/v1/matters/${matterId}/search`, method: "POST" };
+  if (namespace === "agents") {
+    if ((procedure === "retrieve" || procedure === "search") && matterId) return { path: `/v1/matters/${matterId}/search`, method: "POST" };
+    if (procedure === "rag" && matterId) return { path: `/v1/matters/${matterId}/rag/query`, method: "POST" };
+    if ((procedure === "run" || procedure === "start") && matterId) {
+      const agentType = asString(r.agentType) || asString(r.agent_type) || "legal-analyse";
+      return { path: `/v1/matters/${matterId}/agents/${encodeURIComponent(agentType)}/run`, method: "POST" };
     }
-    if (procedure === "retrieve" || procedure === "orchestrate") {
-      return { path: `/v1/matters/${matterId}/search`, method: "POST" };
-    }
+    if ((procedure === "runStatus" || procedure === "getRun" || procedure === "debateStatus") && runId) return { path: `/v1/agent-runs/${runId}`, method: "GET" };
   }
 
-  if (namespace === "agents" && procedure === "debateStatus" && runId) {
-    return { path: `/v1/agent-runs/${runId}`, method: "GET" };
-  }
-
-  return {
-    path: "",
-    method: "GET",
-    unsupported: `No FastAPI endpoint is implemented for ${namespace}.${procedure}`,
-  };
+  throw new Error(`Not connected: ${namespace}.${procedure} has no FastAPI endpoint mapped.`);
 }
 
-async function restRequest(
-  namespace: string,
-  procedure: string,
-  input?: unknown,
-  method?: "GET" | "POST" | "PATCH" | "DELETE",
-): Promise<unknown> {
-  const normalizedInput =
-    input && typeof input === "object" && !Array.isArray(input)
-      ? (input as UnknownRecord)
-      : undefined;
+function normalize(namespace: string, procedure: string, data: unknown): unknown {
+  const r = asRecord(data);
+  // Unwrap {success,data} envelope if present.
+  const payload = r.success === true && "data" in r ? r.data : data;
+  const p = asRecord(payload);
 
-  const resolver = resolveFastApiEndpoint(namespace, procedure, input);
-  if (resolver.unsupported) {
-    throw new Error(resolver.unsupported);
-  }
-  let path = `/api/v1${resolver.path.replace(/^\/v1/, "")}`;
-  let requestMethod = method ?? resolver.method;
-
-  let body: string | undefined;
-  if (requestMethod === "GET") {
-    const search = new URLSearchParams();
-    if (normalizedInput) {
-      for (const [key, value] of Object.entries(normalizedInput)) {
-        if (value !== undefined && value !== null) {
-          search.set(key, String(value));
-        }
-      }
+  if (namespace === "matters") {
+    if (procedure === "list") {
+      const items = Array.isArray(payload) ? payload : Array.isArray(r.matters) ? r.matters : Array.isArray(p.items) ? p.items : [];
+      return {
+        matters: items,
+        nextCursor: (r.next_cursor ?? r.nextCursor ?? p.next_cursor ?? null) as string | null,
+        hasMore: Boolean(r.has_more ?? r.hasMore ?? p.has_more ?? false),
+        total: (r.total ?? p.total ?? items.length) as number,
+      };
     }
-    const query = search.toString();
-    if (query) path += `?${query}`;
-  } else if (input !== undefined) {
-    body = JSON.stringify(normalizedInput ?? input);
+    if (procedure === "getById" || procedure === "create" || procedure === "update") {
+      return payload;
+    }
+    if (procedure === "stats" || procedure === "getStats") {
+      const byStatus = (p.by_status ?? p.byStatus ?? {}) as Record<string, number>;
+      const byPriority = (p.by_priority ?? p.byPriority ?? {}) as Record<string, number>;
+      const byType = (p.by_type ?? p.byType ?? {}) as Record<string, number>;
+      return { total: Number(p.total ?? 0), byStatus, byPriority, byType, ...p, by_status: byStatus, by_priority: byPriority };
+    }
+    if (procedure === "getAttentionRequired" || procedure === "attention") {
+      return {
+        overdue: Array.isArray(p.overdue) ? p.overdue : [],
+        deadlineSoon: Array.isArray(p.deadline_soon) ? p.deadline_soon : Array.isArray(p.deadlineSoon) ? p.deadlineSoon : [],
+        pendingApprovals: Array.isArray(p.pending_approvals) ? p.pending_approvals : Array.isArray(p.pendingApprovals) ? p.pendingApprovals : [],
+        highRisk: Array.isArray(p.high_risk) ? p.high_risk : Array.isArray(p.highRisk) ? p.highRisk : [],
+      };
+    }
+    if (procedure === "getTimeline") {
+      const items = Array.isArray(payload) ? payload : Array.isArray(p.items) ? p.items : [];
+      return items.map((e: any) => ({
+        ...e,
+        eventDate: e.event_date ?? e.eventDate,
+        eventType: e.event_type ?? e.eventType,
+        actorId: e.actor_id ?? e.actorId,
+        matterId: e.matter_id ?? e.matterId,
+      }));
+    }
+    if (procedure === "getRiskScores") {
+      if (Array.isArray(payload)) return payload;
+      if (Array.isArray(p.items)) return p.items;
+      return []; // unavailable => empty, UI shows "No risk scores"
+    }
+    if (procedure === "getAlerts") {
+      const items = Array.isArray(payload) ? payload : Array.isArray(p.items) ? p.items : [];
+      return items;
+    }
+  }
+
+  if (namespace === "documents") {
+    if (procedure === "list") {
+      const items = Array.isArray(payload) ? payload : Array.isArray(r.documents) ? r.documents : Array.isArray(p.items) ? p.items : [];
+      return { documents: items, total: r.count ?? p.total ?? items.length, nextCursor: null, hasMore: false };
+    }
+  }
+
+  if (namespace === "hitl") {
+    if (procedure === "listAll" || procedure === "list" || procedure === "listPending") {
+      const items = Array.isArray(payload) ? payload : Array.isArray(r.actions) ? r.actions : Array.isArray(r.approvals) ? r.approvals : Array.isArray(p.items) ? p.items : [];
+      return { actions: items, items, total: r.count ?? p.total ?? items.length, nextCursor: r.nextCursor ?? null, hasMore: Boolean(r.hasMore) };
+    }
+  }
+
+  return payload;
+}
+
+async function restRequest(namespace: string, procedure: string, input?: unknown): Promise<unknown> {
+  // Explicit unsupported active modules: fail clearly (gated by UI).
+  const unsupported = new Set(["contracts", "debate", "clients", "billing", "analytics", "automations", "workflows"]);
+  if (unsupported.has(namespace)) {
+    throw new Error(`Not connected: ${namespace}.${procedure} is not implemented by the FastAPI plugin.`);
+  }
+
+  // Special-case documents.list without matterId -> not supported globally.
+  if (namespace === "documents" && (procedure === "list" || procedure === "stats") && !pickId(input, "matterId", "matter_id")) {
+    if (procedure === "stats") return { total: 0, byStatus: {} };
+    return { documents: [], total: 0, nextCursor: null, hasMore: false };
+  }
+
+  const endpoint = resolveFastApiEndpoint(namespace, procedure, input);
+  let path = `/api/v1${endpoint.path.replace(/^\/v1/, "")}`;
+  let body: string | undefined;
+  const r = asRecord(input);
+
+  if (endpoint.method === "GET") {
+    const search = new URLSearchParams();
+    for (const [key, value] of Object.entries(r)) {
+      if (value === undefined || value === null || value === "") continue;
+      // Don't send path ids as query params.
+      if (["id", "matterId", "matter_id", "documentId", "docId", "doc_id", "approvalId", "runId", "run_id"].includes(key)) continue;
+      search.set(key, String(value));
+    }
+    const qs = search.toString();
+    if (qs) path += `?${qs}`;
+  } else {
+    // For mutations, pass body minus path-only ids where appropriate.
+    const bodyObj: UnknownRecord = { ...r };
+    // matter create/update: map camelCase fields server accepts.
+    if (namespace === "matters" && (procedure === "create" || procedure === "update" || procedure === "addEvent")) {
+      if ("matterType" in bodyObj && !("matter_type" in bodyObj)) bodyObj.matter_type = bodyObj.matterType;
+      if ("caseNumber" in bodyObj && !("case_number" in bodyObj)) bodyObj.case_number = bodyObj.caseNumber;
+      if ("assignedTo" in bodyObj && !("assigned_to" in bodyObj)) bodyObj.assigned_to = bodyObj.assignedTo;
+      if ("deadlineAt" in bodyObj && !("deadline_at" in bodyObj)) bodyObj.deadline_at = bodyObj.deadlineAt;
+      if ("eventDate" in bodyObj && !("event_date" in bodyObj)) bodyObj.event_date = bodyObj.eventDate;
+      if ("eventType" in bodyObj && !("event_type" in bodyObj)) bodyObj.event_type = bodyObj.eventType;
+    }
+    // Don't send identifiers that are only path params.
+    for (const k of ["id", "matterId", "matter_id", "documentId", "docId", "doc_id", "approvalId", "runId", "run_id"]) {
+      // keep id in body only when it's not the path selector for this call
+      if (procedure === "update" && k === "id") delete bodyObj[k];
+    }
+    body = JSON.stringify(bodyObj);
   }
 
   const token = getToken();
   const response = await fetch(path, {
-    method: requestMethod,
+    method: endpoint.method,
     headers: {
       "content-type": "application/json",
       ...(token ? { authorization: `Bearer ${token}` } : {}),
@@ -158,77 +220,67 @@ async function restRequest(
   const text = await response.text();
   let data: unknown = null;
   if (text) {
-    try {
-      data = JSON.parse(text);
-    } catch {
-      data = text;
-    }
+    try { data = JSON.parse(text); } catch { data = text; }
   }
 
   if (!response.ok) {
-    const message =
-      typeof data === "object" && data !== null && "message" in data
-        ? String((data as UnknownRecord).message)
-        : `REST request failed (${response.status})`;
-    throw new Error(message);
+    const msg =
+      (typeof data === "object" && data && ("detail" in (data as any)) && String((data as any).detail)) ||
+      (typeof data === "object" && data && ("message" in (data as any)) && String((data as any).message)) ||
+      (typeof data === "object" && data && (data as any).error?.message) ||
+      `Request failed (${response.status})`;
+    throw new Error(msg);
   }
-
-  return data;
+  return normalize(namespace, procedure, data);
 }
 
 function procedureProxy(namespace: string): UnknownRecord {
   return new Proxy({}, {
     get(_target, procedureKey: string) {
       if (typeof procedureKey !== "string") return undefined;
-
       return {
         useQuery(input?: unknown, options?: UseQueryOptions<unknown>) {
           return useQuery({
-            ...options,
+            ...(options as any),
             queryKey: [namespace, procedureKey, input],
             queryFn: () => restRequest(namespace, procedureKey, input),
-          });
+          } as any);
         },
-        useInfiniteQuery(
-          input?: unknown,
-          options?: Record<string, unknown>,
-        ) {
+        useInfiniteQuery(input?: unknown, options?: Record<string, unknown>) {
           return useInfiniteQuery({
-            ...(options as Record<string, unknown>),
+            initialPageParam: undefined,
+            ...(options as any),
             queryKey: [namespace, procedureKey, input],
             queryFn: ({ pageParam }: { pageParam?: unknown }) =>
-              restRequest(namespace, procedureKey, {
-                ...(typeof input === "object" && input !== null ? input as UnknownRecord : {}),
-                cursor: pageParam,
-              }),
-            getNextPageParam: (lastPage: unknown) =>
-              typeof lastPage === "object" && lastPage !== null &&
-              "nextCursor" in lastPage
-                ? (lastPage as UnknownRecord).nextCursor
-                : undefined,
-            initialPageParam: undefined,
-          } as never);
+              restRequest(namespace, procedureKey, { ...(asRecord(input)), cursor: pageParam }),
+            getNextPageParam: (lastPage: unknown) => (asRecord(lastPage).nextCursor as string | null | undefined) ?? undefined,
+          } as any);
         },
         useMutation(options?: UseMutationOptions<unknown, Error, unknown>) {
           return useMutation({
-            ...options,
-            mutationFn: (variables: unknown) =>
-              restRequest(namespace, procedureKey, variables),
-          });
+            ...(options as any),
+            mutationFn: (variables: unknown) => restRequest(namespace, procedureKey, variables),
+          } as any);
         },
+        mutateAsync: (variables: unknown) => restRequest(namespace, procedureKey, variables),
+        fetch: (variables: unknown) => restRequest(namespace, procedureKey, variables),
+        invalidate: async () => undefined,
+        refetch: async () => undefined,
+        cancel: async () => undefined,
+        setData: () => undefined,
       };
     },
   });
 }
 
-// The REST procedure surface is intentionally dynamic; procedures are resolved
-// at runtime by namespace and forwarded through the catch-all REST relay.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const apiClient: any = new Proxy({} as UnknownRecord, {
   get(_target, namespace: string) {
+    if (namespace === "useUtils") {
+      return () => apiClient;
+    }
     return procedureProxy(namespace);
   },
 });
 
-export type RouterInputs = Record<string, never>;
-export type RouterOutputs = any;
+export type RouterInputs = Record<string, any>;
+export type RouterOutputs = Record<string, any>;

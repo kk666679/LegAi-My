@@ -44,7 +44,19 @@ class RAGService:
         sources = [self._to_source(r) for r in results]
         context = self._build_context(results)
 
-        llm_configured = bool(settings.tgi_small_url) and settings.tgi_small_url.strip() not in {"", "http://localhost:8081/v1"}
+        router = LLMRouter(
+            small=TGIClient(
+                base_url=settings.tgi_small_url,
+                model_name=settings.small_model_name,
+                api_key=settings.tgi_api_key or settings.ollama_api_key,
+            ),
+            large=TGIClient(
+                base_url=settings.tgi_large_url,
+                model_name=settings.large_model_name,
+                api_key=settings.tgi_api_key or settings.ollama_api_key,
+            ),
+        )
+        llm_configured = router.small.configured or router.large.configured
         if not llm_configured:
             answer = self._fallback_answer(query, sources)
             resp = {
@@ -60,19 +72,6 @@ class RAGService:
             if include_context:
                 resp["context"] = context
             return resp
-
-        router = LLMRouter(
-            small=TGIClient(
-                base_url=settings.tgi_small_url,
-                model_name=settings.small_model_name,
-                api_key=settings.tgi_api_key or settings.ollama_api_key,
-            ),
-            large=TGIClient(
-                base_url=settings.tgi_large_url,
-                model_name=settings.large_model_name,
-                api_key=settings.tgi_api_key or settings.ollama_api_key,
-            ),
-        )
         client = router.for_role("analysis")
         system = (
             "You are Legai-My, a Malaysian legal RAG assistant. "

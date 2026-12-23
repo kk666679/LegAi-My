@@ -1,5 +1,5 @@
 "use client";
-// app/legalai/research/_components/research-analytics.tsx
+// app/legai/research/_components/research-analytics.tsx
 import * as React from "react";
 import { KpiCard } from "@/components/charts/kpi/kpi-card";
 import { ChartCard } from "@/components/charts/primitives/chart-card";

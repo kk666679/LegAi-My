@@ -1,5 +1,5 @@
 "use client";
-// app/legalai/research/_components/metric-meters.tsx
+// app/legai/research/_components/metric-meters.tsx
 import * as React from "react";
 import { cn } from "@/lib/utils";
 

@@ -23,5 +23,20 @@
   "settings": "Settings",
   "aiSettings": "AI settings",
   "teamAndUsers": "Team & users",
-  "signOut": "Sign out"
+  "signOut": "Sign out",
+  "newContract": "New contract",
+  "commandPlaceholder": "Search LawMate, run a command, or jump to a page…",
+  "noResultsFor": "No results for “{{query}}”",
+  "tryDifferentSearch": "Try a different search term",
+  "quickActions": "Quick actions",
+  "results": "Results",
+  "actionsGroup": "Actions",
+  "navigateGroup": "Navigate",
+  "navigateHint": "navigate",
+  "selectHint": "select",
+  "closeHint": "close",
+  "home": "Home",
+  "docs": "Docs",
+  "matters": "Matters",
+  "primaryNav": "Primary"
 }

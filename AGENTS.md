@@ -15,7 +15,7 @@ All agent actions are audited, classified by HITL level, and governed by strict 
 ```mermaid
 flowchart TB
     subgraph Frontend["Next.js Frontend (port 3000)"]
-        UI["/legalai/* · /dashboard/*"]
+        UI["/legai/* · /dashboard/*"]
     end
 
     subgraph Backend["FastAPI (port 8000)"]
@@ -132,7 +132,7 @@ All steps are tracked with **Provenance** (who, what, why, data, model, tools, r
 
 ## 🧑‍⚖️ Human‑in‑the‑Loop (HITL) Authorization Levels
 
-Every agent action is classified by an **HITL level**. Levels 2+ require explicit human approval through the **Agent Control Center** (`/legalai/hitl`).
+Every agent action is classified by an **HITL level**. Levels 2+ require explicit human approval through the **Agent Control Center** (`/legai/hitl`).
 
 | Level | Name | Behaviour |
 |-------|------|-----------|

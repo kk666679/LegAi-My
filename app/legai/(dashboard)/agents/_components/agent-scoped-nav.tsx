@@ -1,16 +1,16 @@
 "use client";
-// app/legalai/agents/_components/agent-scoped-nav.tsx
+// app/legai/agents/_components/agent-scoped-nav.tsx
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const TABS = (id: string) => [
-  { href: `/legalai/agents/${id}/overview`, label: "Overview" },
-  { href: `/legalai/agents/${id}/runs`, label: "Runs" },
-  { href: `/legalai/agents/${id}/metrics`, label: "Metrics" },
-  { href: `/legalai/agents/${id}/logs`, label: "Logs" },
-  { href: `/legalai/agents/${id}/settings`, label: "Settings" },
+  { href: `/legai/agents/${id}/overview`, label: "Overview" },
+  { href: `/legai/agents/${id}/runs`, label: "Runs" },
+  { href: `/legai/agents/${id}/metrics`, label: "Metrics" },
+  { href: `/legai/agents/${id}/logs`, label: "Logs" },
+  { href: `/legai/agents/${id}/settings`, label: "Settings" },
 ];
 
 export function AgentScopedNav({ id }: { id: string }) {

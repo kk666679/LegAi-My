@@ -47,10 +47,13 @@ async def current_user(
     creds: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
     settings: Settings = Depends(get_settings),
 ) -> dict[str, Any]:
-    # Dev-friendly fallback: allow anonymous local user only when explicitly in development.
+    # Dev-friendly fallback: allow anonymous local user only when explicitly enabled in development.
     if creds is None:
-        if settings.app_env == "development":
+        if settings.app_env == "development" and getattr(settings, "allow_dev_login", False):
             return {"id": "00000000-0000-0000-0000-000000000001", "role": "dev"}
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Authentication required")
     payload = decode_access_token(creds.credentials, settings)
-    return {"id": payload.get("sub"), "role": payload.get("role", "user"), "claims": payload}
+    sub = payload.get("sub")
+    if not sub:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token subject")
+    return {"id": str(sub), "role": payload.get("role", "user"), "email": payload.get("email"), "claims": payload}

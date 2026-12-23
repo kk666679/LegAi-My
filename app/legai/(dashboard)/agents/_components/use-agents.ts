@@ -1,5 +1,5 @@
 "use client";
-// app/legalai/agents/_components/use-agents.ts
+// app/legai/agents/_components/use-agents.ts
 import * as React from "react";
 import type {
   Agent,

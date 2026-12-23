@@ -1,4 +1,4 @@
-# Python
+﻿# Python
 __pycache__/
 *.py[cod]
 *.class
@@ -11,7 +11,6 @@ venv/
 .env
 .env.*
 !.env.example
-!.env.local
 
 # IDE
 .vscode/

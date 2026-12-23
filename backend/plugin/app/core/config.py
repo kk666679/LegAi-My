@@ -97,6 +97,9 @@ class Settings(BaseSettings):
     agent_max_steps: int = 30
     agent_escalate_severity: str = "medium"
 
+    # Development-only auth fallback. Must remain False in production.
+    allow_dev_login: bool = False
+
     # ORM alias from .env.local (Prisma format)
     orm_postgres_url: str | None = None
 

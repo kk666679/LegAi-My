@@ -29,7 +29,7 @@ function LoginForm() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (isAuthenticated) router.replace("/legalai");
+    if (isAuthenticated) router.replace("/legai");
   }, [isAuthenticated, router]);
 
   async function onSubmit(e: React.FormEvent) {
@@ -38,7 +38,7 @@ function LoginForm() {
     setLoading(true);
     try {
       await login(email, password);
-      router.push(params.get("next") || "/legalai");
+      router.push(params.get("next") || "/legai");
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Login failed");
     } finally {

@@ -40,7 +40,7 @@ Access points after startup:
 | Service | URL |
 |---------|-----|
 | Frontend | http://localhost:3000 |
-| LAW MATE Chat | http://localhost:3000/legalai |
+| LAW MATE Chat | http://localhost:3000/legai |
 | REST API | http://localhost:8000/api |
 | REST Playground | http://localhost:8000/api/playground |
 | OpenClaw Gateway | http://localhost:3002 |

@@ -6,7 +6,7 @@ order: 1
 
 # LAW MATE — AI Chat Integration
 
-The frontend chat interface at `/legalai` connects to the backend via two paths:
+The frontend chat interface at `/legai` connects to the backend via two paths:
 
 1. **Streaming SSE** — `POST /api/chat` for real-time token streaming (route: `app/api/chat/route.ts`)
 2. **REST** — `agents.*` procedures for structured agent calls

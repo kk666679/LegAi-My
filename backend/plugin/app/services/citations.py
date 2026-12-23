@@ -129,9 +129,7 @@ class CitationVerificationService:
             )
 
         # Not found in DB - attempt LLM verifier only if explicitly configured; otherwise fail-closed.
-        from app.core.config import get_settings
-        s = get_settings()
-        llm_configured = bool(getattr(s, "tgi_small_url", None)) and str(getattr(s, "tgi_small_url", "")).strip() not in {"", "http://localhost:8081/v1"}
+        llm_configured = self.router.small.configured or self.router.large.configured
         if not llm_configured:
             return CitationVerificationResult(
                 citation=citation,

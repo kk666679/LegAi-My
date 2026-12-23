@@ -192,8 +192,9 @@ async def upsert_doc(session, matter_id: str, doc: dict[str, Any]) -> dict[str, 
 async def ensure_pgai_vectorizer(session) -> dict[str, Any]:
     # Check existing vectorizer on legal_chunk
     exists = (await session.execute(text("""
-        SELECT id, name, source_table::text FROM ai.vectorizer
-        WHERE source_table = 'legal_platform.legal_chunk'::regclass
+        SELECT id, name, source_table::text
+        FROM ai.vectorizer
+        WHERE source_schema = 'legal_platform' AND source_table = 'legal_chunk'
     """))).mappings().all()
     if exists:
         return {"status": "exists", "vectorizers": [dict(r) for r in exists]}

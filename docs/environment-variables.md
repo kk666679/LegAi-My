@@ -18,7 +18,7 @@ cp .env.example .env
 
 | Variable | Example | Description |
 |----------|---------|-------------|
-| `DATABASE_URL` | `postgresql://legalai:legalai123@localhost:5432/legalai?schema=public` | PostgreSQL connection string with pgVector extension |
+| `DATABASE_URL` | `postgresql://legai:legai123@localhost:5432/legai?schema=public` | PostgreSQL connection string with pgVector extension |
 | `REDIS_HOST` | `localhost` | Redis host for BullMQ queues |
 | `REDIS_PORT` | `6379` | Redis port |
 

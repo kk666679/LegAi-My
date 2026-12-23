@@ -13,9 +13,10 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "@/i18n/hooks/use-translation";
 
 const LABEL_MAP: Record<string, string> = {
-  legalai: "Workspace",
+  legai: "Workspace",
   assistant: "AI Assistant",
   agent: "AI Copilot",
   research: "Legal Research",
@@ -56,9 +57,9 @@ const LABEL_MAP: Record<string, string> = {
   usage: "Usage",
 };
 
-function humanize(segment: string): string {
-  if (LABEL_MAP[segment]) return LABEL_MAP[segment];
-  if (segment.match(/^[a-f0-9-]{20,}$/i)) return "Details";
+function humanize(segment: string, t: (k: string, vars?: Record<string, unknown>, d?: string) => string): string {
+  if (LABEL_MAP[segment]) return t(`crumbs.${segment}`, undefined, LABEL_MAP[segment]);
+  if (segment.match(/^[a-f0-9-]{20,}$/i)) return t("crumbs.details", undefined, "Details");
   return segment
     .split("-")
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
@@ -73,8 +74,9 @@ interface AppBreadcrumbsProps {
 
 export function AppBreadcrumbs({ className, items, showHome = true }: AppBreadcrumbsProps) {
   const pathname = usePathname();
+  const { t } = useTranslation("nav");
 
-  const crumbs = items ?? buildCrumbsFromPath(pathname, showHome);
+  const crumbs = items ?? buildCrumbsFromPath(pathname, showHome, t);
 
   if (crumbs.length <= 1) {
     return null;
@@ -109,14 +111,18 @@ export function AppBreadcrumbs({ className, items, showHome = true }: AppBreadcr
   );
 }
 
-function buildCrumbsFromPath(pathname: string, showHome: boolean) {
+function buildCrumbsFromPath(
+  pathname: string,
+  showHome: boolean,
+  t: (k: string, vars?: Record<string, unknown>, d?: string) => string,
+) {
   const segments = pathname.split("/").filter(Boolean);
   const crumbs: Array<{ label: string; href?: string }> = [];
 
   if (showHome) {
     crumbs.push({
-      label: "Home",
-      href: "/legalai",
+      label: t("crumbs.home", undefined, "Home"),
+      href: "/legai",
     });
   }
 
@@ -125,7 +131,7 @@ function buildCrumbsFromPath(pathname: string, showHome: boolean) {
     const seg = segments[i]!;
     acc += "/" + seg;
     const isLast = i === segments.length - 1;
-    const label = humanize(seg);
+    const label = humanize(seg, t);
     crumbs.push({
       label,
       href: isLast ? undefined : acc,

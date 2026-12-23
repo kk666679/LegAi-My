@@ -1,5 +1,5 @@
 "use client";
-// app/legalai/agents/_components/audit-page.tsx
+// app/legai/agents/_components/audit-page.tsx
 import * as React from "react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";

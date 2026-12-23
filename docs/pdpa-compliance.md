@@ -109,7 +109,7 @@ Before any document is sent to the LLM or indexed into pgVector:
 | Principle | PDPA Section | Implementation |
 |-----------|-------------|----------------|
 | General principle (consent) | s. 6 | `UserConsent` table; consent required before LLM processing |
-| Notice & choice | s. 7 | Consent preferences UI at `/legalai` |
+| Notice & choice | s. 7 | Consent preferences UI at `/legai` |
 | Disclosure | s. 8 | Data only shared with agents within the platform |
 | Security | s. 9 | Hash-chained audit logs; encrypted `SESSION_SECRET` |
 | Retention | s. 10 | Legal hold prevents premature deletion; `forget_user` for erasure |

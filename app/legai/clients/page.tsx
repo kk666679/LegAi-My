@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Building2, Search, FileText, Briefcase, ArrowRight } from "lucide-react";
-import { ModulePage, type ModuleStat } from "@/app/legalai/(dashboard)/_components/module-page";
+import { ModulePage, type ModuleStat } from "@/app/legai/(dashboard)/_components/module-page";
 
 const stats: ModuleStat[] = [
   { label: "Active clients", value: "128", hint: "Across all matters", tone: "default" },
@@ -16,8 +16,8 @@ export default function ClientsPage() {
       description="Track client relationships, conflicts, and the matters tied to each engagement."
       actions={
         <div className="flex items-center gap-2">
-          <Link href="/legalai/matters/new" className="inline-flex items-center rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground">Create matter</Link>
-          <Link href="/legalai/search" className="inline-flex items-center rounded-md border px-3 py-2 text-sm font-medium">Search client records</Link>
+          <Link href="/legai/matters/new" className="inline-flex items-center rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground">Create matter</Link>
+          <Link href="/legai/search" className="inline-flex items-center rounded-md border px-3 py-2 text-sm font-medium">Search client records</Link>
         </div>
       }
       stats={stats}
@@ -48,9 +48,9 @@ export default function ClientsPage() {
           content: (
             <div className="space-y-3">
               {[
-                { label: "Add client", href: "/legalai/clients" },
-                { label: "Run conflict check", href: "/legalai/matters/conflicts" },
-                { label: "View documents", href: "/legalai/documents" },
+                { label: "Add client", href: "/legai/clients" },
+                { label: "Run conflict check", href: "/legai/matters/conflicts" },
+                { label: "View documents", href: "/legai/documents" },
               ].map(({ label, href }) => (
                 <Link key={label} href={href} className="flex items-center justify-between rounded-md border border-border/70 p-3 text-sm font-medium hover:bg-accent/40">
                   <span className="flex items-center gap-2"><Search className="size-4 text-primary" />{label}</span>

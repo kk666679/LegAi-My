@@ -43,8 +43,10 @@ services:
   vectorizer-worker:
     image: timescale/pgai-vectorizer-worker:latest
     env_file:
-      - .env.local
-      - .env.example
+      - path: .env.local
+        required: false
+      - path: .env.example
+        required: false
     environment:
       PGAI_VECTORIZER_WORKER_DB_URL: postgres://postgres:postgres@db:5432/postgres
       OLLAMA_HOST: http://ollama:11434
@@ -67,8 +69,10 @@ services:
       context: .
       dockerfile: docker/Dockerfile.api
     env_file:
-      - .env.local
-      - .env.example
+      - path: .env.local
+        required: false
+      - path: .env.example
+        required: false
     environment:
       # Docker-internal overrides (safe defaults for local compose). .env.local can
       # still supply non-docker secrets/config (TGI, Ollama key, app settings).
@@ -98,8 +102,10 @@ services:
       context: .
       dockerfile: docker/Dockerfile.worker
     env_file:
-      - .env.local
-      - .env.example
+      - path: .env.local
+        required: false
+      - path: .env.example
+        required: false
     environment:
       DATABASE_URL: postgresql+asyncpg://postgres:postgres@db:5432/postgres
       DATABASE_URL_SYNC: postgresql+psycopg://postgres:postgres@db:5432/postgres
@@ -116,13 +122,23 @@ services:
         condition: service_healthy
 
   # Model serving (configure in production; placeholders for local wiring)
-  # TGI/vLLM endpoints are configured via .env.local (TGI_BOLT_URL/TGI_SUPER_URL or TGI_SMALL_URL/TGI_LARGE_URL).
-  # tgi-small:
+  # TGI/vLLM/MLX OpenAI-compatible endpoints are configured via .env.local:
+  #   TGI_BOLT_URL/TGI_SUPER_URL (preferred) or TGI_SMALL_URL/TGI_LARGE_URL
+  #   TGI_BOLT_MODEL/TGI_SUPER_MODEL (optional; defaults to Nemotron Bolt/Super)
+  # The application uses Super (large) for reasoning/RAG and Bolt (small) for fast roles.
+  #
+  # tgi-bolt (small/fast):
   #   image: ghcr.io/huggingface/text-generation-inference:latest
   #   command: --model-id nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB
-  # tgi-large:
+  #   ports: ["8081:80"]
+  #
+  # tgi-super (large/reasoning):
   #   image: ghcr.io/huggingface/text-generation-inference:latest
   #   command: --model-id nvidia/NVIDIA-Nemotron-3-Super-120B-A12B
+  #   ports: ["8082:80"]
+  #
+  # MLX local dev (Super only, Apple Silicon):
+  #   mlx_lm.server --model mlx-community/NVIDIA-Nemotron-3-Super-120B-A12B-6bit --port 8082
 
 volumes:
   pgdata:
