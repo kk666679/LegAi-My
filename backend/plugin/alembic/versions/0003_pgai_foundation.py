@@ -33,8 +33,18 @@ def upgrade() -> None:
     # -------------------------------------------------------------------------
     # Extensions
     # -------------------------------------------------------------------------
-    for ext in ["vector", "pg_trgm", "ai", "vectorscale"]:
+    # vector/pg_trgm required for retrieval indexes; ai/vectorscale are optional in dev images.
+    for ext in ["vector", "pg_trgm"]:
         op.execute(f"CREATE EXTENSION IF NOT EXISTS {ext} CASCADE;")
+    for ext in ["ai", "vectorscale"]:
+        op.execute(f"""
+            DO $$
+            BEGIN
+                EXECUTE 'CREATE EXTENSION IF NOT EXISTS {ext} CASCADE';
+            EXCEPTION WHEN OTHERS THEN
+                RAISE NOTICE 'Optional extension % unavailable: %', '{ext}', SQLERRM;
+            END $$;
+        """)
 
     # -------------------------------------------------------------------------
     # Roles (least privilege; passwords must be set out-of-band in production)
@@ -240,8 +250,15 @@ def upgrade() -> None:
     op.execute("GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO legal_app;")
     op.execute("GRANT SELECT, INSERT, UPDATE, DELETE ON legal_document, legal_chunk, citation_edge TO legal_vectorizer;")
     op.execute("GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO legal_vectorizer;")
-    op.execute("GRANT USAGE ON SCHEMA ai TO legal_vectorizer;")
-    op.execute("GRANT SELECT ON ALL TABLES IN SCHEMA ai TO legal_vectorizer;")
+    op.execute("""
+        DO $$
+        BEGIN
+            IF EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = 'ai') THEN
+                EXECUTE 'GRANT USAGE ON SCHEMA ai TO legal_vectorizer';
+                EXECUTE 'GRANT SELECT ON ALL TABLES IN SCHEMA ai TO legal_vectorizer';
+            END IF;
+        END $$;
+    """)
     op.execute("GRANT SELECT ON legal_document, legal_chunk, citation_edge TO legal_rls_test;")
     op.execute("GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO legal_rls_test;")
 

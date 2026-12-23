@@ -30,6 +30,19 @@ class DocumentService:
     MAX_CHUNK_CHARS = 2000
     CHUNK_OVERLAP_CHARS = 200
     MAX_BODY_CHARS = 500000
+    MAX_UPLOAD_BYTES = 25 * 1024 * 1024
+    ALLOWED_EXTENSIONS = {'.pdf', '.docx', '.doc', '.txt', '.md', '.html', '.htm', '.rtf'}
+    ALLOWED_CONTENT_TYPES = {
+        'application/pdf',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        'application/msword',
+        'text/plain',
+        'text/markdown',
+        'text/html',
+        'application/rtf',
+        'text/rtf',
+        'application/octet-stream',  # some browsers; extension check still applies
+    }
 
     @staticmethod
     def _detect_file_type(filename: str, content_type: str | None) -> tuple[str, str]:
@@ -217,7 +230,22 @@ class DocumentService:
         source_id: str | None = None,
     ) -> DocumentRecord:
         settings = get_settings()
+        filename = file.filename or "upload.bin"
+        ext = Path(filename).suffix.lower()
+        ct = (file.content_type or "").lower()
+        if ext and ext not in cls.ALLOWED_EXTENSIONS:
+            raise DocumentIngestionError(f"Unsupported file type: {ext}")
+        if ct and ct not in cls.ALLOWED_CONTENT_TYPES and not ct.startswith("text/"):
+            # Allow unknown browser content types when extension is explicitly allowed.
+            if ext not in cls.ALLOWED_EXTENSIONS:
+                raise DocumentIngestionError(f"Unsupported content type: {ct}")
+
         content = await file.read()
+        if not content:
+            raise DocumentIngestionError("Uploaded file is empty")
+        if len(content) > cls.MAX_UPLOAD_BYTES:
+            raise DocumentIngestionError(f"File too large (max {cls.MAX_UPLOAD_BYTES // (1024 * 1024)} MB)")
+
         sha = hashlib.sha256(content).hexdigest()
 
         # Idempotency: check if document with same hash already exists
@@ -230,11 +258,12 @@ class DocumentService:
 
         base = Path(settings.storage_local_path) / str(matter_id)
         base.mkdir(parents=True, exist_ok=True)
-        target = base / f"{sha}_{file.filename}"
+        safe_name = Path(filename).name.replace('/', '_').replace('\\', '_')
+        target = base / f"{sha}_{safe_name}"
         target.write_bytes(content)
 
-        file_type, extract_method = cls._detect_file_type(file.filename or "", file.content_type)
-        extracted_text, extraction_meta = cls._extract_text(content, file_type, file.filename or "unknown")
+        file_type, extract_method = cls._detect_file_type(safe_name, file.content_type)
+        extracted_text, extraction_meta = cls._extract_text(content, file_type, safe_name)
 
         if not extracted_text.strip():
             raise DocumentIngestionError("No text content extracted from document")
@@ -366,7 +395,54 @@ class DocumentService:
         return (await session.execute(select(DocumentRecord).where(DocumentRecord.id == doc_id))).scalar_one_or_none()
 
     @staticmethod
-    async def get_ingestion_status(session: AsyncSession, *, matter_id: UUID, doc_id: UUID) -> dict[str, Any] | None:
+    def _status_payload(rec: DocumentRecord, *, chunk_count: int = 0, has_embeddings: bool = False, error: str | None = None) -> dict[str, Any]:
+        meta = rec.meta or {}
+        err = error or meta.get("error")
+        status = str(meta.get("status") or "uploaded")
+        if err:
+            status = "failed"
+        elif chunk_count > 0 and has_embeddings:
+            status = "completed"
+        elif chunk_count > 0:
+            status = "processing"
+        elif status in {"stored", "chunked"}:
+            status = "processing"
+        elif status not in {"uploaded", "queued", "processing", "completed", "failed", "cancelled"}:
+            status = "uploaded"
+
+        progress = 10
+        if status == "queued":
+            progress = 15
+        elif status == "processing":
+            progress = 75 if chunk_count > 0 else 40
+        elif status == "completed":
+            progress = 100
+        elif status == "failed":
+            progress = 100
+
+        return {
+            "id": str(rec.id),
+            "document_id": str(rec.id),
+            "matter_id": str(rec.matter_id),
+            "matterId": str(rec.matter_id),
+            "filename": rec.filename,
+            "status": status,
+            "progress": progress,
+            "error": err,
+            "chunk_count": chunk_count,
+            "has_embeddings": has_embeddings,
+            "legal_document_id": rec.legal_document_id,
+            "doc_type": rec.doc_type,
+            "content_type": rec.content_type,
+            "created_at": rec.created_at.isoformat() if rec.created_at else None,
+            "updated_at": rec.created_at.isoformat() if rec.created_at else None,
+            "createdAt": rec.created_at.isoformat() if rec.created_at else None,
+            "updatedAt": rec.created_at.isoformat() if rec.created_at else None,
+            "meta": meta,
+        }
+
+    @staticmethod
+    async def get_ingestion_status(session: AsyncSession, *, matter_id: UUID, doc_id: UUID, persist: bool = True) -> dict[str, Any] | None:
         rec = await DocumentService.get(session, doc_id)
         if rec is None or rec.matter_id != matter_id:
             return None
@@ -390,21 +466,22 @@ class DocumentService:
             if row:
                 chunk_count = int(row.get("chunk_count") or 0)
                 has_embeddings = int(row.get("embedded_count") or 0) > 0
-        status = "indexed" if chunk_count > 0 else "stored"
-        if chunk_count > 0 and not has_embeddings:
-            status = "chunked"
-        if chunk_count > 0 and has_embeddings:
-            status = "embedded"
-        return {
-            "document_id": str(rec.id),
-            "matter_id": str(rec.matter_id),
-            "filename": rec.filename,
-            "status": status,
-            "chunk_count": chunk_count,
-            "has_embeddings": has_embeddings,
-            "legal_document_id": rec.legal_document_id,
-            "created_at": rec.created_at.isoformat() if rec.created_at else None,
-        }
+        payload = DocumentService._status_payload(rec, chunk_count=chunk_count, has_embeddings=has_embeddings)
+        # Persist computed status for list views (best-effort; no transaction breakage).
+        if persist:
+            try:
+                desired = payload["status"]
+                if (rec.meta or {}).get("status") != desired:
+                    rec.meta = {**(rec.meta or {}), "status": desired, "chunk_count": chunk_count, "has_embeddings": has_embeddings}
+                    session.add(rec)
+                    await session.commit()
+                    await session.refresh(rec)
+            except Exception:
+                try:
+                    await session.rollback()
+                except Exception:
+                    pass
+        return payload
 
     @staticmethod
     async def delete(session: AsyncSession, *, matter_id: UUID, doc_id: UUID, user: dict | None = None) -> bool:
@@ -440,14 +517,49 @@ class DocumentService:
         return (await session.execute(select(DocumentRecord).where(DocumentRecord.legal_document_id == legal_doc_id))).scalar_one_or_none()
 
     @staticmethod
-    async def list_by_matter(session: AsyncSession, matter_id: UUID, limit: int = 50, offset: int = 0) -> list[DocumentRecord]:
-        return list((await session.execute(
+    async def list_by_matter(session: AsyncSession, matter_id: UUID, limit: int = 50, offset: int = 0) -> list[dict[str, Any]]:
+        rows = list((await session.execute(
             select(DocumentRecord)
             .where(DocumentRecord.matter_id == matter_id)
             .order_by(DocumentRecord.created_at.desc())
             .limit(limit)
             .offset(offset)
         )).scalars().all())
+        items: list[dict[str, Any]] = []
+        for rec in rows:
+            # Compute status from stored metadata/chunks when available.
+            try:
+                status_obj = await DocumentService.get_ingestion_status(session, matter_id=matter_id, doc_id=rec.id, persist=False)
+            except Exception:
+                status_obj = DocumentService._status_payload(rec)
+            meta = rec.meta or {}
+            items.append({
+                "id": str(rec.id),
+                "matter_id": str(rec.matter_id),
+                "matterId": str(rec.matter_id),
+                "filename": rec.filename,
+                "title": rec.filename,
+                "content_type": rec.content_type,
+                "sha256": rec.sha256,
+                "doc_type": rec.doc_type,
+                "docType": rec.doc_type,
+                "jurisdiction": rec.jurisdiction,
+                "language": rec.language,
+                "privilege": rec.privilege,
+                "in_force": rec.in_force,
+                "legal_document_id": rec.legal_document_id,
+                "created_at": rec.created_at.isoformat() if rec.created_at else None,
+                "updated_at": rec.created_at.isoformat() if rec.created_at else None,
+                "createdAt": rec.created_at.isoformat() if rec.created_at else None,
+                "updatedAt": rec.created_at.isoformat() if rec.created_at else None,
+                "status": (status_obj or {}).get("status", meta.get("status", "uploaded")),
+                "progress": (status_obj or {}).get("progress", 0),
+                "error": (status_obj or {}).get("error"),
+                "chunk_count": (status_obj or {}).get("chunk_count", 0),
+                "has_embeddings": (status_obj or {}).get("has_embeddings", False),
+                "meta": meta,
+            })
+        return items
 
     @staticmethod
     async def reprocess(session: AsyncSession, doc_id: UUID) -> DocumentRecord:

@@ -4,9 +4,13 @@ import uuid
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
-from fastapi import HTTPException, status
 from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
+
+def _http_error(status_code: int, detail: str):
+    from fastapi import HTTPException
+    return HTTPException(status_code=status_code, detail=detail)
+
 
 from app.models.agent import AgentRun, HumanApproval
 from app.models.audit import AuditEvent
@@ -114,21 +118,21 @@ class MatterService:
     async def _require_access(session: AsyncSession, matter_id: uuid.UUID, user: dict[str, Any], *, write: bool = False) -> Matter:
         matter = await MatterService.get(session, matter_id)
         if matter is None:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Matter not found")
+            raise _http_error(404, "Matter not found")
         if _is_dev_admin(user):
             return matter
         uid = _parse_user_uuid(user)
         if uid is None:
-            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid user ID")
+            raise _http_error(401, "Invalid user ID")
         member = (
             await session.execute(
                 select(MatterMember).where(MatterMember.matter_id == matter_id, MatterMember.user_id == uid)
             )
         ).scalar_one_or_none()
         if member is None:
-            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="No access to this matter")
+            raise _http_error(403, "No access to this matter")
         if write and member.role not in ("owner", "lead", "member"):
-            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Write access required")
+            raise _http_error(403, "Write access required")
         return matter
 
     @staticmethod
@@ -162,8 +166,11 @@ class MatterService:
         safe_limit = max(1, min(limit, 100))
         offset = 0
         if cursor:
-            payload = decode_cursor(cursor)
-            offset = int(payload.get("offset", 0))
+            try:
+                payload = decode_cursor(cursor)
+                offset = int(payload.get("offset", 0))
+            except Exception as exc:
+                raise _http_error(400, "Invalid cursor") from exc
 
         stmt = select(Matter)
         count_stmt = select(func.count()).select_from(Matter)

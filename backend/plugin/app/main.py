@@ -19,9 +19,10 @@ from app.core.tracing import TracingMiddleware, configure_tracing
 from app.mcp.server import lifecycle as mcp_lifecycle
 from app.mcp.server import mcp
 from app.schemas.agent import AgentRunAccepted, AgentRunOut, AgentRunRequest
-from app.schemas.document import DocumentOut
+from app.schemas.document import DocumentOut, DocumentStatusOut
 from app.schemas.matter import MatterOut
 from app.api.v1.matters import router as matters_router
+from app.api.v1.legal import router as legal_router
 from app.schemas.rag import RAGQueryRequest, RAGQueryResponse
 from app.services.agents import AgentService
 from app.services.approvals import ApprovalService
@@ -60,6 +61,7 @@ app = FastAPI(
 )
 
 app.include_router(matters_router)
+app.include_router(legal_router)
 app.add_middleware(TracingMiddleware)
 app.add_middleware(
     CORSMiddleware,
@@ -147,8 +149,34 @@ async def login(body: dict, session: AsyncSession = Depends(get_db)):
 
 
 @app.get("/v1/auth/me")
-async def get_current_user_info(user: dict = Depends(current_user)):
-    return user
+async def get_current_user_info(user: dict = Depends(current_user), session: AsyncSession = Depends(get_db)):
+    # Enrich token claims with DB user profile when available.
+    from sqlalchemy import select
+    from app.models.rbac import User
+
+    user_id = str(user.get("id") or "")
+    try:
+        uid = uuid.UUID(user_id)
+    except (ValueError, TypeError):
+        uid = None
+
+    if uid is not None:
+        db_user = (await session.execute(select(User).where(User.id == uid))).scalar_one_or_none()
+        if db_user is not None:
+            return {
+                "id": str(db_user.id),
+                "email": db_user.email,
+                "name": db_user.full_name,
+                "role": db_user.role,
+                "is_active": db_user.is_active,
+            }
+    # Dev/fallback token subject may be email.
+    return {
+        "id": user_id,
+        "email": user.get("email") or (user_id if "@" in user_id else None),
+        "name": user.get("claims", {}).get("name") if isinstance(user.get("claims"), dict) else None,
+        "role": user.get("role", "user"),
+    }
 
 
 @app.get("/v1/matters/{matter_id}/documents")
@@ -158,10 +186,10 @@ async def list_documents(
     session: AsyncSession = Depends(get_db),
 ):
     docs = await DocumentService.list_by_matter(session, matter_id)
-    return {"documents": docs, "count": len(docs)}
+    return {"documents": docs, "count": len(docs), "total": len(docs), "nextCursor": None, "hasMore": False}
 
 
-@app.get("/v1/matters/{matter_id}/documents/{doc_id}")
+@app.get("/v1/matters/{matter_id}/documents/{doc_id}", response_model_exclude_none=True)
 async def get_document(
     matter_id: uuid.UUID,
     doc_id: uuid.UUID,
@@ -171,7 +199,12 @@ async def get_document(
     doc = await DocumentService.get(session, doc_id)
     if not doc or doc.matter_id != matter_id:
         raise HTTPException(status_code=404, detail="Document not found")
-    return doc
+    status_obj = await DocumentService.get_ingestion_status(session, matter_id=matter_id, doc_id=doc_id)
+    payload = DocumentOut.model_validate(doc).model_dump()
+    if status_obj:
+        payload.update({k: v for k, v in status_obj.items() if k in {"status", "progress", "error", "chunk_count", "has_embeddings"}})
+    payload.pop("storage_uri", None)
+    return payload
 
 
 @app.get("/v1/matters/{matter_id}/approvals")
@@ -274,7 +307,7 @@ async def list_audit_events(
     return {"events": events, "count": len(events)}
 
 
-@app.post("/v1/matters/{matter_id}/documents", response_model=DocumentOut, status_code=202)
+@app.post("/v1/matters/{matter_id}/documents", response_model=DocumentOut, status_code=202, response_model_exclude_none=True)
 async def upload_document(
     matter_id: uuid.UUID,
     file: UploadFile,
@@ -284,15 +317,27 @@ async def upload_document(
     user: dict = Depends(require_matter_write),
     session: AsyncSession = Depends(get_db),
 ):
-    return await DocumentService.ingest(
-        session,
-        user,
-        matter_id,
-        file,
-        doc_type=doc_type,
-        jurisdiction=jurisdiction,
-        language=language,
-    )
+    try:
+        rec = await DocumentService.ingest(
+            session,
+            user,
+            matter_id,
+            file,
+            doc_type=doc_type,
+            jurisdiction=jurisdiction,
+            language=language,
+        )
+    except Exception as exc:
+        from app.services.documents import DocumentIngestionError
+        if isinstance(exc, DocumentIngestionError):
+            raise HTTPException(status_code=400, detail=str(exc))
+        raise
+    status_obj = await DocumentService.get_ingestion_status(session, matter_id=matter_id, doc_id=rec.id)
+    payload = DocumentOut.model_validate(rec).model_dump()
+    if status_obj:
+        payload.update({k: v for k, v in status_obj.items() if k in {"status", "progress", "error", "chunk_count", "has_embeddings"}})
+    payload.pop("storage_uri", None)
+    return payload
 
 
 @app.delete("/v1/matters/{matter_id}/documents/{doc_id}")
@@ -305,7 +350,7 @@ async def delete_document(
     ok = await DocumentService.delete(session, matter_id=matter_id, doc_id=doc_id, user=user)
     if not ok:
         raise HTTPException(status_code=404, detail="Document not found")
-    return {"ok": True, "deleted": str(doc_id)}
+    return {"ok": True, "deleted": str(doc_id), "id": str(doc_id), "matterId": str(matter_id)}
 
 
 @app.get("/v1/matters/{matter_id}/documents/{doc_id}/status")
@@ -319,6 +364,104 @@ async def get_document_status(
     if status_obj is None:
         raise HTTPException(status_code=404, detail="Document not found")
     return status_obj
+
+
+@app.get("/v1/documents")
+async def list_documents_global(
+    limit: int = 50,
+    offset: int = 0,
+    user: dict = Depends(current_user),
+    session: AsyncSession = Depends(get_db),
+):
+    """List documents across matters the user can access (matter-scoped authorization)."""
+    from sqlalchemy import select
+    from app.models.document import DocumentRecord
+    from app.services.matters import MatterService
+
+    visible = await MatterService._visible_matter_ids(session, user)
+    if visible == []:
+        return {"documents": [], "count": 0, "total": 0, "nextCursor": None, "hasMore": False}
+    stmt = select(DocumentRecord)
+    if visible is not None:
+        stmt = stmt.where(DocumentRecord.matter_id.in_(visible))
+    stmt = stmt.order_by(DocumentRecord.created_at.desc()).limit(max(1, min(limit, 100))).offset(max(0, offset))
+    rows = list((await session.execute(stmt)).scalars().all())
+    items = []
+    for rec in rows:
+        try:
+            status_obj = await DocumentService.get_ingestion_status(session, matter_id=rec.matter_id, doc_id=rec.id, persist=False)
+        except Exception:
+            status_obj = None
+        items.append({
+            "id": str(rec.id),
+            "matter_id": str(rec.matter_id),
+            "matterId": str(rec.matter_id),
+            "filename": rec.filename,
+            "title": rec.filename,
+            "doc_type": rec.doc_type,
+            "docType": rec.doc_type,
+            "content_type": rec.content_type,
+            "status": (status_obj or {}).get("status", (rec.meta or {}).get("status", "uploaded")),
+            "progress": (status_obj or {}).get("progress", 0),
+            "error": (status_obj or {}).get("error"),
+            "chunk_count": (status_obj or {}).get("chunk_count", 0),
+            "has_embeddings": (status_obj or {}).get("has_embeddings", False),
+            "created_at": rec.created_at.isoformat() if rec.created_at else None,
+            "updated_at": rec.created_at.isoformat() if rec.created_at else None,
+            "createdAt": rec.created_at.isoformat() if rec.created_at else None,
+            "updatedAt": rec.created_at.isoformat() if rec.created_at else None,
+            "version": 1,
+        })
+    return {"documents": items, "count": len(items), "total": len(items), "nextCursor": None, "hasMore": False}
+
+
+@app.get("/v1/documents/stats")
+async def documents_stats_global(
+    user: dict = Depends(current_user),
+    session: AsyncSession = Depends(get_db),
+):
+    """Aggregate document stats across matters the user can access."""
+    from sqlalchemy import select
+    from app.models.document import DocumentRecord
+    from app.services.matters import MatterService
+
+    visible = await MatterService._visible_matter_ids(session, user)
+    if visible == []:
+        return {"total": 0, "byStatus": {}, "by_status": {}}
+    stmt = select(DocumentRecord)
+    if visible is not None:
+        stmt = stmt.where(DocumentRecord.matter_id.in_(visible))
+    rows = list((await session.execute(stmt)).scalars().all())
+    by_status: dict[str, int] = {}
+    for rec in rows:
+        status = str((rec.meta or {}).get("status") or "uploaded")
+        by_status[status] = by_status.get(status, 0) + 1
+    return {"total": len(rows), "byStatus": by_status, "by_status": by_status}
+
+
+@app.get("/v1/documents/{doc_id}", response_model_exclude_none=True)
+async def get_document_global(
+    doc_id: uuid.UUID,
+    user: dict = Depends(current_user),
+    session: AsyncSession = Depends(get_db),
+):
+    """Get a document by ID; enforces matter access."""
+    doc = await DocumentService.get(session, doc_id)
+    if not doc:
+        raise HTTPException(status_code=404, detail="Document not found")
+    # Enforce matter access.
+    from app.core.rbac import check_matter_access
+    allowed = await check_matter_access(session, str(user.get("id")), doc.matter_id)
+    if not allowed:
+        raise HTTPException(status_code=403, detail="No access to this matter")
+    status_obj = await DocumentService.get_ingestion_status(session, matter_id=doc.matter_id, doc_id=doc_id)
+    payload = DocumentOut.model_validate(doc).model_dump()
+    if status_obj:
+        payload.update({k: v for k, v in status_obj.items() if k in {"status", "progress", "error", "chunk_count", "has_embeddings"}})
+    payload.pop("storage_uri", None)
+    return payload
+
+
 
 
 @app.post("/v1/matters/{matter_id}/agents/{agent_type}/run", response_model=AgentRunAccepted, status_code=202)

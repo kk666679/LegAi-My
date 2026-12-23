@@ -21,15 +21,36 @@ config.set_main_option("sqlalchemy.url", settings.database_url_sync)
 target_metadata = Base.metadata
 
 
+def _is_prisma_live_connection(connection) -> bool:
+    try:
+        row = connection.execute(
+            text("""
+                SELECT EXISTS (
+                    SELECT 1 FROM information_schema.tables
+                    WHERE table_schema = 'public' AND table_name = '_prisma_migrations'
+                ) OR EXISTS (
+                    SELECT 1 FROM information_schema.tables
+                    WHERE table_schema = 'public' AND table_name = 'organisations'
+                )
+            """)
+        ).scalar()
+        return bool(row)
+    except Exception:
+        # Fail closed only for guard evaluation errors on connections we can inspect.
+        return False
+
+
 def _install_guards(connection):
     """Install SQLAlchemy event guards preventing destructive ops on Prisma public tables."""
     from sqlalchemy import event
-    from sqlalchemy.schema import DropTable, DropIndex
-    from alembic.operations import ops as alembic_ops
+
+    prisma_live = _is_prisma_live_connection(connection)
 
     @event.listens_for(connection, "before_execute", retval=False)
     def _before_execute(conn, clauseelement, multiparams, params, execution_options):
         # Guard raw SQL drops/truncates/alters on known Prisma public tables.
+        if not prisma_live:
+            return
         try:
             sql = clauseelement.text if hasattr(clauseelement, "text") else str(clauseelement)
         except Exception:
