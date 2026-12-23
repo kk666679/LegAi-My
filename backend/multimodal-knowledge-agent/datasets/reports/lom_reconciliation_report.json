@@ -1,0 +1,149 @@
+{
+  "totalRecords": 889,
+  "uniqueIds": 889,
+  "duplicateIds": [],
+  "uniqueActNos": 888,
+  "duplicateActNos": [],
+  "domainCount": 13,
+  "declaredActSeeds": 80,
+  "mappingIssueCount": 5,
+  "mappingIssues": [
+    {
+      "type": "legacy_status_check",
+      "domain": "contracts_commercial",
+      "actNo": 93,
+      "why": "Arbitration Act 1952 (legacy reference; verify status)."
+    },
+    {
+      "type": "wrong_why",
+      "domain": "civil_litigation_evidence",
+      "actNo": 55,
+      "why": "Oaths and Affirmations Act 1949.",
+      "expected": "Subordinate Courts Rules Act 1955"
+    },
+    {
+      "type": "legacy_status_check",
+      "domain": "company_insolvency",
+      "actNo": 125,
+      "why": "Companies Act 1965 (legacy reference; verify in-force status on LOM)."
+    },
+    {
+      "type": "provenance_check",
+      "domain": "pdpa_privacy_cyber",
+      "actNo": 889,
+      "why": "Cybercrimes Act 2026.",
+      "note": "Verify not-yet-in-force status and snapshot-date inconsistency."
+    },
+    {
+      "type": "wrong_why",
+      "domain": "ip_technology",
+      "actNo": 372,
+      "why": "Patents Act 1983.",
+      "expected": "Banking and Financial Institutions Act 1989 (BAFIA); patents is Act 291"
+    }
+  ],
+  "knownFixes": {
+    "55": {
+      "titleEn": "SUBORDINATE COURTS RULES ACT 1955",
+      "domainFix": "Keep civil_litigation mapping; fix why to reflect Subordinate Courts Rules Act 1955 (not Oaths/Affirmations).",
+      "sourceVerification": "verified",
+      "statusVerification": "status_unverified",
+      "contentVerification": "metadata_only",
+      "verificationEvidence": [
+        {
+          "type": "agc_act_detail",
+          "url": "https://lom.agc.gov.my/act-detail.php?act=55",
+          "note": "AGC record confirms title/history; commencement/applicability still require full verification."
+        }
+      ],
+      "note": "AGC confirms title; prior why text was wrong."
+    },
+    "291": {
+      "titleEn": "PATENTS ACT 1983",
+      "sourceVerification": "verified",
+      "statusVerification": "status_unverified",
+      "contentVerification": "metadata_only",
+      "verificationEvidence": [
+        {
+          "type": "agc_act_detail",
+          "url": "https://lom.agc.gov.my/act-detail.php?act=291",
+          "note": "Correct Act number for Patents Act 1983 is 291."
+        }
+      ],
+      "note": "Correct Act number for Patents Act 1983 is 291."
+    },
+    "372": {
+      "titleEn": "BANKING AND FINANCIAL INSTITUTIONS ACT 1989",
+      "domainFix": "Remove Patents Act 1983 why; map patents to Act 291. Act 372 is BAFIA (historical/repeal status requires verification).",
+      "sourceVerification": "verified",
+      "statusVerification": "status_unverified",
+      "contentVerification": "metadata_only",
+      "verificationEvidence": [
+        {
+          "type": "agc_principal_listing",
+          "url": "https://lom.agc.gov.my/principal-act.php?type=original",
+          "note": "AGC listing confirms BAFIA title; repeal/savings require verification."
+        }
+      ],
+      "note": "Title correct; prior why referenced Patents Act 1983."
+    },
+    "93": {
+      "titleEn": "ARBITRATION ACT 1952",
+      "sourceTimeline": {
+        "effectiveStatus": "repealed"
+      },
+      "sourceVerification": "verified",
+      "statusVerification": "verified",
+      "contentVerification": "metadata_only",
+      "verificationEvidence": [
+        {
+          "type": "agc_related_act",
+          "url": "https://lom.agc.gov.my/act-detail.php?act=646",
+          "note": "Arbitration Act 2005 (Act 646) repeals Act 93; retain as historical."
+        }
+      ],
+      "note": "Repealed by Arbitration Act 2005 (Act 646); retain as historical."
+    },
+    "125": {
+      "titleEn": "COMPANIES ACT 1965",
+      "sourceTimeline": {
+        "effectiveStatus": "repealed"
+      },
+      "sourceVerification": "verified",
+      "statusVerification": "status_unverified",
+      "contentVerification": "metadata_only",
+      "verificationEvidence": [
+        {
+          "type": "agc_act_detail",
+          "url": "https://lom.agc.gov.my/act-detail.php?act=125",
+          "note": "Historical Companies Act 1965 record; successor/repeal linkage to Act 777 needs explicit verification."
+        }
+      ],
+      "note": "Historical/superseded context; successor Companies Act 2016 (Act 777) requires explicit linkage verification."
+    },
+    "889": {
+      "titleEn": "CYBERCRIMES ACT 2026",
+      "sourceTimeline": {
+        "royalAssentAt": "2026-12-01",
+        "publishedAt": "2026-12-11",
+        "commencedAt": null,
+        "effectiveStatus": "not_yet",
+        "commencementRemark": "Not yet in force (per AGC LOM record)."
+      },
+      "sourceVerification": "verified",
+      "statusVerification": "verified",
+      "contentVerification": "metadata_only",
+      "verificationEvidence": [
+        {
+          "type": "agc_act_detail",
+          "url": "https://lom.agc.gov.my/act-detail.php?act=889",
+          "note": "AGC record confirms assent/publication dates and not-yet-in-force status."
+        }
+      ],
+      "note": "Dates/status verified against AGC LOM; provenance inconsistency vs 2026-03-23 snapshot must be recorded."
+    }
+  },
+  "correctedDomainMapPath": "datasets/normalized/lom/lom_normalized_domain_map.json",
+  "normalizedCatalogPath": "datasets/normalized/lom/lom_normalized_catalog.json",
+  "verificationManifestPath": "datasets/normalized/lom/lom_verification_manifest.json"
+}

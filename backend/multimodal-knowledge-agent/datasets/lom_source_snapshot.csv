@@ -1,0 +1,8 @@
+kind,name,value,source
+source,portal,https://lom.agc.gov.my/,AGC LOM
+source,principal_acts_entrypoint,https://lom.agc.gov.my/principal-act.php?type=original,AGC LOM
+count,principal_acts_catalogued,888,lom_principal_acts_catalog.json
+count,curated_domains,13,lom_domain_seed_map.json
+count,curated_act_seeds,71,lom_domain_seed_map.json
+artifact,catalog_csv,backend/multimodal-knowledge-agent/datasets/lom_principal_acts_catalog.csv,generated
+artifact,domain_seed_map,backend/multimodal-knowledge-agent/datasets/lom_domain_seed_map.json,generated

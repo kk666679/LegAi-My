@@ -1,0 +1,20 @@
+﻿kind,name,value,source
+component,name,legal-agents,backend/plugin/pyproject.toml
+component,version,0.1.0,backend/plugin/pyproject.toml
+component,python,>=3.14,<3.15,backend/plugin/pyproject.toml
+component,status,Implemented with external infrastructure dependencies; not fully production-verified.,backend/plugin/README.md
+stack,api,FastAPI + Uvicorn,backend/plugin/pyproject.toml
+stack,mcp,FastMCP 4 + mcp[cli],backend/plugin/pyproject.toml+app/mcp/server.py
+stack,database,PostgreSQL 17 + pgvector/pgai/pgvectorscale (additive legal_platform schema),backend/plugin/README.md+pyproject.toml
+stack,orm,SQLAlchemy 2 + asyncpg/psycopg + Alembic,backend/plugin/pyproject.toml
+stack,queue,Celery + Redis,backend/plugin/pyproject.toml
+stack,auth,PyJWT + bcrypt + matter-scoped RBAC,backend/plugin/pyproject.toml+app/core/
+count,agent_packages,34,backend/plugin/app/agents/
+count,mcp_tool_modules,7,backend/plugin/app/mcp/tools/
+count,service_modules,16,backend/plugin/app/services/
+count,core_modules,8,backend/plugin/app/core/
+count,api_routes,22,backend/plugin/app/main.py
+count,dataset_files,19,backend/plugin/app/agents/datasets/
+drift,readme_frontmatter_vs_code,README front matter describes Nemotron model bundle but code is FastAPI+FastMCP legal agent platform,backend/plugin/README.md+app/main.py
+drift,parallel_stacks,Plugin is Python/Postgres+pgai/MCP/Celery while root is Next.js/Prisma/BullMQ/Ollama; integration boundary must be explicit,backend/plugin+root repo
+drift,verification_status,External infra required (TGI/Ollama, pgai vectorizer/DiskANN, live RLS smoke); 1 flaky integration test noted,backend/plugin/README.md

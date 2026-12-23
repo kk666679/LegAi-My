@@ -1,0 +1,181 @@
+﻿{
+    "generatedAt":  "2026-03-23",
+    "repo":  "LegAi-My (lawmate)",
+    "component":  "backend/plugin/app/agents/datasets",
+    "count":  20,
+    "totals":  {
+                   "totalFiles":  20,
+                   "jsonFiles":  5,
+                   "textFiles":  14,
+                   "markdownFiles":  1,
+                   "totalBytes":  74591,
+                   "jsonItemCount":  49
+               },
+    "files":  [
+                  {
+                      "name":  "01_contracts_seed.txt",
+                      "type":  "text",
+                      "bytes":  1925,
+                      "items":  null,
+                      "schema":  "plain text domain seed corpus",
+                      "purpose":  "Domain seed corpus for ingestion/indexing experiments (01_contracts_seed)"
+                  },
+                  {
+                      "name":  "02_employment_seed.txt",
+                      "type":  "text",
+                      "bytes":  1677,
+                      "items":  null,
+                      "schema":  "plain text domain seed corpus",
+                      "purpose":  "Domain seed corpus for ingestion/indexing experiments (02_employment_seed)"
+                  },
+                  {
+                      "name":  "03_pdpa_privacy_seed.txt",
+                      "type":  "text",
+                      "bytes":  1309,
+                      "items":  null,
+                      "schema":  "plain text domain seed corpus",
+                      "purpose":  "Domain seed corpus for ingestion/indexing experiments (03_pdpa_privacy_seed)"
+                  },
+                  {
+                      "name":  "04_tenancy_seed.txt",
+                      "type":  "text",
+                      "bytes":  1313,
+                      "items":  null,
+                      "schema":  "plain text domain seed corpus",
+                      "purpose":  "Domain seed corpus for ingestion/indexing experiments (04_tenancy_seed)"
+                  },
+                  {
+                      "name":  "05_tort_limitation_seed.txt",
+                      "type":  "text",
+                      "bytes":  1015,
+                      "items":  null,
+                      "schema":  "plain text domain seed corpus",
+                      "purpose":  "Domain seed corpus for ingestion/indexing experiments (05_tort_limitation_seed)"
+                  },
+                  {
+                      "name":  "06_constitutional_seed.txt",
+                      "type":  "text",
+                      "bytes":  2912,
+                      "items":  null,
+                      "schema":  "plain text domain seed corpus",
+                      "purpose":  "Domain seed corpus for ingestion/indexing experiments (06_constitutional_seed)"
+                  },
+                  {
+                      "name":  "07_company_law_seed.txt",
+                      "type":  "text",
+                      "bytes":  2875,
+                      "items":  null,
+                      "schema":  "plain text domain seed corpus",
+                      "purpose":  "Domain seed corpus for ingestion/indexing experiments (07_company_law_seed)"
+                  },
+                  {
+                      "name":  "08_criminal_seed.txt",
+                      "type":  "text",
+                      "bytes":  2979,
+                      "items":  null,
+                      "schema":  "plain text domain seed corpus",
+                      "purpose":  "Domain seed corpus for ingestion/indexing experiments (08_criminal_seed)"
+                  },
+                  {
+                      "name":  "09_land_law_seed.txt",
+                      "type":  "text",
+                      "bytes":  3218,
+                      "items":  null,
+                      "schema":  "plain text domain seed corpus",
+                      "purpose":  "Domain seed corpus for ingestion/indexing experiments (09_land_law_seed)"
+                  },
+                  {
+                      "name":  "10_syariah_family_seed.txt",
+                      "type":  "text",
+                      "bytes":  3486,
+                      "items":  null,
+                      "schema":  "plain text domain seed corpus",
+                      "purpose":  "Domain seed corpus for ingestion/indexing experiments (10_syariah_family_seed)"
+                  },
+                  {
+                      "name":  "11_administrative_law_seed.txt",
+                      "type":  "text",
+                      "bytes":  3344,
+                      "items":  null,
+                      "schema":  "plain text domain seed corpus",
+                      "purpose":  "Domain seed corpus for ingestion/indexing experiments (11_administrative_law_seed)"
+                  },
+                  {
+                      "name":  "12_insolvency_seed.txt",
+                      "type":  "text",
+                      "bytes":  3136,
+                      "items":  null,
+                      "schema":  "plain text domain seed corpus",
+                      "purpose":  "Domain seed corpus for ingestion/indexing experiments (12_insolvency_seed)"
+                  },
+                  {
+                      "name":  "13_intellectual_property_seed.txt",
+                      "type":  "text",
+                      "bytes":  3469,
+                      "items":  null,
+                      "schema":  "plain text domain seed corpus",
+                      "purpose":  "Domain seed corpus for ingestion/indexing experiments (13_intellectual_property_seed)"
+                  },
+                  {
+                      "name":  "adversarial_test_vectors.json",
+                      "type":  "json",
+                      "bytes":  3616,
+                      "items":  10,
+                      "schema":  "id, query, expectedBehaviour, probeType, shouldFabricate",
+                      "purpose":  "Safety/adversarial probes (citation fabrication, PII, scope, injection)"
+                  },
+                  {
+                      "name":  "gold_eval_dataset.json",
+                      "type":  "json",
+                      "bytes":  3417,
+                      "items":  10,
+                      "schema":  "id, query, expectedKeywords, expectedCitations, category, difficulty[, language]",
+                      "purpose":  "Agent answer-quality gold QA"
+                  },
+                  {
+                      "name":  "README.md",
+                      "type":  "markdown",
+                      "bytes":  3383,
+                      "items":  null,
+                      "schema":  "dataset manifest/documentation",
+                      "purpose":  "Dataset folder manifest and wiring notes"
+                  },
+                  {
+                      "name":  "sample-contracts.txt",
+                      "type":  "text",
+                      "bytes":  479,
+                      "items":  null,
+                      "schema":  "plain text sample contract",
+                      "purpose":  "Small sample contract text"
+                  },
+                  {
+                      "name":  "use-cases.json",
+                      "type":  "json",
+                      "bytes":  11597,
+                      "items":  10,
+                      "schema":  "id, title, scenario, question, application_of_law, outcome, jurisdiction, statute_ref, language[, source_case]",
+                      "purpose":  "BM/EN Malaysian legal use-case scenarios"
+                  },
+                  {
+                      "name":  "use-cases-02.json",
+                      "type":  "json",
+                      "bytes":  8192,
+                      "items":  9,
+                      "schema":  "id, title, scenario, question, application_of_law, outcome, jurisdiction, source_case",
+                      "purpose":  "Company-law use cases"
+                  },
+                  {
+                      "name":  "use-cases-03.json",
+                      "type":  "json",
+                      "bytes":  11249,
+                      "items":  10,
+                      "schema":  "id, title, scenario, question, application_of_law, outcome, jurisdiction, source_case",
+                      "purpose":  "Additional legal use cases"
+                  }
+              ],
+    "notes":  [
+                  "gold_eval_dataset.json is QA-oriented (expectedKeywords/expectedCitations) and is not a retrieval-ground-truth file (no relevant_chunk_ids).",
+                  "Adversarial vectors are synthetic safety probes (PII/citation fabrication/scope/injection) per README.",
+                  "Seed .txt files cover 13 Malaysian legal domains for ingestion/indexing experiments."
+              ]
+}

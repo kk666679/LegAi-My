@@ -1,0 +1,53 @@
+﻿{
+  "generatedAt": "2026-03-23",
+  "repo": "LegAi-My (lawmate)",
+  "component": "backend/plugin",
+  "name": "legal-agents",
+  "version": "0.1.0",
+  "python": ">=3.14,<3.15",
+  "description": "Multilingual legal autonomous agent platform aligned with PostgreSQL + pgai",
+  "status": "Implemented with external infrastructure dependencies; not fully production-verified.",
+  "stack": {
+    "api": "FastAPI + Uvicorn",
+    "mcp": "FastMCP 4 + mcp[cli]",
+    "db": "PostgreSQL 17 + pgvector/pgai/pgvectorscale (additive legal_platform schema)",
+    "orm": "SQLAlchemy 2 + asyncpg/psycopg + Alembic",
+    "queue": "Celery + Redis",
+    "auth": "PyJWT + bcrypt + RBAC (matter-scoped)",
+    "observability": "structlog + Prometheus + tracing middleware"
+  },
+  "counts": {
+    "agentPackages": 34,
+    "mcpToolModules": 7,
+    "serviceModules": 16,
+    "coreModules": 8,
+    "apiRoutes": 22,
+    "datasetFiles": 19
+  },
+  "agentPackages": [
+    "domain","legal_adr","legal_analyse","legal_arbitration_nonparty","legal_audit","legal_banking_finance","legal_civil_litigation","legal_company_law","legal_contract_law","legal_conveyancing","legal_criminal_procedure","legal_cyber_law","legal_debate","legal_digital_assets","legal_draft","legal_employment","legal_environment_law","legal_esg","legal_ethics_expert","legal_evidence_law","legal_family_law","legal_human_rights","legal_index","legal_intellectual_property","legal_monitor","legal_orchestrate","legal_privacy","legal_privacy_domain","legal_probate_estate","legal_retrieve","legal_test","legal_tort_law","legal_validate","master"
+  ],
+  "mcpToolModules": [
+    "agent_tools.py","compliance_tools.py","drafting_tools.py","governance_tools.py","kb_tools.py","regulatory_tools.py","research_tools.py"
+  ],
+  "serviceModules": [
+    "agents.py","approvals.py","audit.py","citations.py","documents.py","embeddings.py","eval.py","ingest.py","kb.py","matters.py","pii.py","provider_probe.py","rag.py","retrieval.py","scraper.py"
+  ],
+  "coreModules": [
+    "alembic_guards.py","config.py","db.py","logging.py","metrics.py","rbac.py","security.py","tracing.py"
+  ],
+  "apiRoutes": [
+    "GET /health/providers","GET /health/tokenizers","GET /health","POST /v1/auth/login","GET /v1/auth/me","GET /v1/matters","GET /v1/matters/{matter_id}/documents","GET /v1/matters/{matter_id}/documents/{doc_id}","GET /v1/matters/{matter_id}/approvals","GET /v1/approvals","GET /v1/approvals/stats","GET /v1/approvals/{approval_id}","POST /v1/approvals/{approval_id}/approve","POST /v1/approvals/{approval_id}/reject","GET /v1/matters/{matter_id}/audit","POST /v1/matters","POST /v1/matters/{matter_id}/documents","DELETE /v1/matters/{matter_id}/documents/{doc_id}","GET /v1/matters/{matter_id}/documents/{doc_id}/status","POST /v1/matters/{matter_id}/agents/{agent_type}/run","GET /v1/agent-runs/{run_id}","POST /v1/matters/{matter_id}/search","POST /v1/matters/{matter_id}/rag/query"
+  ],
+  "datasets": [
+    "01_contracts_seed.txt","02_employment_seed.txt","03_pdpa_privacy_seed.txt","04_tenancy_seed.txt","05_tort_limitation_seed.txt","06_constitutional_seed.txt","07_company_law_seed.txt","08_criminal_seed.txt","09_land_law_seed.txt","10_syariah_family_seed.txt","11_administrative_law_seed.txt","12_insolvency_seed.txt","13_intellectual_property_seed.txt","adversarial_test_vectors.json","gold_eval_dataset.json","README.md","sample-contracts.txt","use-cases.json","use-cases-02.json","use-cases-03.json"
+  ],
+  "keyDependencies": [
+    "fastapi>=0.115.0","uvicorn[standard]>=0.32.0","pydantic>=2.10.0","sqlalchemy>=2.0.36","asyncpg>=0.30.0","psycopg[binary,pool]>=3.2.0","alembic>=1.14.0","pgvector==0.3.6","fastmcp==4.0.10","mcp[cli]==2.3.0","redis==5.2.1","celery==5.4.0","httpx==0.28.1","PyJWT[crypto]==2.10.1","prometheus-client==0.21.1","structlog==24.4.0"
+  ],
+  "driftNotes": [
+    "Plugin README front matter describes a Nemotron model bundle; actual codebase is a FastAPI+FastMCP legal agent platform (naming/positioning drift).",
+    "Plugin is Python (>=3.14) with PostgreSQL/pgai/RAG/MCP while root platform is Next.js/Prisma/BullMQ; they are parallel stacks that must be reconciled at integration boundaries.",
+    "README states '1 flaky integration test remains' and external infra required (TGI/Ollama, pgai vectorizer/DiskANN, live RLS smoke)."
+  ]
+}

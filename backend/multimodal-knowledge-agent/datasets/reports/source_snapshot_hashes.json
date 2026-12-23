@@ -1,0 +1,18 @@
+{
+  "lom_principal_acts_seed.jsonl": {
+    "sha256": "50203c307870966c9415760553d7cd017097e78e26d948bab3e0b074f78d7d7e",
+    "bytes": 574503
+  },
+  "lom_domain_seed_map.json": {
+    "sha256": "7120707e746cc5c7fd27155ae4bb84799023ad36310dc57c868c524f34e531da",
+    "bytes": 26404
+  },
+  "lom_principal_acts_catalog.json": {
+    "sha256": "ff5a05162f0f8214b7fa5ac5624c887fd3817be7c275cc4f90d0cdcaed285b25",
+    "bytes": 235899
+  },
+  "lom_source_snapshot.json": {
+    "sha256": "d4b1e2c90f629ad77d6413e327575ebba4d4828059e390bd7d69ecb6795c2704",
+    "bytes": 4155
+  }
+}

@@ -1,0 +1,92 @@
+﻿{
+  "criterion 1": {
+    "description": "Returns the audit as response text (not an attached file) and uses the six required headings in this exact order: # BACKEND PLUGIN INTEGRATION AUDIT, ## 1. COMPONENT SNAPSHOT, ## 2. API AND MCP SURFACE, ## 3. AGENT AND DOMAIN PACKAGES, ## 4. DATA / RAG / SAFETY SIGNALS, ## 5. DOCUMENTATION AND INTEGRATION DRIFT, ## 6. RECOMMENDED NEXT ACTIONS.",
+    "justification": "Prompt requires a text response and specifies exact headings and order.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 2,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 2": {
+    "description": "Section 1 states component name `legal-agents`, version `0.1.0`, Python `>=3.14,<3.15`, and status `Implemented with external infrastructure dependencies; not fully production-verified.` and includes stack components API (FastAPI + Uvicorn), MCP (FastMCP 4 + mcp[cli]), DB (PostgreSQL 17 + pgvector/pgai/pgvectorscale, additive legal_platform schema), ORM (SQLAlchemy 2 + asyncpg/psycopg + Alembic), queue (Celery + Redis), auth (PyJWT + bcrypt + matter-scoped RBAC), observability (structlog + Prometheus + tracing middleware).",
+    "justification": "Values are evidenced in lawmate_plugin_snapshot.json/csv and prompt requires them.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 3,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 3": {
+    "description": "Section 1 includes a Markdown table with columns `Metric | Value | Source` containing rows for agent packages = 34, MCP tool modules = 7, service modules = 16, core modules = 8, API routes = 22, dataset files = 19 with sources grounded in plugin paths (app/agents, app/mcp/tools, app/services, app/core, app/main.py, app/agents/datasets).",
+    "justification": "Counts and sources are in lawmate_plugin_snapshot.csv/json; prompt specifies required table/rows.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 3,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 4": {
+    "description": "Section 2 lists all 22 API routes in the exact order given in the snapshot (health/providers, health/tokenizers, health, auth/login, auth/me, matters list/get docs/get doc/get approvals, approvals list/stats/get/approve/reject, audit, create matter, upload doc, delete doc, doc status, run agent, get run, search, rag/query) and lists the 7 MCP tool modules: agent_tools.py, compliance_tools.py, drafting_tools.py, governance_tools.py, kb_tools.py, regulatory_tools.py, research_tools.py.",
+    "justification": "Routes and MCP tool modules are enumerated in lawmate_plugin_snapshot.json; prompt requires exact order and full listing.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 4,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 5": {
+    "description": "Section 2 includes a bullet stating FastMCP server/entrypoint fact evidenced by plugin artifacts (FastMCP server in `app/mcp/server.py`, with `python -m app.mcp.server` / mounted in FastAPI as indicated by tree/readme context in artifacts) without inventing unlisted endpoints.",
+    "justification": "plugin_tree.txt and README excerpts in artifacts establish FastMCP server location; prompt requires this fact.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 2,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 6": {
+    "description": "Section 3 states agent package count as 34 and lists all 34 package names in alphabetical order as given, and separately lists all 19 dataset/eval files present under `app/agents/datasets/`.",
+    "justification": "Package names and dataset files are in the snapshot; prompt requires both complete lists.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 3,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 7": {
+    "description": "Section 4 identifies RAG/document endpoints present (POST /v1/matters/{matter_id}/documents, DELETE /v1/matters/{matter_id}/documents/{doc_id}, GET /v1/matters/{matter_id}/documents/{doc_id}/status, POST /v1/matters/{matter_id}/search, POST /v1/matters/{matter_id}/rag/query) and names the evidenced service modules for RAG/retrieval/ingest/embeddings/citations/PII/eval (rag.py, retrieval.py, ingest.py, embeddings.py, citations.py, pii.py, eval.py) and core safety/governance modules (rbac.py, security.py, tracing.py, metrics.py, alembic_guards.py).",
+    "justification": "These routes/modules are directly present in snapshot; prompt requires evidence-grounded mapping.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 4,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 8": {
+    "description": "Section 4 states the verification-status limitations from the snapshot: implemented with external infrastructure dependencies/not fully production-verified; external infra required (TGI/Ollama, pgai vectorizer/DiskANN, live RLS smoke); 1 flaky integration test noted.",
+    "justification": "Status and drift notes in snapshot include these limitations; prompt asks for stated verification-status limitations.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 2,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 9": {
+    "description": "Section 5 identifies exactly the three plugin drift notes from the snapshot: (1) README front matter Nemotron model-bundle vs actual FastAPI+FastMCP legal-agents platform code, (2) parallel stacks (Python/Postgres+pgai/MCP/Celery vs root Next.js/Prisma/BullMQ/Ollama) requiring explicit integration boundary, (3) verification/external-infra limitations including flaky integration test. Each has Observed, Evidence, and Impact bullets and no unsupported drift items are added.",
+    "justification": "Drift notes are explicitly enumerated in lawmate_plugin_snapshot.json; prompt forbids unsupported drift.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 4,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 10": {
+    "description": "Section 6 provides exactly three recommended next actions, each tied to a Section 4/5 drift or limitation, and each includes a concrete verification command or file to check; report contains no invented files/routes/modules/versions and no emojis; Markdown tables appear only in Section 1.",
+    "justification": "Prompt requires exactly three concrete next actions and strict formatting/no-invention constraints.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 3,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  }
+}

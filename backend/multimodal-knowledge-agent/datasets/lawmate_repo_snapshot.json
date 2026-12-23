@@ -1,0 +1,78 @@
+﻿{
+  "generatedAt": "2026-03-23",
+  "repo": "LegAi-My (lawmate)",
+  "version": "1.0.9",
+  "branchContext": "workspace snapshot (not a git repo metadata source)",
+  "stack": {
+    "frontend": "Next.js 16 + React 19 + TypeScript 7 + Tailwind 4",
+    "backend": "FastAPI (per README) + BullMQ worker processes (Node.js)",
+    "database": "PostgreSQL + pgVector (Prisma 7, vector(1536))",
+    "queue": "Redis + BullMQ",
+    "llm": "Ollama (llama3.1, mxbai-embed-large)",
+    "auth": "Session auth + RBAC"
+  },
+  "counts": {
+    "prismaModels": 43,
+    "workerFiles": 13,
+    "legaiTopLevelRouteDirs": 11,
+    "dashboardRouteDirs": 14,
+    "agentSubroutes": 8
+  },
+  "workers": [
+    {"file":"ai-developer.js","queue":"ai-developer","agent":null,"notes":"Development utility worker (file header absent)."},
+    {"file":"legal-analysis.js","queue":"legal-analysis","agent":"Agent 2: Legal Analysis Agent","notes":"Case distinction, ratio/obiter classification (TF.js BERT), conflict detection, human rights impact mapping, explainable summaries, peer review simulation, confidence threshold."},
+    {"file":"legal-audit.js","queue":"legal-audit","agent":"Agent 5: Audit & Logging Agent","notes":"Immutable hash-chain logs, anomaly detection (TF.js), legal hold, PDPA compliance, searchable JSONL, right to be forgotten."},
+    {"file":"legal-debate.js","queue":"legal-debate","agent":"Agent 9: Multi-Agent Debate / Consensus Agent","notes":"Three-agent debate: Applicant, Respondent, Judge; moot court mode; scoring; full transcript; citation audit."},
+    {"file":"legal-drafting.js","queue":"legal-drafting","agent":"Agent 3: Legal Drafting Agent","notes":"Supports 11 document types (Writ/Affidavit/Submission/Complaint + template-driven Statement of Claim/Defence/Notice of Appeal/Skeletal Arguments/Consent Order/Summons/Enforcement Notice)."},
+    {"file":"legal-indexing.js","queue":"legal-indexing","agent":"Agent 11: Embedding & Indexing Agent","notes":"Intelligent chunking, metadata enrichment via NER, incremental indexing (hash comparison), checksum verification, rollback capability, index freshness metric."},
+    {"file":"legal-monitoring.js","queue":"legal-monitoring","agent":"Agent 10: Monitoring & Alerting Agent","notes":"Predictive alerting (TF.js LSTM), multi-channel delivery, personalised feeds, source verification, delay guarantee."},
+    {"file":"legal-orchestrator.js","queue":"legal-orchestrator","agent":"Agent 6: Queue & Orchestration Agent","notes":"Dynamic prioritisation (pro bono), parallel fan-out, checkpoint/resume, execution trace, resource quota, dead-letter queue, SLA monitoring."},
+    {"file":"legal-privacy.js","queue":"legal-privacy","agent":"Agent 8: Privacy & Data Protection Agent","notes":"PII detection (Malaysian IC, passport, addresses), automatic redaction, consent management, data minimisation, PDPA compliance, data residency logging."},
+    {"file":"legal-retrieval.js","queue":"legal-retrieval","agent":"Agent 1: Legal Retrieval Agent","notes":"Hybrid search: dense vector (pgvector) + BM25 keyword reranking; multi-jurisdiction filtering; temporal awareness; bilingual (EN/MY); source attribution; confidence scores; hallucination guard."},
+    {"file":"legal-sandbox.js","queue":"legal-sandbox","agent":"Agent 13: Vercel Sandbox Worker","notes":"Runs untrusted code/scripts in isolated Vercel Sandbox microVM; resolves/creates persistent sandbox; uploads source files."},
+    {"file":"legal-testing.js","queue":"legal-testing","agent":"Agent 12: Testing / Sandbox Agent","notes":"Adversarial test generation, regression suite, performance benchmarking, gold dataset evaluation, continuous credibility score, CI integration."},
+    {"file":"legal-validation.js","queue":"legal-validation","agent":"Agent 4: Legal Validation / Citation Agent","notes":"Reverse citation check, status inference, statutory amendment tracker (Redis cache), citation extraction from free text, confidence tiers green/yellow/red, judicial treatment summary."}
+  ],
+  "prismaModels": [
+    "Organisation","User","Session","VectorDoc","AuditLog","DraftDocument","CitationReference","EvidenceReference","DraftJob","DraftAnalysis","UserConsent","DebateTranscript","IndexStats","LegalDocument","Client","Matter","Contract","MatterEvent","AgentAction","RiskScore","Alert","AIGovernanceLog","Device","PairingRequest","ProviderConfig","KeyAuditLog","ModelRoutingConfig","Subscription","CreditAccount","CreditTransaction","Promotion","PaymentCustomer","PaymentRecord","PaymentRefund","PaymentAuditLog","PaymentWebhookEvent","PaymentProviderAccount","PaymentRoutingRule","CountryConfig","TaxRule","Invoice","InvoiceItem","PlanPrice"
+  ],
+  "routes": [
+    "/legai/agent","/legai/agents","/legai/agents/[agentId]","/legai/agents/analytics","/legai/agents/audit","/legai/agents/budget","/legai/agents/live","/legai/agents/registry","/legai/agents/runs","/legai/agents/skills","/legai/alerts","/legai/analysis","/legai/analytics","/legai/assistant","/legai/automations","/legai/billing","/legai/clients","/legai/compliance","/legai/contracts","/legai/debate","/legai/documents","/legai/draft","/legai/governance","/legai/hitl","/legai/insights","/legai/matters","/legai/monitor","/legai/profile","/legai/research","/legai/risk","/legai/saved","/legai/search","/legai/settings"
+  ],
+  "package": {
+    "name": "lawmate",
+    "version": "1.0.9",
+    "license": "MIT",
+    "author": "Kurnia",
+    "engines": {"node": ">=24"},
+    "scripts": {
+      "dev": "next dev",
+      "build": "next build",
+      "start": "next start",
+      "preview": "npm run build && npm run start:next",
+      "db:generate": "prisma generate --schema ./prisma/schema.prisma",
+      "db:migrate": "prisma migrate dev --schema ./prisma/schema.prisma",
+      "db:push": "prisma db push --schema ./prisma/schema.prisma",
+      "db:studio": "prisma studio --schema ./prisma/schema.prisma"
+    },
+    "keyDependencies": {
+      "next": "^16.5.0",
+      "react": "^19.3.1",
+      "typescript": "^7.0.2",
+      "prisma": "^7.10.1",
+      "@prisma/client": "^7.10.1",
+      "bullmq": "^6.7.13",
+      "ioredis": "^6.1.1",
+      "ollama": "^0.6.4",
+      "ai": "^7.1.1",
+      "zod": "^4.6.7",
+      "tailwindcss": "^4.3.5"
+    }
+  },
+  "driftNotes": [
+    "README states 12 BullMQ workers and 11 queues; workers/ currently contains 13 .js files (includes legal-sandbox.js and ai-developer.js).",
+    "README states 17 Prisma models; prisma/schema.prisma currently defines 43 models.",
+    "README states /dashboard/* route; observed app routes are /legai/* plus API routes (no top-level app/dashboard directory).",
+    "AGENTS.md states '12 specialized BullMQ workers' and queue list omits legal-sandbox; worker inventory should be treated as code-derived truth."
+  ]
+}
