@@ -49,7 +49,8 @@ import { AdminGate } from "@/components/shared/PermissionGate";
 import {
   LOCALE_META,
   localeNames,
-  locales,
+  PRIMARY_LOCALES,
+  EXTENDED_LOCALES,
   type Locale,
 } from "@/i18n/config/locales";
 
@@ -292,22 +293,22 @@ export function TopBar({ onMenu }: TopBarProps) {
                 value={locale}
                 onValueChange={(v) => setLocale(v as Locale)}
               >
-                {locales.map((code) => (
-                  <DropdownMenuRadioItem
-                    key={code}
-                    value={code}
-                    className="gap-2"
-                  >
-                    <span className="text-base leading-none">
-                      {LOCALE_META[code].flag}
-                    </span>
+                {PRIMARY_LOCALES.map((code) => (
+                  <DropdownMenuRadioItem key={code} value={code} className="gap-2">
+                    <span className="text-base leading-none">{LOCALE_META[code].flag}</span>
                     <span className="flex-1">{localeNames[code]}</span>
-                    <span className="text-xs text-muted-foreground">
-                      {LOCALE_META[code].country}
-                    </span>
-                    {code === locale && (
-                      <Check className="size-4 text-primary" />
-                    )}
+                    <span className="text-xs text-muted-foreground">{code}</span>
+                  </DropdownMenuRadioItem>
+                ))}
+                <DropdownMenuSeparator />
+                <DropdownMenuLabel className="text-xs text-muted-foreground">
+                  {t("moreLanguages", undefined, "More languages")}
+                </DropdownMenuLabel>
+                {EXTENDED_LOCALES.map((code) => (
+                  <DropdownMenuRadioItem key={code} value={code} className="gap-2">
+                    <span className="text-base leading-none">{LOCALE_META[code].flag}</span>
+                    <span className="flex-1">{localeNames[code]}</span>
+                    <span className="text-xs text-muted-foreground">{code}</span>
                   </DropdownMenuRadioItem>
                 ))}
               </DropdownMenuRadioGroup>

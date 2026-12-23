@@ -9,6 +9,7 @@ import {
   AlertTriangle,
   History,
   Bell,
+  Bookmark,
   Settings,
   Scale,
   Sparkles,
@@ -23,14 +24,14 @@ import {
   Archive,
   CalendarClock,
   ShieldAlert,
-  GitCompareArrows,
-  PlusSquare,
+  GitCompare,
+  Plus,
   Library,
   Share2,
   ScrollText,
   Workflow,
   Inbox,
-  ClipboardCheck,
+  ClipboardList,
   Activity,
   ShieldCheck,
   KeyRound,
@@ -106,15 +107,15 @@ export const NAVIGATION_GROUPS: NavGroup[] = [
         icon: BookOpen,
         children: [
           { href: "/legai/research", label: "Research Workspace", icon: BookOpen, matchPrefix: "/legai/research" },
-          { href: "/legai/research/new", label: "New Research", icon: PlusSquare, matchPrefix: "/legai/research/new" },
-          { href: "/legai/research/compare", label: "Compare", icon: GitCompareArrows, matchPrefix: "/legai/research/compare" },
+          { href: "/legai/research/new", label: "New Research", icon: Plus, matchPrefix: "/legai/research/new" },
+          { href: "/legai/research/compare", label: "Compare", icon: GitCompare, matchPrefix: "/legai/research/compare" },
           { href: "/legai/research/analytics", label: "Research History", icon: History, matchPrefix: "/legai/research/analytics" },
         ],
       },
       {
         href: "/legai/saved",
         label: "Saved Research",
-        icon: BookmarkIcon,
+        icon: Bookmark,
         matchPrefix: "/legai/saved",
       },
       {
@@ -205,7 +206,7 @@ export const NAVIGATION_GROUPS: NavGroup[] = [
         children: [
           { href: "/legai/hitl", label: "HITL Overview", icon: Gavel, matchPrefix: "/legai/hitl" },
           { href: "/legai/hitl/inbox", label: "Approvals Inbox", icon: Inbox, matchPrefix: "/legai/hitl/inbox" },
-          { href: "/legai/hitl/assigned", label: "My Approvals", icon: ClipboardCheck, matchPrefix: "/legai/hitl/assigned" },
+          { href: "/legai/hitl/assigned", label: "My Approvals", icon: ClipboardList, matchPrefix: "/legai/hitl/assigned" },
           { href: "/legai/hitl/history", label: "Approval History", icon: History, matchPrefix: "/legai/hitl/history" },
         ],
       },
@@ -247,9 +248,6 @@ export const NAVIGATION_GROUPS: NavGroup[] = [
     ],
   },
 ];
-
-// NOTE: lucide-react exports Bookmark (not BookmarkIcon). Alias for clarity.
-const BookmarkIcon = Bookmark;
 
 export interface CommandItem {
   id: string;

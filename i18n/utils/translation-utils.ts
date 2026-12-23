@@ -54,16 +54,24 @@ export function plural(
   return interpolate(template, { n: count, count, ...vars });
 }
 
+export interface FormatOptions {
+  timeZone?: string;
+  currency?: string;
+}
+
 /** Locale-aware formatters, constructed once per locale. */
-export function createFormatters(locale: string) {
-  const dateFmt = new Intl.DateTimeFormat(locale, { year: "numeric", month: "short", day: "numeric" });
+export function createFormatters(locale: string, options: FormatOptions = {}) {
+  const timeZone = options.timeZone || "Asia/Kuala_Lumpur";
+  const defaultCurrency = options.currency || "MYR";
+
+  const dateFmt = new Intl.DateTimeFormat(locale, { year: "numeric", month: "short", day: "numeric", timeZone });
   const dateLongFmt = new Intl.DateTimeFormat(locale, {
-    year: "numeric", month: "long", day: "numeric", weekday: "long",
+    year: "numeric", month: "long", day: "numeric", weekday: "long", timeZone,
   });
   const dateTimeFmt = new Intl.DateTimeFormat(locale, {
-    year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit",
+    year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone,
   });
-  const timeFmt = new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit" });
+  const timeFmt = new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit", timeZone });
   const numberFmt = new Intl.NumberFormat(locale);
   const percentFmt = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 });
   const compactFmt = new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 1 });
@@ -80,7 +88,7 @@ export function createFormatters(locale: string) {
     number: (v: number) => numberFmt.format(v),
     percent: (v: number) => percentFmt.format(v),
     compact: (v: number) => compactFmt.format(v),
-    currency: (v: number, currency = "MYR") =>
+    currency: (v: number, currency = defaultCurrency) =>
       new Intl.NumberFormat(locale, {
         style: "currency",
         currency,

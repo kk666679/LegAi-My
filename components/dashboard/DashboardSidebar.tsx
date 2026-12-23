@@ -8,7 +8,7 @@ import {
   Building2,
   ChevronDown,
   ChevronRight,
-  ChevronsUpDown,
+  ChevronsUpDownIcon as ChevronsUpDown,
   HelpCircle,
   LifeBuoy,
   LogOut,
@@ -175,7 +175,7 @@ export function Sidebar({
   const isGroupOpen = React.useCallback(
     (group: NavGroup) => {
       const active = group.items.some((item) => isItemActive(pathname, item));
-      if (!groupsHydrated) return group.defaultOpen ?? active;
+      if (!groupsHydrated) return (group.defaultOpen ?? false) || active;
       const stored = groupOpen[group.label];
       if (stored !== undefined) return stored;
       return (group.defaultOpen ?? false) || active;

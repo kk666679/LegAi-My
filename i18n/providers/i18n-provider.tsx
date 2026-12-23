@@ -1,6 +1,7 @@
 "use client";
 // i18n/providers/i18n-provider.tsx
 import * as React from "react";
+import { useRouter } from "next/navigation";
 import { I18nContext, type I18nContextValue } from "@/i18n/hooks/use-i18n";
 import {
   DEFAULT_LOCALE,
@@ -31,6 +32,7 @@ export function I18nProvider({
   messages,
   fallbackMessages,
 }: I18nProviderProps) {
+  const router = useRouter();
   const [locale, setLocaleState] = React.useState<Locale>(initialLocale);
 
   React.useEffect(() => setLocaleState(initialLocale), [initialLocale]);
@@ -81,12 +83,36 @@ export function I18nProvider({
   );
 
   const setLocale = React.useCallback((next: Locale) => {
+    if (next === locale) return;
     setLocaleState(next);
     if (typeof document === "undefined") return;
     document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
-    // Full reload so server components re-render with the new dictionary
-    window.location.reload();
-  }, []);
+    try {
+      window.localStorage.setItem("lawmate.locale", next);
+    } catch {
+      // ignore storage failures
+    }
+    // Persist to backend for authenticated users (best-effort).
+    try {
+      const token = window.localStorage.getItem("lm_session_token");
+      if (token) {
+        void fetch("/api/v1/auth/me/preferences", {
+          method: "PATCH",
+          headers: {
+            "content-type": "application/json",
+            authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ language: next, locale: next }),
+          keepalive: true,
+        }).catch(() => undefined);
+      }
+    } catch {
+      // ignore
+    }
+    // Refresh server components (layouts/pages) with new locale cookie.
+    // Client state is preserved; no full page reload.
+    router.refresh();
+  }, [locale, router]);
 
   const value = React.useMemo<I18nContextValue>(
     () => ({

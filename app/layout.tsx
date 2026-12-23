@@ -11,7 +11,8 @@ import {
   detectFromHeader,
   localeDirections,
   LOCALE_COOKIE,
-  toLocale,
+  normalizeLocale,
+  resolveLocale,
 } from "@/i18n/config/locales"
 
 const manrope = Manrope({
@@ -106,9 +107,12 @@ export default async function RootLayout({
   const headerStore = await headers()
 
   const cookieLocale = cookieStore.get(LOCALE_COOKIE)?.value
-  const locale = cookieLocale
-    ? toLocale(cookieLocale)
-    : detectFromHeader(headerStore.get("accept-language"))
+  // Authenticated user preference is resolved client-side after session hydration;
+  // server uses cookie + Accept-Language + default for first render.
+  const locale = resolveLocale({
+    cookieLocale,
+    acceptLanguage: headerStore.get("accept-language"),
+  })
 
   const messages = loadMessages(locale)
   const fallbackMessages = locale === "en" ? undefined : getFallbackMessages()

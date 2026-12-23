@@ -94,7 +94,7 @@ export function DocumentsNav({
           return (
             <li key={item.href}>
               <Link
-                href={item.href}
+                href={item.href ?? "#"}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
                   "flex shrink-0 items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors",
@@ -143,7 +143,7 @@ export function DocumentsNav({
                   <li key={item.href}>
                     <SheetClose asChild>
                       <Link
-                        href={item.href}
+                        href={item.href ?? '#'}
                         aria-current={isActive ? "page" : undefined}
                         className={cn(
                           "flex items-center gap-2.5 rounded-md px-3 py-2 text-sm transition-colors",
