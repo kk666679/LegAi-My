@@ -11,6 +11,8 @@ from app.core.db import get_db
 from app.core.security import current_user
 from app.main import app
 
+pytestmark = pytest.mark.integration
+
 
 class _FakeSession:
     async def commit(self):
