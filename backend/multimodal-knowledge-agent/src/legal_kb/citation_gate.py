@@ -60,7 +60,16 @@ def check_legal_citation(
     max_age: timedelta = MAX_VERIFICATION_AGE,
     now: datetime | None = None,
 ) -> CitationCheckResult:
-    rec = record if isinstance(record, LegalRecord) else LegalRecord.model_validate(record)
+    if isinstance(record, dict):
+        ver = record.get("verification")
+        if isinstance(ver, dict):
+            sv = ver.get("statusVerification")
+            allowed = {e.value for e in VerificationState}
+            if sv not in allowed:
+                record = {**record, "verification": {**ver, "statusVerification": VerificationState.unverified.value}}
+        rec = LegalRecord.model_validate(record)
+    else:
+        rec = record
     source: SourceTimeline = rec.sourceTimeline
     system: SystemTimeline = rec.systemTimeline
     verification = rec.verification
