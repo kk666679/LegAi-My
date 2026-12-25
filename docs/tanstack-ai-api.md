@@ -6,6 +6,18 @@ order: 2
 
 The core AI library for TanStack AI.
 
+> **Repo status:** reference documentation. LAW MATE currently uses a FastAPI-backed `/api/v1` flow (`clients.ts` + `app/api/v1/[...path]/route.ts`) and does not ship a TanStack AI `app/api/chat/route.ts` streaming endpoint.
+
+## Current vs Planned Integration
+
+```mermaid
+flowchart TD
+    Current["Current: UI -> /api/v1 proxy -> FastAPI /v1 -> services/workers"]
+    Planned["Planned/optional: UI -> /api/chat (TanStack AI) -> model adapter/tools"]
+    Current -. keep for matter-scoped APIs .-> LAW["LAW MATE platform"]
+    Planned -. optional streaming/chat layer .-> LAW
+```
+
 ## Installation
 
 ```bash

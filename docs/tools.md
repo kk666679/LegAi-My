@@ -4,90 +4,65 @@ id: tools
 order: 1
 ---
 
-# LAW MATE — Tools
+# Tools (Current + Intended)
 
-LAW MATE uses the [TanStack AI](https://tanstack.com/ai) isomorphic tool system to expose its agent capabilities as type-safe, framework-agnostic tools that can be called from both server (Ollama adapter) and client (React) contexts.
+This page documents the tool/agent execution model as represented in the current repository.
 
-For the per-procedure request/response shapes, see **[agent-api.md](agent-api.md)**. This page covers how tools are *defined and registered* inside the codebase.
+## Current Code Reality
 
----
+- Worker processes exist in `workers/` (BullMQ consumers).
+- OpenClaw command mappings exist in `.openclaw/commands.yml`.
+- The FastAPI plugin exposes agent-run endpoints (`/v1/matters/{matter_id}/agents/{agent_type}/run`, `/v1/agent-runs/{run_id}`) and other domain endpoints.
+- The frontend `clients.ts` currently maps only a subset of agent operations (e.g. `agents.rag`, `agents.search/retrieve`, `agents.run`, `agents.runStatus`).
 
-## Tool registration
+## Tool/Worker Map
 
-All legal tools live in:
+| Tool/skill name (OpenClaw) | Queue / worker | Purpose | Status in repo |
+|---|---|---|---|
+| `legal_retrieve` / `legal-retrieve` | `legal-retrieval` | Retrieval / semantic search | Worker exists |
+| `legal_analyse` / `legal-analyse` | `legal-analysis` | Legal analysis / IRAC-style reasoning | Worker exists |
+| `legal_draft` / `legal-draft` | `legal-drafting` | Draft generation | Worker exists |
+| `legal_validate` / `legal-validate` | `legal-validation` | Citation/validation checks | Worker exists |
+| `legal_audit` / `legal-audit` | `legal-audit` | Audit/provenance logging tasks | Worker exists |
+| `legal_orchestrate` / `legal-orchestrate` | `legal-orchestrator` | Workflow orchestration | Worker exists |
+| `legal_privacy` / `legal-privacy` | `legal-privacy` | PII/privacy handling | Worker exists |
+| `legal_debate` / `legal-debate` | `legal-debate` | Debate simulation | Worker exists |
+| `legal_monitor` / `legal-monitor` | `legal-monitoring` | Monitoring/alerts | Worker exists |
+| `legal_index` / `legal-index` | `legal-indexing` | Indexing/embeddings ingestion | Worker exists |
+| `legal_test` / `legal-testing` | `legal-testing` | Testing/evaluation jobs | Worker exists |
+| `legal_sandbox` / `legal-sandbox` | `legal-sandbox` | Isolated execution | Worker exists |
+| `legal-contract-review` | (mapped in OpenClaw commands) | Contract review workflow | Command mapping exists; worker/file naming differs |
 
-- **Schemas + client/server implementations:** `backend/src/tools/index.ts`
-- **OpenClaw tool registry:** `.openclaw/tools/` (mirrors the backend tools for the gateway)
-- **Skill-level wrappers:** `.openclaw/skills/*.SKILL.md`
+## Execution Paths
 
-A typical definition combines a Zod input/output schema with a `.server()` implementation that delegates to the matching BullMQ worker (see [workers-queues.md](workers-queues.md)):
+```mermaid
+flowchart LR
+    UI["UI / API caller"] --> API["FastAPI /v1"]
+    API --> Q[("Redis/BullMQ")]
+    Q --> W["workers/*.js"]
+    W --> DB[("PostgreSQL + pgVector")]
+    W --> LLM["Ollama / configured provider"]
 
-```typescript
-import { toolDefinition } from "@tanstack/ai"
-import { z } from "zod"
-
-export const legalRetrieveTool = toolDefinition({
-  name: "legal_retrieve",
-  description: "Search Malaysian case law by legal issue",
-  inputSchema: z.object({
-    query: z.string().min(10),
-    court: z.enum(["FC", "CA", "HC", "SC", "MC"]).optional(),
-    topK: z.number().default(5),
-  }),
-  outputSchema: z.object({
-    cases: z.array(z.object({
-      citation: z.string(),
-      caseName: z.string(),
-      relevanceScore: z.number(),
-      status: z.string(),
-    })),
-  }),
-}).server(async ({ query, court, topK }) => {
-  const result = await fetch(`/v1/matters/${matterId}/search`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ query, limit: topK }),
-  }).then((response) => response.json());
-  return result
-})
+    OC["OpenClaw (optional)"] --> API
+    OC --> Q
 ```
 
----
+## Frontend-Accessible Agent Calls (Current `clients.ts`)
 
-## Tool catalogue
+`clients.ts` currently maps:
 
-Each row below maps a tool to its REST procedure, BullMQ worker, and doc page.
+- `agents.search` / `agents.retrieve` -> `POST /v1/matters/{matterId}/search`
+- `agents.rag` -> `POST /v1/matters/{matterId}/rag/query`
+- `agents.run` / `agents.start` -> `POST /v1/matters/{matterId}/agents/{agentType}/run`
+- `agents.runStatus` / `agents.getRun` / `agents.debateStatus` -> `GET /v1/agent-runs/{runId}`
 
-| Tool | REST procedure | Worker | Reference |
-|------|----------------|--------|-----------|
-| `legal_retrieve` | `agents.retrieve` | `legal-retrieval` | [agent-api.md](agent-api.md#agentsretrieve) |
-| `legal_analyse` | `agents.analyse` | `legal-analysis` | [agent-api.md](agent-api.md#agentsanalyse) |
-| `legal_draft` | `agents.draft` | `legal-drafting` | [agent-api.md](agent-api.md#agentsdraft) |
-| `legal_validate` | `agents.validate` | `legal-validation` | [agent-api.md](agent-api.md#agentsvalidate) |
-| `legal_debate` | `agents.debate` | `legal-debate` | [agent-api.md](agent-api.md#agentsdebate) |
-| `legal_privacy` | `agents.privacy` | `legal-privacy` | [pdpa-compliance.md](pdpa-compliance.md) |
-| `legal_audit` | `agents.audit` | `legal-audit` | [pdpa-compliance.md](pdpa-compliance.md) |
-| `legal_monitor` | `agents.monitor` | `legal-monitoring` | [openclaw.md](openclaw.md) |
-| `legal_index` | `agents.index` | `legal-indexing` | [openclaw.md](openclaw.md) |
-| `legal_test` | `agents.test` | `legal-testing` | [openclaw.md](openclaw.md) |
-| `legal_orchestrate` | `agents.orchestrate` | `legal-orchestrator` | [agent-api.md](agent-api.md#agentsorchestrate) |
-| `legal_sandbox` | `agents.sandbox` | `legal-sandbox` | [deployment.md](deployment.md) |
+Other tool-like operations may exist in backend/worker/OpenClaw layers but are not all exposed through the current frontend client mapping.
 
----
+## Adding/Exposing a New Tool Safely
 
-## Adding a new tool
-
-1. Define schema + server impl in `backend/src/tools/index.ts`.
-2. Add the matching route in `backend/plugin/app/main.py` and forward it through `app/api/v1/[...path]/route.ts`.
-3. Add the queue + worker under `backend/queues/` and `workers/`.
-4. Mirror the tool in `.openclaw/tools/` so the gateway can dispatch to it.
-5. Add a slash command (optional) in `.openclaw/commands.yml`.
-6. Update [agent-api.md](agent-api.md) and this catalogue.
-
-See [openclaw.md](openclaw.md#adding-a-new-skill) for the full skill/tool wiring checklist.
-
----
-
-## Framework support
-
-TanStack AI tools are isomorphic — the same `toolDefinition()` schema can be re-implemented with `.client()` for browser-side execution (e.g. optimistic UI updates). LAW MATE currently only uses server implementations; client-side tools are a planned extension.
+1. Implement/extend the worker or backend service.
+2. Add/confirm queue wiring and payload schema.
+3. Expose a FastAPI endpoint (if UI/API access is needed).
+4. Map it in `app/api/v1` proxy-compatible path and `clients.ts` (if frontend needs it).
+5. Update OpenClaw command/skill mappings (if used).
+6. Document it here and in [workers-queues.md](./workers-queues.md).

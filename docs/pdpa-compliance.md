@@ -1,117 +1,72 @@
----
-title: PDPA Compliance Guide
-id: pdpa-compliance
-order: 7
----
+# PDPA Compliance Guide (Implementation-Aware)
 
-# LAW MATE — PDPA Compliance Guide
+LAW MATE is intended to support PDPA-aware workflows for Malaysian legal operations. This document describes the compliance-oriented mechanisms present in the repo/docs and the controls that must be configured operationally.
 
-LAW MATE is designed to comply with Malaysia's **Personal Data Protection Act 2010 (PDPA)** for all personal data processed through the platform.
+## Scope
 
----
+- Applies to data processed through the LAW MATE app, API, workers, and local model workflows.
+- Covers personal data in documents, prompts, audit logs, and case/matter records.
+- This is an engineering/operations guide, not legal advice.
 
-## Data subjects and their rights
+## Current Repo Signals
 
-| Right | PDPA Section | How to exercise |
-|-------|-------------|-----------------|
-| Right of access | s. 30 | `GET /api/consent/:userId` or `/consent get <userId>` |
-| Right of correction | s. 34 | Contact data controller directly |
-| Right to withdraw consent | s. 38 | `/consent set <userId> --llm false --draft false` |
-| Right to erasure | s. 38 | `/forget <userId>` (blocked if legal hold active) |
-
----
-
-## PII types detected and redacted
-
-The `legal_privacy` agent detects and redacts the following before any LLM call or vector indexing:
-
-| PII Type | Pattern | Replacement |
-|----------|---------|-------------|
-| Malaysian IC | `801234-56-7890` | `[REDACTED-IC]` |
-| Passport | `A12345678` | `[REDACTED-PASSPORT]` |
-| Phone (MY) | `+6012-3456789` / `0123456789` | `[REDACTED-PHONE]` |
-| Email | `user@domain.com` | `[REDACTED-EMAIL]` |
-| Address | Jalan / Lorong / Taman / No. / Blok | `[REDACTED-ADDRESS]` |
-| Bank account | 10–16 digit numeric strings | `[REDACTED-ACCOUNT]` |
-
----
-
-## Consent management
-
-Consent preferences are stored per user in the `UserConsent` table and cached in Redis for 24 hours.
-
-```typescript
-// Set consent
-POST /api/agents.setConsent
-{
-  userId: "user-123",
-  allowLLM: true,      // Allow sending data to LLM
-  allowDraft: true,    // Allow generating draft documents
-  dataRegion: "MY"     // Data residency — Malaysia only
-}
+```mermaid
+flowchart TD
+    Input["User / document / prompt"] --> Privacy["Privacy/redaction worker<br/>workers/legal-privacy.js"]
+    Input --> API["FastAPI / app flows"]
+    API --> Audit["Audit logging / audit worker"]
+    API --> DB[("PostgreSQL + pgVector")]
+    Privacy --> DB
+    Audit --> DB
+    API --> HITL["HITL / approvals"]
+    HITL --> Audit
+    Policy["Policy/config<br/>.env + OpenClaw + RBAC"] --> API
+    Policy --> Privacy
 ```
 
-**Default consent state**: `allowLLM: true`, `allowDraft: false`, `dataRegion: "MY"`
+Repo artifacts related to PDPA/compliance:
+- `workers/legal-privacy.js` (privacy worker)
+- `workers/legal-audit.js` (audit worker)
+- Prisma models for audit/consent/governance-related records (`AuditLog`, `UserConsent`, `AIGovernanceLog`, etc.)
+- OpenClaw safety/HITL config in `.openclaw/config.yml`
 
----
+## PDPA Principles (Operational Mapping)
 
-## Legal hold
+| PDPA principle (practical) | LAW MATE implementation expectation | Evidence in repo/config |
+|---|---|---|
+| Consent / lawful processing | Capture and enforce user consent/preferences before sensitive processing | `UserConsent` model in Prisma schema; consent endpoints may exist in deployments/workflows |
+| Notice / choice | Inform users what AI/features do with data; allow review/approval flows | UI/HITL routes, governance docs |
+| Disclosure limitation | Limit access by role/tenant/matter and avoid cross-client leakage | RBAC + matter-scoped access patterns; OpenClaw safety rules |
+| Security | Protect secrets, sessions, and stored data; restrict provider egress | env secrets, backend auth, local-model-first design |
+| Retention / disposal | Support deletion/retention controls and legal hold constraints | audit/legal-hold related fields in schema/docs |
+| Data integrity | Preserve traceable records and verification state | audit logs, provenance-oriented agent design |
+| Access / correction | Provide controlled access to records and correction workflows | auth + matter/document APIs (role-scoped) |
 
-A legal hold freezes all data associated with a user from deletion. It is applied when litigation is anticipated.
+## Engineering Controls to Maintain
 
-```bash
-/hold case-abc-123
-```
+- Keep `SESSION_SECRET`, `HMAC_SECRET`, and `ENCRYPTION_KEY` strong and private.
+- Use least-privilege RBAC and matter-scoped authorization checks.
+- Treat uploaded documents and external content as untrusted input.
+- Do not send confidential/privileged data to external LLM providers unless explicitly approved and configured.
+- Preserve audit trails for agent actions and human approvals.
+- Redact/minimise PII before indexing or model calls where required.
 
-- Stored in `AuditLog.legalHold = true` and in agent state as `legal-hold:<userId>`
-- The `NeverForgetUnderHold` rule (priority 300) **blocks** any `forget_user` call while a hold is active
-- Legal holds must be explicitly released by an administrator
+## Data Handling Guidance
 
----
+- **Local-first for sensitive workloads:** prefer Ollama/local inference for confidential/privileged matter data.
+- **No secrets in logs:** avoid logging tokens, keys, raw prompts with sensitive content, or full documents.
+- **Tenant isolation:** every query/action must remain scoped to the authorized org/matter/user.
+- **Human review:** keep HITL gates for high-impact actions (draft release, external submissions, destructive actions).
 
-## Audit trail
+## Verification Checklist
 
-Every agent action is logged to the `AuditLog` table with:
+- [ ] `.env` secrets set and not committed
+- [ ] RBAC and auth enforced on protected routes
+- [ ] Audit logging enabled in deployed backend path
+- [ ] Privacy/redaction worker running for PII-sensitive pipelines
+- [ ] External model providers disabled for restricted data classes
+- [ ] Backup/restore and retention process documented by operator
 
-- SHA-256 hash chain linking each entry to the previous (`prevHash` → `hash`)
-- `traceId` for end-to-end request tracing
-- `durationMs` with Z-score anomaly detection (threshold: 3.0, window: 50)
-- `legalHold` flag to prevent deletion of held records
+## Known Documentation Gap
 
-Query audit logs:
-```bash
-GET /audit?traceId=<id>&agentName=legal-analysis&limit=20
-```
-
----
-
-## Data minimisation
-
-Before any document is sent to the LLM or indexed into pgVector:
-
-1. `legal_privacy` (redact) is called automatically by the `RedactBeforeLLM` rule (priority 200)
-2. `legal_privacy` (redact) is called automatically by the `RedactBeforeIndex` rule (priority 150)
-3. Party names are replaced with Party A / Party B labels by the `minimise` action
-
----
-
-## Data residency
-
-- All data is stored in PostgreSQL (`DATABASE_URL`) — configure to a Malaysian-hosted instance for MY data residency
-- Redis is used for ephemeral queue data and consent cache only
-- `dataRegion: "MY"` in consent preferences triggers residency logging
-- No data is sent to external APIs unless `OLLAMA_URL` points to a cloud endpoint
-
----
-
-## PDPA principles compliance mapping
-
-| Principle | PDPA Section | Implementation |
-|-----------|-------------|----------------|
-| General principle (consent) | s. 6 | `UserConsent` table; consent required before LLM processing |
-| Notice & choice | s. 7 | Consent preferences UI at `/legai` |
-| Disclosure | s. 8 | Data only shared with agents within the platform |
-| Security | s. 9 | Hash-chained audit logs; encrypted `SESSION_SECRET` |
-| Retention | s. 10 | Legal hold prevents premature deletion; `forget_user` for erasure |
-| Data integrity | s. 11 | Checksum verification on indexed documents |
-| Access | s. 12 | `/consent get` endpoint |
+Some previous PDPA docs in this repo described specific endpoints/commands (`/consent ...`, `GET /api/consent/:userId`) that are not clearly exposed by the current FastAPI plugin routes. Validate the actual deployed API/UI flows before treating those examples as production behavior.

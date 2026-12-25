@@ -4,143 +4,139 @@ id: deployment
 order: 8
 ---
 
-# LAW MATE — Deployment Guide
+# Deployment Guide (Current)
 
----
+This guide reflects the files currently present in the repository (`docker-compose.yml`, `docker-compose.prod.yml`, `Dockerfile`, `Dockerfile.backend`, `Caddyfile`).
 
-## Development (local)
+## Deployment Topology
+
+```mermaid
+flowchart TB
+    Dev[Developer machine] -->|npm run dev| Next[Next.js :3000]
+    Dev -->|uvicorn| API[FastAPI plugin :8000]
+    Dev -->|node workers/*.js| Workers[BullMQ workers]
+    Dev -->|docker compose up -d| Infra[Postgres + Redis]
+
+    subgraph Prod["docker-compose.prod.yml"]
+        Caddy[Caddy :80] --> FE[frontend :3000]
+        Caddy --> BE[backend :8000]
+        FE --> BE
+        BE --> PG[(Postgres + pgVector)]
+        BE --> R[(Redis)]
+        Workers2[Workers - run separately] --> R
+        Workers2 --> PG
+    end
+```
+
+## Local Development (Recommended)
+
+### 1. Prerequisites
+
+- Node.js `>=24`
+- npm
+- Docker (for Postgres + Redis)
+- Python 3.14+ (if running FastAPI locally outside Docker)
+- Ollama (optional, for local model workflows)
+
+### 2. Install and configure
 
 ```bash
-# 1. Install dependencies
 npm install
-
-# 2. Configure environment
 cp .env.example .env
-# Edit .env — set DATABASE_URL, REDIS_HOST, OLLAMA_URL
+```
 
-# 3. Start infrastructure
+Set at minimum: `DATABASE_URL`, `REDIS_URL` (or `REDIS_HOST`/`REDIS_PORT`), `SESSION_SECRET`, `HMAC_SECRET`, `ENCRYPTION_KEY`.
+
+### 3. Start infrastructure
+
+```bash
 docker compose up -d
+```
 
-# 4. Sync database schema
-npx prisma db push
+This starts:
+- PostgreSQL + pgVector (`pgvector/pgvector:pg16`)
+- Redis (`redis:7-alpine`)
 
-# 5. Pull Ollama models (first run ~2GB download)
-ollama pull mxbai-embed-large
-ollama pull llama3.1
+### 4. Prepare database
 
-# 6. Seed the vector index
-node scripts/seed_vector_index.mjs
+```bash
+npm run db:generate
+npm run db:push
+```
 
-# 7. Start full stack
+### 5. Start app services
+
+Frontend (Next.js):
+
+```bash
 npm run dev
 ```
 
-Access points after startup:
+Backend plugin (separate terminal):
+
+```bash
+cd backend/plugin
+python -m venv .venv
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+Workers (separate terminals, as needed):
+
+```bash
+node workers/legal-orchestrator.js
+node workers/legal-retrieval.js
+```
+
+## Production-Style Docker Compose
+
+`docker-compose.prod.yml` defines:
+
+- `postgres` (pgVector)
+- `redis`
+- `backend` (FastAPI plugin image)
+- `frontend` (Next.js image)
+- `caddy` (reverse proxy)
+
+```bash
+docker compose -f docker-compose.prod.yml --env-file .env up -d --build
+```
+
+### Routing (Caddy)
+
+`Caddyfile` routes:
+- `/health*` -> `backend:8000`
+- `/metrics` -> `backend:8000`
+- everything else -> `frontend:3000`
+
+## Service URLs (Typical Local)
 
 | Service | URL |
-|---------|-----|
+|---|---|
 | Frontend | http://localhost:3000 |
-| LAW MATE Chat | http://localhost:3000/legai |
-| REST API | http://localhost:8000/api |
-| REST Playground | http://localhost:8000/api/playground |
-| OpenClaw Gateway | http://localhost:3002 |
-| Ollama | http://localhost:11434 |
+| FastAPI health | http://localhost:8000/health |
+| FastAPI providers health | http://localhost:8000/health/providers |
+| FastAPI metrics | http://localhost:8000/metrics |
+| Next.js proxy to backend | http://localhost:3000/api/v1/* |
 
----
-
-## Docker Compose services
+## Operational Checks
 
 ```bash
-docker compose up -d          # Start all services
-docker compose logs postgres  # Check DB logs
-docker compose logs redis     # Check Redis logs
-docker compose logs ollama    # Check Ollama logs
-docker compose down           # Stop all services
+# Containers
+docker compose -f docker-compose.prod.yml ps
+
+# Backend health
+curl http://localhost:8000/health
+
+# Frontend via Caddy (prod compose)
+curl http://localhost/
 ```
 
-Services defined in `docker-compose.yml`:
+## Notes / Caveats
 
-| Service | Image | Port |
-|---------|-------|------|
-| `postgres` | `pgvector/pgvector:pg16` | 5432 |
-| `redis` | `redis:7-alpine` | 6379 |
-| `ollama` | `ollama/ollama` | 11434 |
-| `backend` | local build | 8000 |
-
----
-
-## Production (`docker-compose.prod.yml`)
-
-```bash
-docker compose -f docker-compose.prod.yml up -d
-```
-
-Production differences:
-- `LOG_LEVEL=warn`
-- No volume mounts for source code
-- Health checks on all services
-- Restart policy: `unless-stopped`
-
----
-
-## Workers
-
-Start all 12 BullMQ workers (full list in `workers-queues.md`):
-
-```bash
-npm run workers:all
-```
-
-Or start any single worker via the matching `npm run worker:<name>` script in `package.json`.
-
----
-
-## Database operations
-
-```bash
-npx prisma db push          # Sync schema (dev)
-npx prisma migrate dev      # Create migration (dev)
-npx prisma migrate deploy   # Apply migrations (production)
-npx prisma studio           # Visual DB browser
-npx prisma generate         # Regenerate Prisma client
-```
-
----
-
-## Seeding the vector index
-
-```bash
-# Seed all datasets into their respective collections
-node scripts/seed_vector_index.mjs
-
-# Seed a specific collection only
-node scripts/seed_vector_index.mjs --collection=constitutional_law --pattern=constitutional
-
-# Seed with paralegal approval gate
-node scripts/seed_vector_index.mjs --requireApproval --collection=federal-court
-```
-
----
-
-## Health checks
-
-```bash
-curl http://localhost:8000/health           # System status
-curl http://localhost:8000/health/db        # Database connectivity
-curl http://localhost:8000/health/queue     # Queue job counts
-curl http://localhost:8000/health/ollama    # Ollama model list
-```
-
----
-
-## Troubleshooting
-
-| Symptom | Diagnosis | Fix |
-|---------|-----------|-----|
-| `DATABASE_URL` connection refused | PostgreSQL not running | `docker compose up -d postgres` |
-| Queue jobs stuck in `waiting` | Workers not started | `npm run workers:all` |
-| Ollama models missing | Models not pulled | `ollama pull mxbai-embed-large && ollama pull llama3.1` |
-| Slow first indexing run | NER + embedding models downloading (~1.2GB) | Wait; check `docker compose logs` |
-| `vector` column type error | pgVector extension not installed | `CREATE EXTENSION IF NOT EXISTS vector;` in psql |
-| REST 404 | Backend not running | `npm --prefix backend run start:dev` |
-| Credibility score below 90 | LLM model changed or index stale | Run `/eval` then re-seed if needed |
+- The root `package.json` does **not** define `dev:all`, `workers:all`, or backend start scripts. Use the commands above.
+- `npm run dev` starts the Next.js app only.
+- Some older docs mention `npm run dev` starting Redis/workers/backend together; that is not accurate for the current root scripts.
+- OpenClaw is configured in `.openclaw/` but is not started by the provided npm scripts.

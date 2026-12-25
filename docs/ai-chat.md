@@ -4,132 +4,86 @@ id: ai-chat
 order: 1
 ---
 
-# LAW MATE — AI Chat Integration
+# AI Chat Integration (Current State)
 
-The frontend chat interface at `/legai` connects to the backend via two paths:
+This document describes the current chat/assistant integration points in the repository and the gaps to be aware of.
 
-1. **Streaming SSE** — `POST /api/chat` for real-time token streaming (route: `app/api/chat/route.ts`)
-2. **REST** — `agents.*` procedures for structured agent calls
+## Current Reality
 
----
+- The Next.js app exposes a legal workspace UI under `app/legai/`.
+- The frontend API bridge is `app/api/v1/[...path]/route.ts` (proxy to FastAPI).
+- There is **no** `app/api/chat/route.ts` streaming SSE route in the current codebase.
+- The root `clients.ts` maps `agents.rag` to `POST /v1/matters/{matterId}/rag/query` and `agents.search/retrieve` to `POST /v1/matters/{matterId}/search`.
 
-## Streaming chat (`/api/chat`)
+## Current Chat/RAG Path
 
-The backend uses `@tanstack/ai` with an Ollama adapter for streaming responses.
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as User
+    participant UI as Next.js /legai UI
+    participant C as clients.ts (fetch)
+    participant P as /api/v1 proxy
+    participant F as FastAPI /v1
+    participant R as Retrieval/RAG services
+    participant DB as PostgreSQL + pgVector
+    participant L as LLM provider (optional)
 
-```typescript
-// app/api/chat/route.ts
-import { chat, toServerSentEventsResponse } from "@tanstack/ai"
-import { ollamaText } from "@tanstack/ai-ollama"
-
-export async function POST(request: Request) {
-  const { messages } = await request.json()
-
-  const stream = chat({
-    adapter: ollamaText(process.env.LLM_MODEL ?? "llama3.1", {
-      baseUrl: process.env.OLLAMA_URL ?? "http://localhost:11434",
-    }),
-    messages,
-    systemPrompts: ["You are LAW MATE, a Malaysian legal AI assistant."],
-  })
-
-  return toServerSentEventsResponse(stream)
-}
+    U->>UI: Ask legal question
+    UI->>C: agents.rag / agents.search
+    C->>P: POST /api/v1/matters/{id}/rag/query (or /search)
+    P->>F: Forward to FastAPI
+    F->>R: Build retrieval/RAG response
+    R->>DB: Retrieve matter/document chunks
+    DB-->>R: Evidence/results
+    R->>L: Generate answer (if configured)
+    L-->>R: Draft/answer text
+    R-->>F: JSON response
+    F-->>P: JSON
+    P-->>C: JSON
+    C-->>UI: Render answer/evidence
 ```
 
----
+## Frontend Integration Pattern (Current)
 
-## Frontend hook
+Use the existing API client mapping (or equivalent fetch call) to query the matter-scoped RAG endpoint through the Next.js proxy:
 
-```typescript
-// hooks/useChat.ts
-import { useChat, fetchServerSentEvents } from "@tanstack/ai-react"
-
-const { messages, sendMessage, status } = useChat({
-  connection: fetchServerSentEvents("/api/chat"),
-})
-```
-
----
-
-## FastAPI chat client
-
-```typescript
-// POST to the Next.js relay, which forwards to FastAPI RAG.
-const response = await fetch("/api/chat", {
+```ts
+// Example shape (conceptual)
+await fetch("/api/v1/matters/<matterId>/rag/query", {
   method: "POST",
-  headers: { "Content-Type": "application/json" },
+  headers: {
+    "content-type": "application/json",
+    authorization: `Bearer ${token}`,
+  },
   body: JSON.stringify({
-    matterId: "<matter-uuid>",
-    messages: [{ role: "user", content: "Summarise the applicable law" }],
+    query: "Summarise the applicable Malaysian law on this issue",
+    top_k: 5,
   }),
 });
 ```
 
-Usage in a component:
+`clients.ts` also normalizes backend response envelopes for React Query hooks.
 
-```typescript
-const data = await response.json();
-```
+## Backend Endpoint Used by the UI Client
 
----
+- `POST /v1/matters/{matter_id}/search` — retrieval/search
+- `POST /v1/matters/{matter_id}/rag/query` — matter-scoped RAG query
 
-## Tool definitions (Ollama)
+The FastAPI implementation lives in `backend/plugin/app/main.py` and delegates to retrieval/RAG services.
 
-Legal tools are defined using `toolDefinition()` and passed to the Ollama chat adapter:
+## Streaming (Not Currently Wired)
 
-```typescript
-import { toolDefinition } from "@tanstack/ai"
-import { z } from "zod"
+A TanStack AI streaming route (`app/api/chat/route.ts`) can be added in the future, but it is not present now. If you add it:
 
-const legalRetrieveTool = toolDefinition({
-  name: "legal_retrieve",
-  description: "Search Malaysian case law by legal issue",
-  inputSchema: z.object({
-    query: z.string().min(10),
-    court: z.enum(["FC", "CA", "HC", "SC", "MC"]).optional(),
-    topK: z.number().default(5),
-  }),
-  outputSchema: z.object({
-    cases: z.array(z.object({
-      citation: z.string(),
-      caseName: z.string(),
-      relevanceScore: z.number(),
-      status: z.string(),
-    })),
-  }),
-}).server(async ({ query, court, topK }) => {
-  // Delegate to the matter-scoped FastAPI search endpoint.
-  const result = await fetch(`/v1/matters/${matterId}/search`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ query, limit: topK }),
-  }).then((response) => response.json());
-  return result
-})
-```
+1. Create `app/api/chat/route.ts` in the Next.js app.
+2. Decide provider routing (Ollama/OpenAI/DeepInfra) and auth model.
+3. Ensure it uses server-side env vars only.
+4. Update `clients.ts`/UI hooks to consume the stream.
+5. Update this doc and [wiring.md](./wiring.md).
 
----
+## Practical Notes
 
-## Devtools
-
-To inspect AI interactions during development, add the TanStack AI devtools panel:
-
-```bash
-npm install -D @tanstack/react-ai-devtools @tanstack/react-devtools
-```
-
-```tsx
-import { TanStackDevtools } from "@tanstack/react-devtools"
-import { aiDevtoolsPlugin } from "@tanstack/react-ai-devtools"
-
-// In your root layout (dev only)
-{process.env.NODE_ENV === "development" && (
-  <TanStackDevtools
-    plugins={[aiDevtoolsPlugin()]}
-    eventBusConfig={{ connectToServerBus: true }}
-  />
-)}
-```
-
-The devtools panel shows live tool calls, message history, and streaming state — useful for debugging agent routing and citation validation flows.
+- Prefer the existing `/api/v1` proxy for authenticated matter-scoped operations.
+- Do not expose backend secrets to the browser.
+- Treat model output as draft/legal-assist output; preserve citation and human-review workflows.

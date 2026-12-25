@@ -4,92 +4,75 @@ id: infrastructure
 order: 11
 ---
 
-# LAW MATE — Infrastructure & Deployment
+# Infrastructure Notes (Current)
 
-This page covers the deployment surface beyond the local docker-compose setup documented in [deployment.md](deployment.md): Fly.io, the Caddy reverse proxy, and the npm/pnpm dual-lockfile reality.
+This page summarizes infra/deployment assets that exist in the repo today.
 
----
+## What Exists
 
-## Fly.io
+- `docker-compose.yml` — local Postgres (pgVector) + Redis
+- `docker-compose.prod.yml` — Postgres + Redis + backend + frontend + Caddy
+- `Dockerfile` — Next.js frontend image
+- `Dockerfile.backend` — FastAPI backend image
+- `Caddyfile` — reverse proxy routing
+- `.github/workflows/ci.yml` — CI workflow
+- `.github/workflows/security.yml` — security scan workflow
 
-Two Fly apps are configured:
+## What Is Referenced Elsewhere but Not Present
 
-| App | Config | Image | Purpose |
-|-----|--------|-------|---------|
-| Frontend | `fly.toml` | Built from repo root (`Dockerfile`) | Next.js app + edge |
-| Backend | `fly.backend.toml` | Built from `Dockerfile.backend` | FastAPI + workers |
+The following are mentioned in older docs but were not found in the repository root:
 
-### Deploy
+- `fly.toml`
+- `fly.backend.toml`
+- `pnpm-lock.yaml`
+- `pnpm-workspace.yaml`
 
-The CI workflow `.github/workflows/ci.yml` deploys the backend to Fly.io on every push to `main`. To deploy manually:
+Treat Fly.io/pnpm deployment instructions as **not currently repo-backed** unless those files are added.
 
-```bash
-# Frontend
-flyctl deploy --remote-only
+## Production Topology (Compose)
 
-# Backend (separate app)
-flyctl deploy --remote-only -c fly.backend.toml
+```mermaid
+flowchart TB
+    Internet[Client traffic] --> Caddy[Caddy :80]
+    Caddy -->|/health*, /metrics| Backend[FastAPI backend :8000]
+    Caddy -->|all other routes| Frontend[Next.js frontend :3000]
+    Frontend -->|server-side BACKEND_URL| Backend
+    Backend --> PG[(PostgreSQL + pgVector)]
+    Backend --> Redis[(Redis)]
 ```
 
-### Required secrets
+## CI (Actual Workflow Summary)
 
-Set these on the backend Fly app:
+`.github/workflows/ci.yml` currently:
+- Runs frontend job on Node 24
+- Installs deps with `npm install --legacy-peer-deps --no-audit --no-fund`
+- Runs `npm run db:generate`, `npm run lint`, `npm run type-check`, `npm run test:autoclaw`, `npm run build`, `npm run i18n:eval`
+- Runs backend job and builds `Dockerfile.backend`
+- Runs backend test step in `backend` (conditional via `npm test --if-present`)
 
-```bash
-flyctl secrets set -c fly.backend.toml \
-  DATABASE_URL="postgresql://..." \
-  REDIS_URL="redis://..." \
-  OLLAMA_URL="http://..." \
-  SESSION_SECRET="$(openssl rand -hex 32)" \
-  NEXTAUTH_SECRET="$(openssl rand -hex 32)"
-```
+> Note: Some scripts referenced by CI (e.g. `test:autoclaw`, `i18n:eval`) may not be defined in the current root `package.json`. Verify CI scripts before relying on this workflow.
 
-See [environment-variables.md](environment-variables.md) for the full key list and the production checklist.
+## Reverse Proxy (Caddy)
 
----
+Current `Caddyfile` behavior:
+- Proxies `/health*` to backend
+- Proxies `/metrics` to backend
+- Proxies all other paths to frontend
 
-## Caddy
+This keeps a single-origin deployment surface.
 
-`Caddyfile` at the repo root configures the local reverse proxy:
+## Package Manager
 
-- Terminates TLS for `localhost` (dev) and any configured domain (prod)
-- Routes `/api/*` and `/api/*` to the backend (`:8000`)
-- Routes everything else to the frontend (`:3000`)
-- Optional `reverse_proxy /sandbox/*` to the `legal-sandbox` worker container
-
-Reload after editing:
+Use **npm** for this repo (root `package-lock.json` is present).
 
 ```bash
-docker compose restart caddy
+npm install
 ```
 
----
+## Recommended Hardening Before Production
 
-## Package manager
-
-The repo currently ships both `package-lock.json` (npm) and `pnpm-lock.yaml` (pnpm), plus `pnpm-workspace.yaml`. **npm is the canonical package manager** — CI, Dockerfiles, and the `postinstall` hook assume npm.
-
-Use one of:
-
-```bash
-npm ci            # canonical — matches package-lock.json
-# or, if you must use pnpm:
-pnpm install --frozen-lockfile
-```
-
-> Do not mix the two in the same checkout: stray node_modules from the wrong lockfile will cause `prisma generate` and `tsx` resolution to fail. Delete `node_modules` and the non-canonical lockfile before switching.
-
----
-
-## `@tanstack/intent` workflow
-
-`@tanstack/intent` keeps generated route/loader metadata in sync. Scripts:
-
-```bash
-npm run intent:list      # Show registered intents
-npm run intent:install   # Materialise missing intent scaffolding
-npm run intent:validate  # Validate current metadata
-npm run intent:stale     # List stale intents
-```
-
-Run `intent:validate` before opening a PR that touches `app/` routes.
+- Add TLS/domain config in `Caddyfile`
+- Set strong secrets (`SESSION_SECRET`, `HMAC_SECRET`, `ENCRYPTION_KEY`)
+- Use managed Postgres/Redis with backups
+- Run workers as supervised processes/containers
+- Add monitoring/alerts for health endpoints and queue backlogs

@@ -4,72 +4,100 @@ id: workers-queues
 order: 9
 ---
 
-# LAW MATE — BullMQ Workers & Queues
+# BullMQ Workers & Queues (Current)
 
-All agent work is processed asynchronously via **BullMQ** backed by Redis.
+LAW MATE uses standalone Node.js BullMQ workers under `workers/` with Redis-backed queues.
 
----
+## Worker Inventory
 
-## Queue names and concurrency
+| Queue name | Worker file | Concurrency (code) | Purpose |
+|---|---|---:|---|
+| `legal-retrieval` | `workers/legal-retrieval.js` | 3 | Hybrid retrieval / pgVector search |
+| `legal-analysis` | `workers/legal-analysis.js` | 5 | Legal analysis / IRAC-style processing |
+| `legal-drafting` | `workers/legal-drafting.js` | 2 | Draft generation |
+| `legal-validation` | `workers/legal-validation.js` | 3 | Citation/validation checks |
+| `legal-audit` | `workers/legal-audit.js` | 10 | Audit logging tasks |
+| `legal-orchestrator` | `workers/legal-orchestrator.js` | 5 | Workflow orchestration / fan-out |
+| `legal-privacy` | `workers/legal-privacy.js` | 5 | Privacy/PII processing |
+| `legal-debate` | `workers/legal-debate.js` | 1 | Debate simulation |
+| `legal-monitoring` | `workers/legal-monitoring.js` | 5 | Monitoring/alerts |
+| `legal-indexing` | `workers/legal-indexing.js` | 2 | Ingestion/indexing/embeddings |
+| `legal-testing` | `workers/legal-testing.js` | 1 | Test/evaluation jobs |
+| `legal-sandbox` | `workers/legal-sandbox.js` | 2 | Sandbox execution |
+| `ai-developer` | `workers/ai-developer.js` | (see file) | Dev utility worker |
 
-| Queue name | Worker file | Concurrency | Description |
-|------------|-------------|-------------|-------------|
-| `legal-retrieval` | `workers/legal-retrieval.js` | 3 | Hybrid pgVector + BM25 search |
-| `legal-analysis` | `workers/legal-analysis.js` | 5 (or `LLM_MAX_CONCURRENCY`) | IRAC reasoning via Ollama |
-| `legal-drafting` | `workers/legal-drafting.js` | 2 | Document generation |
-| `legal-validation` | `workers/legal-validation.js` | 3 | Citation status check + Redis cache |
-| `legal-debate` | `workers/legal-debate.js` | 1 | Three-agent moot court (resource-intensive) |
-| `legal-privacy` | `workers/legal-privacy.js` | 5 | PII redaction (CPU-only, fast) |
-| `legal-audit` | `workers/legal-audit.js` | 10 | Hash-chained audit log writes |
-| `legal-orchestrator` | `workers/legal-orchestrator.js` | 5 | Pipeline fan-out coordinator |
-| `legal-monitoring` | `workers/legal-monitoring.js` | 5 | Topic subscriptions + trend detection |
-| `legal-indexing` | `workers/legal-indexing.js` | 2 | Embedding + pgVector upsert |
-| `legal-testing` | `workers/legal-testing.js` | 1 | Gold eval + adversarial tests |
-| `legal-sandbox` | `workers/legal-sandbox.js` | 2 | Isolated execution sandbox for tool calls |
+> Concurrency values above reflect worker constructors in code where visible; confirm individual files when tuning.
 
-> Concurrency values reflect the actual `new Worker(name, …, { concurrency })` settings. `legal-analysis` additionally honours the `LLM_MAX_CONCURRENCY` env var.
+## Runtime Flow
 
----
+```mermaid
+flowchart TD
+    API["FastAPI / backend services"] --> Q[("Redis / BullMQ queues")]
+    Q --> R["legal-retrieval"]
+    Q --> A["legal-analysis"]
+    Q --> D["legal-drafting"]
+    Q --> V["legal-validation"]
+    Q --> AU["legal-audit"]
+    Q --> O["legal-orchestrator"]
+    Q --> P["legal-privacy"]
+    Q --> DB["legal-debate"]
+    Q --> M["legal-monitoring"]
+    Q --> I["legal-indexing"]
+    Q --> T["legal-testing"]
+    Q --> S["legal-sandbox"]
+    Q --> DEV["ai-developer"]
 
-## Job priority
-
-| Priority value | Use case |
-|----------------|---------|
-| 1 | Pro bono / urgent (`proBono: true`) |
-| 5 | Interactive user requests |
-| 10 | Standard background jobs |
-| 20 | Batch indexing |
-
----
-
-## Retry configuration
-
-All workers use the default BullMQ retry policy:
-- **Max attempts**: 3
-- **Backoff**: exponential, starting at 1 000ms
-- **Failed jobs**: moved to the failed set — inspect via `/health/queue`
-
----
-
-## Monitoring queues
-
-```bash
-# Real-time queue depth
-curl http://localhost:8000/health/queue
-
-# Prometheus metrics
-curl http://localhost:8000/metrics
-
-# SSE live event stream
-curl http://localhost:8000/v1/agent-runs/<run-id>
+    R --> DBX[("PostgreSQL / pgVector")]
+    A --> DBX
+    D --> DBX
+    V --> DBX
+    AU --> DBX
+    O --> Q
+    P --> DBX
+    DB --> DBX
+    M --> DBX
+    I --> DBX
+    T --> DBX
+    S --> DBX
+    DEV --> DBX
 ```
 
----
+## Starting Workers
 
-## Adding a new worker
+There is no root `workers:all` script in `package.json` at the moment. Run workers individually:
 
-1. Copy an existing worker: `cp workers/legal-retrieval.js workers/legal-myagent.js`
-2. Change the queue name: `new Worker('legal-myagent', ...)`
-3. Add the queue to `backend/queues/index.js`
-4. Register the agent in `.openclaw/agents/index.ts`
-5. Add the worker to `npm run workers:all` in `package.json`
+```bash
+node workers/legal-orchestrator.js
+node workers/legal-retrieval.js
+node workers/legal-analysis.js
+node workers/legal-drafting.js
+node workers/legal-validation.js
+node workers/legal-audit.js
+```
+
+Run others (`legal-privacy`, `legal-debate`, `legal-monitoring`, `legal-indexing`, `legal-testing`, `legal-sandbox`, `ai-developer`) as needed.
+
+## Environment
+
+Workers typically require:
+
+- `REDIS_HOST` / `REDIS_PORT` (or Redis URL config used by your setup)
+- `DATABASE_URL` (for Prisma/Postgres-backed workers)
+- `OLLAMA_URL` / model env vars (for model/embedding workers)
+
+## Operational Checks
+
+- FastAPI health: `GET /health`
+- Provider health: `GET /health/providers`
+- Redis/Postgres availability via Docker Compose logs
+
+```bash
+docker compose ps
+docker compose logs redis --tail=100
+docker compose logs postgres --tail=100
+```
+
+## Notes
+
+- Some docs in this repo still reference `npm run workers:all` or a `legal-contract-review` queue; those are not reflected in the current root scripts/worker filenames.
+- Keep worker docs aligned with actual filenames under `workers/` and queue names in code.

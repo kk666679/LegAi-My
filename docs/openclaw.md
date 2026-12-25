@@ -4,116 +4,63 @@ id: openclaw
 order: 6
 ---
 
-# LAW MATE — OpenClaw Integration
+# OpenClaw Integration (Current Repo State)
 
-OpenClaw is the agent orchestration gateway. It loads skill files, registers tools, and exposes channels (HTTP, Telegram, WhatsApp).
+This repo contains OpenClaw configuration and skill assets under `.openclaw/`, but OpenClaw runtime execution is separate from the Next.js/FastAPI processes.
 
----
+## What Exists in This Repo
 
-## Starting OpenClaw
+- `.openclaw/config.yml` — runtime/configuration metadata (ports, model routing, HITL, safety rules)
+- `.openclaw/commands.yml` — slash-command to skill/workflow mapping
+- `.openclaw/` subfolders (`skills/`, `tools/`, `agents/`, `workflows/`, etc.)
 
-```bash
-npm run openclaw
-# or directly:
-node .openclaw/index.js
+## What Is Not Present (or Not Verified by Repo Scripts)
+
+- No root npm scripts for `openclaw`/`openclaw:gateway`
+- No `.openclaw/index.js` entrypoint in the current directory listing
+- No `.openclaw/clawhub.yml` / `.openclaw/openprose.yml` files detected at top-level
+
+## Current Integration Model
+
+```mermaid
+flowchart TD
+    User["Operator / channel user"] --> OC["OpenClaw runtime (external)"]
+    OC --> Cfg[".openclaw/config.yml + commands.yml + skills/tools"]
+    OC --> API["FastAPI /v1 or internal tool adapters"]
+    API --> Q[("Redis/BullMQ")]
+    Q --> W["workers/*.js"]
+    W --> DB[("PostgreSQL + pgVector")]
+    W --> LLM["Ollama / configured model provider"]
 ```
 
-OpenClaw reads configuration from `.openclaw/config.yml` on startup.
+## Command Surface (from `.openclaw/commands.yml`)
 
----
+Examples currently configured:
 
-## Configuration files
+- `/find` -> `legal-retrieve`
+- `/analyse` -> `legal-analyse`
+- `/draft` -> `legal-draft`
+- `/validate` -> `legal-validate`
+- `/debate` -> `legal-debate`
+- `/redact` -> `legal-privacy`
+- `/index` -> `legal-index`
+- `/run` -> `legal-orchestrate`
+- `/sandbox` -> `legal-sandbox`
+- `/audit` -> `legal-audit`
+- `/review-contract` -> `legal-contract-review`
+- `/status` -> `legal-monitor`
+- `/help` -> `system-help`
 
-| File | Purpose |
-|------|---------|
-| `.openclaw/config.yml` | Agent identity, model, skills, tools, memory, channels |
-| `.openclaw/clawhub.yml` | ClawHub plugin registry declaration |
-| `.openclaw/commands.yml` | Slash command definitions for all channels |
-| `.openclaw/openprose.yml` | Multi-step resumable workflow definitions |
+## Safety / HITL Defaults (from config)
 
----
+`.openclaw/config.yml` declares:
 
-## Slash commands
+- Risk-based HITL (`L0` auto read/recommend through `L5` prohibited)
+- Approval channel: `/legai/hitl`
+- Safety constraints (no fabricated authorities, no cross-tenant leakage, no silent high-impact actions, citation requirements)
 
-All commands are available in HTTP, Telegram, and WhatsApp channels.
+These are configuration declarations; actual enforcement depends on the runtime/services that execute the tools.
 
-| Command | Description | Example |
-|---------|-------------|---------|
-| `/find` | Search Malaysian case law | `/find wrongful dismissal --court HIGH --top 8` |
-| `/analyse` | IRAC legal analysis | `/analyse Does Article 8 apply to private employment?` |
-| `/draft` | Draft a legal document | `/draft SUBMISSION --tone persuasive` |
-| `/validate` | Check citation status | `/validate [2020] 3 MLJ 100` |
-| `/debate` | Moot court simulation | `/debate No-poach clause enforceability --rounds 2` |
-| `/redact` | Remove PII (PDPA) | `/redact Ahmad bin Ali, IC 801234-56-7890...` |
-| `/consent` | Manage PDPA consent | `/consent set user-123 --llm true` |
-| `/hold` | Apply legal hold | `/hold case-abc-123` |
-| `/forget` | PDPA right to erasure | `/forget user-456` |
-| `/run` | Full end-to-end pipeline | `/run Wrongful dismissal --probono --draft SUBMISSION` |
-| `/subscribe` | Subscribe to topic alerts | `/subscribe user-123 "judicial review"` |
-| `/trend` | Detect trend in series | `/trend 12 15 18 22 25 30` |
-| `/index` | Index a document | `/index federal-court --approve paralegal@firm.com` |
-| `/eval` | Run gold evaluation | `/eval` |
-| `/benchmark` | Benchmark retrieval | `/benchmark` |
-| `/status` | Queue health | `/status` |
-| `/audit` | Query audit logs | `/audit --agent legal-analysis --limit 10` |
-| `/help` | List commands | `/help /draft` |
+## Local Dev Note
 
----
-
-## Adding a new skill
-
-1. Create a skill file: `.openclaw/skills/my-skill.SKILL.md`
-2. Register it in `.openclaw/config.yml` under `skills:`
-3. Add the tool definition in `src/tools/index.ts`
-4. Register the tool in `.openclaw/clawhub.yml` under `capabilities.tools`
-5. Add slash commands in `.openclaw/commands.yml`
-6. Restart OpenClaw: `npm run openclaw`
-
----
-
-## Workflows (OpenProse)
-
-Multi-step resumable workflows are defined in `.openclaw/openprose.yml`. Each workflow has:
-
-- `trigger`: command or natural language phrases that activate it
-- `steps`: ordered tool calls with conditions and approval gates
-- `output`: summary template rendered after completion
-
-Available workflows:
-
-| ID | Trigger | Description |
-|----|---------|-------------|
-| `legal-research-draft` | `/run` | Full research → validate → redact → draft → audit |
-| `citation-health-check` | `/validate` | Extract all citations, validate, colour-coded report |
-| `moot-prep` | `/debate` | Retrieve → debate → moot brief |
-| `index-pipeline` | `/index` | Redact → approval gate → index |
-| `health-report` | `/eval` | Gold eval + benchmark → system health report |
-
----
-
-## Memory keys
-
-OpenClaw persists these keys across sessions:
-
-| Key | Description |
-|-----|-------------|
-| `traceId` | Carried across turns for audit trail continuity |
-| `citation` | Last validated citation |
-| `userId` | Current user identifier |
-| `caseId` | Active case identifier for legal hold checks |
-
----
-
-## Model configuration
-
-```yaml
-model:
-  default: ollama/llama3.1
-  fallback: ollama/llama3.2:1b
-  temperature: 0.2      # Low — legal precision
-  maxTokens: 4096
-```
-
-The fallback model (`llama3.2:1b`) is used automatically if the primary model is unavailable. Override either via the `LLM_MODEL` and `LLM_MODEL_FALLBACK` environment variables; see `environment-variables.md`.
-
-> **Note:** Tool restrictions for the fallback model (e.g. read-only `legal_retrieve` / `legal_validate`) are currently aspirational — the runtime does not yet enforce them. Do not rely on them for safety guarantees.
+If you use OpenClaw with this repo, run it as a separate process and point it at the same backend/Redis/Postgres environment used by the LAW MATE stack. Validate command behavior against the actual FastAPI routes and worker queues present in this codebase.

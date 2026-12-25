@@ -4,11 +4,33 @@ id: lom-sync
 order: 10
 ---
 
-# LAW MATE — LOM (Laws of Malaysia) Sync
+# LOM (Laws of Malaysia) Sync
 
-Scripts under `scripts/lom-*.mjs` keep the local corpus in sync with the official *Laws of Malaysia* (LOM) source PDFs. The sync is one-way (source → DB) and idempotent.
+Scripts under `scripts/lom-*.mjs` keep the local LOM corpus in sync. The sync is one-way (source → local dataset/state) and intended to be repeatable.
 
-See [deployment.md](deployment.md#database-operations) for general Prisma operations.
+## Current Scripts (root `package.json`)
+
+| Script | Purpose |
+|---|---|
+| `npm run lom:sync` | Sync all/default LOM records |
+| `npm run lom:sync:principal` | Principal Acts |
+| `npm run lom:sync:amendments` | Amendment Acts |
+| `npm run lom:sync:pu-a` | PU(A) |
+| `npm run lom:sync:pu-b` | PU(B) |
+| `npm run lom:sync:constitution` | Federal Constitution |
+| `npm run lom:index` | Alias for `lom:sync` |
+| `npm run lom:health` | LOM health check (`scripts/lom-health.mjs`) |
+
+## Flow
+
+```mermaid
+flowchart LR
+    Cmd["npm run lom:sync*"] --> Script["scripts/lom-sync.mjs"]
+    Script --> Catalog[".autoclaw/datasets/lom/catalog.jsonl"]
+    Catalog --> State[".autoclaw/datasets/lom/last-sync.json"]
+    State --> Health["npm run lom:health"]
+    Health --> Report["Console health/status output"]
+```
 
 ---
 
@@ -29,36 +51,18 @@ See [deployment.md](deployment.md#database-operations) for general Prisma operat
 
 ---
 
-## Typical workflow
+## Typical Workflow
 
 ```bash
-# 1. Sync statutes and amendments
+# 1. Sync statutes/corpus records
 npm run lom:sync
 
-# 2. Validate newly ingested citations parse and resolve
-npm run lom:validate
-
-# 3. Re-embed any new/changed documents into pgVector
-npm run lom:index
-
-# 4. Sanity check corpus state
+# 2. Check status
 npm run lom:health
 ```
 
----
+## Notes
 
-## Storage & performance notes
-
-- Source PDFs are downloaded to `data/lom/` (gitignored).
-- Embedding uses `EMBED_MODEL` (default `mxbai-embed-large`) — first run downloads ~600MB.
-- Each `lom:sync:*` invocation is independent; safe to run in parallel against different subcommands.
-
----
-
-## Troubleshooting
-
-| Symptom | Likely cause | Fix |
-|---------|--------------|-----|
-| `lom:sync` hangs on download | Network/firewall | Configure `LOM_HTTP_PROXY` or pre-stage PDFs in `data/lom/` |
-| Embeddings fail with OOM | System memory < 4 GB | Run `lom:sync:constitution` and `lom:sync:amendments` separately |
-| `lom:validate` reports malformed citations | Source PDF is scanned/image-only | Re-run OCR pipeline (`scripts/patch-ag-ui-core.mjs` is unrelated — see `scripts/lom-ocr.mjs` if present) |
+- `lom:index` is currently an alias to `lom:sync` in `package.json`.
+- Some older docs mention `lom:validate` / `lom:monitor`; those scripts are not defined in the current root `package.json`.
+- For database/index operations outside LOM sync, see [deployment.md](./deployment.md).

@@ -1,260 +1,125 @@
 ---
-title: Agent API Reference
+title: Agent API
 id: agent-api
-order: 4
+order: 3
 ---
 
-# LAW MATE — Agent API Reference
+# Agent & Backend API (Current)
 
-All agent endpoints are exposed via **REST** at `http://localhost:8000/api` and via the **REST** gateway at `http://localhost:8000/api`.
+This document describes the **current** FastAPI plugin API surface used by the LAW MATE frontend.
 
----
+- Backend implementation: `backend/plugin/app/main.py`
+- Frontend proxy: `app/api/v1/[...path]/route.ts` (forwards `/api/v1/*` -> `${BACKEND_URL}/v1/*`)
+- Frontend client mapping: `clients.ts`
 
-## REST Endpoints
+## Architecture
 
-### `agents.orchestrate`
+```mermaid
+flowchart LR
+    UI["Next.js UI / clients.ts"] --> Proxy["/api/v1/[...path] proxy"]
+    Proxy --> API["FastAPI plugin /v1/*"]
+    API --> DB[("PostgreSQL / pgVector")]
+    API --> Q[("Redis / queues (where used)")]
+    API --> S["Services (auth, matters, documents, RAG, approvals, agents)"]
+```
 
-Run the full end-to-end legal pipeline (retrieve → analyse → validate → draft).
+## Auth
 
-**Input**
-```typescript
+The frontend stores a token in `localStorage` (`lawmate_token`) and sends `Authorization: Bearer <token>`.
+
+Common auth endpoints:
+
+| Method | Path | Purpose |
+|---|---|---|
+| POST | `/v1/auth/signup` | Create org + admin user |
+| POST | `/v1/auth/register` | Register/join org by slug |
+| POST | `/v1/auth/login` | Login and return bearer token |
+| GET | `/v1/auth/me` | Current user profile |
+| GET | `/v1/auth/users` | List org users |
+| PATCH | `/v1/auth/users/{user_id}/role` | Update user role |
+
+## Core Resource Endpoints (Used by Frontend)
+
+### Matters
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/v1/matters` | List matters (supports filters/pagination via router implementation) |
+| POST | `/v1/matters` | Create matter |
+| GET | `/v1/matters/stats` | Aggregate stats |
+| GET | `/v1/matters/attention` | Attention-required view |
+| GET | `/v1/matters/{matter_id}` | Matter detail |
+| PATCH | `/v1/matters/{matter_id}` | Update matter |
+| GET | `/v1/matters/{matter_id}/stats` | Matter stats |
+| GET | `/v1/matters/{matter_id}/timeline` | Timeline events |
+| POST | `/v1/matters/{matter_id}/events` | Add timeline event |
+| GET | `/v1/matters/{matter_id}/risk-scores` | Risk scores |
+| GET | `/v1/matters/{matter_id}/alerts` | Alerts |
+
+### Documents
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/v1/matters/{matter_id}/documents` | List matter documents |
+| POST | `/v1/matters/{matter_id}/documents` | Upload/ingest document (multipart) |
+| GET | `/v1/matters/{matter_id}/documents/{doc_id}` | Get document |
+| DELETE | `/v1/matters/{matter_id}/documents/{doc_id}` | Delete document |
+| GET | `/v1/matters/{matter_id}/documents/{doc_id}/status` | Ingestion/status info |
+| GET | `/v1/documents` | Global list (access-scoped) |
+| GET | `/v1/documents/stats` | Global stats |
+| GET | `/v1/documents/{doc_id}` | Global get by id (access-scoped) |
+
+### Search / RAG / Agent Runs
+
+| Method | Path | Notes |
+|---|---|---|
+| POST | `/v1/matters/{matter_id}/search` | Retrieval/search |
+| POST | `/v1/matters/{matter_id}/rag/query` | Matter-scoped RAG query |
+| POST | `/v1/matters/{matter_id}/agents/{agent_type}/run` | Start agent run |
+| GET | `/v1/agent-runs/{run_id}` | Get agent run status/result |
+
+Example (RAG query):
+
+```json
+POST /api/v1/matters/<matterId>/rag/query
 {
-  query: string          // Legal question (min 10 chars)
-  proBono?: boolean      // true = priority 1 queue
-  docType?: "WRIT" | "AFFIDAVIT" | "SUBMISSION" | "COMPLAINT" | "LETTER_OF_DEMAND"
-  parties?: {
-    plaintiff: string
-    defendant: string
-    court: string
-    caseNumber?: string
-  }
-  facts?: string
-  citations?: string[]
+  "query": "What are the PDPA obligations for data breach response?",
+  "top_k": 5
 }
 ```
 
-**Output**
-```typescript
-{
-  traceId: string
-  jobId: string
-  steps: string[]        // ["retrieve", "analyse", "validate", "draft"]
-  status: "queued"
-}
-```
+## Approvals / HITL
 
----
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/v1/approvals` | List approvals (filters supported by backend) |
+| GET | `/v1/approvals/stats` | Approval stats |
+| GET | `/v1/approvals/{approval_id}` | Approval detail |
+| POST | `/v1/approvals/{approval_id}/approve` | Approve action |
+| POST | `/v1/approvals/{approval_id}/reject` | Reject action |
+| GET | `/v1/matters/{matter_id}/approvals` | Pending matter approvals |
 
-### `agents.retrieve`
+## Audit
 
-Search Malaysian case law using hybrid semantic + BM25 search.
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/v1/matters/{matter_id}/audit` | Matter audit events |
 
-**Input**
-```typescript
-{
-  query: string          // min 10 chars, BM or EN
-  court?: "FC" | "CA" | "HC" | "SC" | "MC"
-  yearFrom?: number
-  yearTo?: number
-  practiceArea?: string
-  topK?: number          // default 5, max 50
-  language?: "en" | "ms"
-}
-```
+## Contracts / Debate / Drafting / Providers (Plugin Endpoints)
 
-**Output**
-```typescript
-{
-  traceId: string
-  cases: Array<{
-    id: string
-    citation: string
-    caseName: string
-    court: string
-    caseDate: string
-    summary?: string
-    relevanceScore: number   // 0–1
-    status: "good_law" | "overruled" | "distinguished" | "questioned"
-  }>
-  totalResults: number
-  queryTime: number
-}
-```
+These endpoints exist in the FastAPI plugin and are mapped by `clients.ts` for selected UI modules:
 
----
+- Contracts: `/v1/contracts`, `/v1/contracts/stats`, `/v1/contracts/expiring`, `/v1/contracts/{id}`, `/v1/contracts/{id}/analyze`
+- Debate: `/v1/debate`, `/v1/debate/{job_id}`
+- Drafting helpers: `/v1/drafting/quality`, `/v1/drafting/evidence`, `/v1/drafting/citations`
+- Provider keys: `/v1/providers`, `/v1/providers/{key_id}`, `/v1/providers/{key_id}/active`
 
-### `agents.analyse`
+## Response Shapes / Normalization
 
-Run IRAC structured legal analysis on a fact pattern.
+The backend returns JSON objects (and some endpoints return arrays/lists depending on route). The frontend `clients.ts` normalizes common shapes for UI consumption (for example wrapping lists into `{ matters, total }`, `{ documents, total }`, `{ actions, items }`).
 
-**Input**
-```typescript
-{
-  facts: string          // min 50 chars
-  citations?: Array<{ caseName: string; citation: string; relevance?: string }>
-  jurisdiction?: "FC" | "CA" | "HC" | "SC" | "MC"   // default "HC"
-  analysisType?: "full" | "brief" | "opinion"         // default "full"
-}
-```
+## Current Gaps / Notes
 
-**Output**
-```typescript
-{
-  traceId: string
-  jobId: string
-  caseType: string
-  legalIssues: Array<{
-    issue: string
-    analysis: string
-    supportingCases: string[]
-    counterArguments?: string[]
-  }>
-  applicableLaw: Array<{ statute: string; section?: string; relevance: string }>
-  ratioDecidendi: string[]
-  winProbability: number     // 0–100
-  confidenceScore: number    // 0–1
-  strengthsWeaknesses: { strengths: string[]; weaknesses: string[] }
-  recommendations: string[]
-}
-```
-
----
-
-### `agents.draft`
-
-Generate a Malaysian court-ready legal document.
-
-**Input**
-```typescript
-{
-  docType: "WRIT" | "AFFIDAVIT" | "SUBMISSION" | "COMPLAINT" | "LETTER_OF_DEMAND"
-  parties: { plaintiff: string; defendant: string; court: string; caseNumber?: string }
-  facts: string
-  reliefSought?: string
-  citations?: string[]
-  tone?: "neutral" | "adversarial" | "persuasive"   // default "neutral"
-  format?: "markdown" | "docx" | "pdf"               // default "markdown"
-}
-```
-
-**Output**
-```typescript
-{
-  jobId: string
-  document: string
-  status: "queued" | "completed"
-  citationsValidated: boolean
-  format: string
-}
-```
-
----
-
-### `agents.validate`
-
-Validate Malaysian legal citations and check judicial treatment.
-
-**Input**
-```typescript
-{
-  citations: string[]    // e.g. ["[2020] 3 MLJ 100"]
-  text?: string          // free text — citations extracted automatically
-}
-```
-
-**Output**
-```typescript
-{
-  traceId: string
-  results: Array<{
-    citation: string
-    status: "valid" | "overruled" | "distinguished" | "questioned" | "invalid"
-    tier: { tier: "green" | "yellow" | "red"; label: string }
-    caseName?: string
-    year?: number
-    judicialTreatmentSummary: string
-    laterCases: Array<{ citation: string; caseName: string; status: string; date: string }>
-  }>
-  summary: { total: number; valid: number; overruled: number; warning: number }
-}
-```
-
----
-
-### `agents.debate`
-
-Run a three-agent adversarial moot court debate.
-
-**Input**
-```typescript
-{
-  problem: string        // Legal issue to debate
-  citations?: string[]   // Seed citations from legal_retrieve
-  rounds?: 1 | 2 | 3    // default 2
-}
-```
-
-**Output**
-```typescript
-{
-  jobId: string
-  transcript: Array<{ round: number; role: "applicant" | "respondent" | "judge"; argument: string; score?: number }>
-  scores: { applicant: number; respondent: number }
-  winner: "applicant" | "respondent"
-  judgment: string
-}
-```
-
----
-
-### `agents.queueHealth`
-
-Get real-time queue depth and job status across all 12 agent queues.
-
-**Input**: none
-
-**Output**
-```typescript
-{
-  queues: Record<string, {
-    waiting: number
-    active: number
-    completed: number
-    failed: number
-    delayed: number
-  }>
-  timestamp: string
-}
-```
-
----
-
-## REST Endpoints
-
-| Method | Path | Description |
-|--------|------|-------------|
-| `POST` | `/api/chat` | Matter-scoped RAG chat via FastAPI (see `ai-chat.md`) |
-| `GET` | `/v1/matters` | List matters |
-| `POST` | `/v1/matters` | Create a matter |
-| `GET` | `/v1/matters/:id/documents` | List matter documents |
-| `POST` | `/v1/matters/:id/documents` | Upload a matter document |
-| `POST` | `/v1/matters/:id/search` | Search matter documents |
-| `POST` | `/v1/matters/:id/rag/query` | Query matter RAG |
-| `GET` | `/health` | FastAPI health status |
-| `GET` | `/health` | System health |
-| `GET` | `/health/db` | Database connectivity |
-| `GET` | `/health/queue` | Queue job counts |
-| `GET` | `/health/ollama` | Ollama model availability |
-| `GET` | `/metrics` | Prometheus-style metrics |
-
----
-
-## Error codes
-
-| Code | Meaning |
-|------|---------|
-| `RULE_BLOCKED` | A safety rule blocked the request (e.g. overruled citation, missing retrieval step) |
-| `VALIDATION_FAILED` | Input schema validation failed |
-| `AGENT_NOT_FOUND` | Requested agent name not registered |
-| `QUEUE_FULL` | BullMQ queue at capacity — retry after delay |
-| `LLM_UNAVAILABLE` | Ollama not reachable at `OLLAMA_URL` |
+- The repo also contains older docs/examples using `/api/agents.*` or REST-style naming; the active frontend integration is the `/api/v1/*` proxy -> FastAPI `/v1/*` routes.
+- Some modules in `clients.ts` are intentionally marked unsupported (`clients`, `billing`, `analytics`, `automations`, `workflows`).
+- There is no SSE event stream endpoint documented/implemented in the FastAPI plugin (`/api/events/stream` is not present).
