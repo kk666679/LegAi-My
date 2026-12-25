@@ -83,7 +83,6 @@ async def test_research_all_citations_verified(monkeypatch):
 
 @pytest.mark.asyncio
 async def test_research_unknown_citation_removed_with_warning(monkeypatch):
-    from app.mcp.kb import citation_resolver
 
     def fake_eval(citations):
         out = []

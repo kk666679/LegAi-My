@@ -2,14 +2,14 @@ from __future__ import annotations
 
 import io
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from fastapi.testclient import TestClient
 
-from app.main import app
 from app.core.db import get_db
 from app.core.security import current_user
+from app.main import app
 
 
 class _FakeSession:
@@ -60,7 +60,7 @@ def _override_deps():
 
 
 def _doc_payload(matter_id: str | None = None, doc_id: str | None = None):
-    now = datetime.now(timezone.utc).isoformat()
+    now = datetime.now(UTC).isoformat()
     return {
         "id": doc_id or str(uuid.uuid4()),
         "matter_id": matter_id or str(uuid.uuid4()),
@@ -112,7 +112,7 @@ def test_get_matter_document(monkeypatch):
 
     matter_id = uuid.uuid4()
     doc_id = uuid.uuid4()
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
 
     class _Rec:
         id = doc_id
@@ -153,7 +153,7 @@ def test_upload_document(monkeypatch):
 
     matter_id = uuid.uuid4()
     doc_id = uuid.uuid4()
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
 
     class _Rec:
         id = doc_id
@@ -255,7 +255,7 @@ def test_global_documents_list_scoped(monkeypatch):
 
     matter_id = str(uuid.uuid4())
     doc_id = uuid.uuid4()
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
 
     class _Rec:
         id = doc_id

@@ -47,10 +47,10 @@ class OrganizationIntegration(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
 
-    credentials: Mapped[list["IntegrationCredential"]] = relationship(back_populates="integration", cascade="all, delete-orphan")
-    permissions: Mapped[list["IntegrationPermission"]] = relationship(back_populates="integration", cascade="all, delete-orphan")
-    accounts: Mapped[list["ExternalAccountMapping"]] = relationship(back_populates="integration", cascade="all, delete-orphan")
-    sync_jobs: Mapped[list["IntegrationSyncJob"]] = relationship(back_populates="integration", cascade="all, delete-orphan")
+    credentials: Mapped[list[IntegrationCredential]] = relationship(back_populates="integration", cascade="all, delete-orphan")
+    permissions: Mapped[list[IntegrationPermission]] = relationship(back_populates="integration", cascade="all, delete-orphan")
+    accounts: Mapped[list[ExternalAccountMapping]] = relationship(back_populates="integration", cascade="all, delete-orphan")
+    sync_jobs: Mapped[list[IntegrationSyncJob]] = relationship(back_populates="integration", cascade="all, delete-orphan")
 
     __table_args__ = (UniqueConstraint("organization_id", "provider", name="uq_org_integration_provider"),)
 
@@ -131,7 +131,7 @@ class IntegrationSyncJob(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
 
     integration: Mapped[OrganizationIntegration] = relationship(back_populates="sync_jobs")
-    logs: Mapped[list["IntegrationSyncLog"]] = relationship(back_populates="job", cascade="all, delete-orphan")
+    logs: Mapped[list[IntegrationSyncLog]] = relationship(back_populates="job", cascade="all, delete-orphan")
 
 
 class IntegrationSyncLog(Base):

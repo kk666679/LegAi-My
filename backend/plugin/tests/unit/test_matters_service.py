@@ -1,10 +1,10 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
-from types import SimpleNamespace
 import uuid
+from datetime import UTC, datetime
+from types import SimpleNamespace
 
-from app.services.matters import _serialize_matter, _normalize_status, _priority, _matter_number
+from app.services.matters import _normalize_status, _priority, _serialize_matter
 
 
 def test_normalize_status_aliases():
@@ -21,7 +21,7 @@ def test_priority_defaults():
 
 
 def test_serialize_matter_includes_ui_aliases():
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     matter = SimpleNamespace(
         id=uuid.uuid4(),
         client_id=None,

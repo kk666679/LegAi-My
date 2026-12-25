@@ -1,14 +1,14 @@
 from __future__ import annotations
 
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from fastapi.testclient import TestClient
 
-from app.main import app
 from app.core.db import get_db
 from app.core.security import current_user
+from app.main import app
 
 
 class _FakeSession:
@@ -29,7 +29,7 @@ def _override_deps():
 
 
 def _matter_payload():
-    now = datetime.now(timezone.utc).isoformat()
+    now = datetime.now(UTC).isoformat()
     return {
         "id": str(uuid.uuid4()),
         "client_id": None,
@@ -160,10 +160,10 @@ def test_timeline_and_alerts(monkeypatch):
     matter_id = str(uuid.uuid4())
 
     async def _timeline(*args, **kwargs):
-        return [{"id": "evt-1", "matter_id": matter_id, "event_type": "matter.created", "title": "Matter created", "description": None, "event_date": datetime.now(timezone.utc).isoformat(), "actor_id": "u1", "source": "audit", "metadata": {}}]
+        return [{"id": "evt-1", "matter_id": matter_id, "event_type": "matter.created", "title": "Matter created", "description": None, "event_date": datetime.now(UTC).isoformat(), "actor_id": "u1", "source": "audit", "metadata": {}}]
 
     async def _alerts(*args, **kwargs):
-        return [{"id": "a1", "matter_id": matter_id, "title": "Deadline approaching", "description": None, "severity": "medium", "status": "open", "created_at": datetime.now(timezone.utc).isoformat()}]
+        return [{"id": "a1", "matter_id": matter_id, "title": "Deadline approaching", "description": None, "severity": "medium", "status": "open", "created_at": datetime.now(UTC).isoformat()}]
 
     monkeypatch.setattr(MatterService, "timeline", _timeline)
     monkeypatch.setattr(MatterService, "alerts", _alerts)

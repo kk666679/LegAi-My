@@ -53,7 +53,7 @@ async def _run_sync_job(job_id: str) -> dict[str, Any]:
             async with sessionmaker() as session2:
                 job2 = (await session2.execute(select(IntegrationSyncJob).where(IntegrationSyncJob.id == job_id))).scalar_one_or_none()
                 integration2 = await session2.get(OrganizationIntegration, job.integration_id) if job else None
-                svc2 = IntegrationService(session2)
+                IntegrationService(session2)
                 if job2:
                     job2.status = "failed"
                     job2.finished_at = datetime.now(UTC)

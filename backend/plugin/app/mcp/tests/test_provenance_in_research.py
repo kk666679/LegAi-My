@@ -2,8 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from app.mcp.kb import citation_resolver
-from app.mcp.kb import load_source_snapshot_hashes
+from app.mcp.kb import citation_resolver, load_source_snapshot_hashes
 from app.mcp.services.research_service import ResearchService
 
 

@@ -6,7 +6,6 @@ from typing import Any
 from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.config import get_settings
 from app.integrations.base import IntegrationProvider
 from app.integrations.openai.client import OpenAIClient
 from app.integrations.openai.service import OpenAILegalService

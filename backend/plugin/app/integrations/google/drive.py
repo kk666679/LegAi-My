@@ -43,7 +43,7 @@ class GoogleDriveService:
             f"--{boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"
             f"{json.dumps(metadata)}\r\n"
             f"--{boundary}\r\nContent-Type: {mime_type}\r\n\r\n"
-        ).encode("utf-8") + content + f"\r\n--{boundary}--".encode("utf-8")
+        ).encode() + content + f"\r\n--{boundary}--".encode()
         resp = await self.client.request(
             "POST",
             f"{DRIVE_UPLOAD_BASE}/files",

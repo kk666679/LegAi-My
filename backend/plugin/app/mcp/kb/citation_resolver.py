@@ -5,13 +5,12 @@ from typing import Any
 
 from . import (
     load_source_snapshot_hashes,
-    load_unverified_records,
     unverified_records_by_id,
     verified_catalog_by_act_no,
     verified_catalog_by_id,
 )
 from .citation_gate import check_legal_citation
-from .schemas import LegalRecord
+from .schemas import LegalRecord, VerificationState
 
 _ACT_NO_RE = re.compile(r"\bact\s*(?:no\.?\s*)?(\d{1,4})\b", re.IGNORECASE)
 _ACT_ID_RE = re.compile(r"\blom-act-(\d{1,4})\b", re.IGNORECASE)
@@ -173,8 +172,15 @@ def evaluate_citation(*, citation: str, source_id: str | None = None, title: str
 
     rec_id = str(record.get("id") or "")
     # Catalog records may carry extra reconciliation fields; gate schema is strict.
+    # Legacy datasets may store statusVerification as "status_unverified" (not enum).
     allowed = set(LegalRecord.model_fields.keys())
     record_for_gate = {k: v for k, v in record.items() if k in allowed}
+    ver = record_for_gate.get("verification")
+    if isinstance(ver, dict):
+        sv = ver.get("statusVerification")
+        if sv not in {e.value for e in VerificationState}:
+            ver = {**ver, "statusVerification": VerificationState.unverified.value}
+            record_for_gate = {**record_for_gate, "verification": ver}
     gate = check_legal_citation(LegalRecord.model_validate(record_for_gate))
     unverified = unverified_records_by_id().get(rec_id)
     report_note = None

@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import uuid
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
@@ -230,7 +229,7 @@ async def google_gmail_profile(user: dict = Depends(current_user), session: Asyn
     from app.integrations.google.client import GoogleAPIClient
     from app.integrations.google.gmail import GmailService
 
-    p = _provider_or_400("google")
+    _provider_or_400("google")
     svc = IntegrationService(session)
     org = await svc.resolve_org(user)
     integration = await svc.get_integration_or_404(org_id=org.id, provider="google")
@@ -343,6 +342,7 @@ async def google_drive_file(file_id: str, user: dict = Depends(current_user), se
 @router.get("/google/drive/files/{file_id}/download")
 async def google_drive_download(file_id: str, user: dict = Depends(current_user), session: AsyncSession = Depends(get_db)):
     from fastapi.responses import Response
+
     from app.integrations.google.client import GoogleAPIClient
     from app.integrations.google.drive import GoogleDriveService
 
@@ -421,8 +421,8 @@ async def google_drive_permissions(file_id: str, user: dict = Depends(current_us
 
 @router.get("/google/calendar/calendars")
 async def google_calendars(user: dict = Depends(current_user), session: AsyncSession = Depends(get_db)):
-    from app.integrations.google.client import GoogleAPIClient
     from app.integrations.google.calendar import GoogleCalendarService
+    from app.integrations.google.client import GoogleAPIClient
 
     svc = IntegrationService(session)
     org = await svc.resolve_org(user)
@@ -432,8 +432,8 @@ async def google_calendars(user: dict = Depends(current_user), session: AsyncSes
 
 @router.get("/google/calendar/events")
 async def google_calendar_events(calendarId: str = "primary", timeMin: str | None = None, timeMax: str | None = None, q: str | None = None, maxResults: int = 25, pageToken: str | None = None, user: dict = Depends(current_user), session: AsyncSession = Depends(get_db)):
-    from app.integrations.google.client import GoogleAPIClient
     from app.integrations.google.calendar import GoogleCalendarService
+    from app.integrations.google.client import GoogleAPIClient
 
     svc = IntegrationService(session)
     org = await svc.resolve_org(user)
@@ -443,8 +443,8 @@ async def google_calendar_events(calendarId: str = "primary", timeMin: str | Non
 
 @router.post("/google/calendar/events")
 async def google_calendar_create_event(body: dict[str, Any], calendarId: str = "primary", user: dict = Depends(current_user), session: AsyncSession = Depends(get_db)):
-    from app.integrations.google.client import GoogleAPIClient
     from app.integrations.google.calendar import GoogleCalendarService
+    from app.integrations.google.client import GoogleAPIClient
 
     svc = IntegrationService(session)
     org = await svc.resolve_org(user)
@@ -458,8 +458,8 @@ async def google_calendar_create_event(body: dict[str, Any], calendarId: str = "
 
 @router.patch("/google/calendar/events/{event_id}")
 async def google_calendar_update_event(event_id: str, body: dict[str, Any], calendarId: str = "primary", user: dict = Depends(current_user), session: AsyncSession = Depends(get_db)):
-    from app.integrations.google.client import GoogleAPIClient
     from app.integrations.google.calendar import GoogleCalendarService
+    from app.integrations.google.client import GoogleAPIClient
 
     svc = IntegrationService(session)
     org = await svc.resolve_org(user)
@@ -472,8 +472,8 @@ async def google_calendar_update_event(event_id: str, body: dict[str, Any], cale
 
 @router.delete("/google/calendar/events/{event_id}")
 async def google_calendar_delete_event(event_id: str, calendarId: str = "primary", user: dict = Depends(current_user), session: AsyncSession = Depends(get_db)):
-    from app.integrations.google.client import GoogleAPIClient
     from app.integrations.google.calendar import GoogleCalendarService
+    from app.integrations.google.client import GoogleAPIClient
 
     svc = IntegrationService(session)
     org = await svc.resolve_org(user)
@@ -589,6 +589,7 @@ async def ms_onedrive_item(item_id: str, user: dict = Depends(current_user), ses
 @router.get("/microsoft/onedrive/items/{item_id}/download")
 async def ms_onedrive_download(item_id: str, user: dict = Depends(current_user), session: AsyncSession = Depends(get_db)):
     from fastapi.responses import Response
+
     from app.integrations.microsoft.client import MicrosoftGraphClient
     from app.integrations.microsoft.onedrive import OneDriveService
     svc = IntegrationService(session)
@@ -662,8 +663,8 @@ async def ms_onedrive_share(item_id: str, body: dict[str, Any] | None = None, us
 
 @router.get("/microsoft/calendar/calendars")
 async def ms_calendars(user: dict = Depends(current_user), session: AsyncSession = Depends(get_db)):
-    from app.integrations.microsoft.client import MicrosoftGraphClient
     from app.integrations.microsoft.calendar import MicrosoftCalendarService
+    from app.integrations.microsoft.client import MicrosoftGraphClient
     svc = IntegrationService(session)
     org = await svc.resolve_org(user)
     integration = await svc.get_integration_or_404(org_id=org.id, provider="microsoft")
@@ -672,8 +673,8 @@ async def ms_calendars(user: dict = Depends(current_user), session: AsyncSession
 
 @router.get("/microsoft/calendar/events")
 async def ms_calendar_events(top: int = 25, skip: int = 0, start: str | None = None, end: str | None = None, user: dict = Depends(current_user), session: AsyncSession = Depends(get_db)):
-    from app.integrations.microsoft.client import MicrosoftGraphClient
     from app.integrations.microsoft.calendar import MicrosoftCalendarService
+    from app.integrations.microsoft.client import MicrosoftGraphClient
     svc = IntegrationService(session)
     org = await svc.resolve_org(user)
     integration = await svc.get_integration_or_404(org_id=org.id, provider="microsoft")
@@ -682,8 +683,8 @@ async def ms_calendar_events(top: int = 25, skip: int = 0, start: str | None = N
 
 @router.post("/microsoft/calendar/events")
 async def ms_calendar_create(body: dict[str, Any], user: dict = Depends(current_user), session: AsyncSession = Depends(get_db)):
-    from app.integrations.microsoft.client import MicrosoftGraphClient
     from app.integrations.microsoft.calendar import MicrosoftCalendarService
+    from app.integrations.microsoft.client import MicrosoftGraphClient
     svc = IntegrationService(session)
     org = await svc.resolve_org(user)
     await svc.require_org_admin(org, user)
@@ -695,8 +696,8 @@ async def ms_calendar_create(body: dict[str, Any], user: dict = Depends(current_
 
 @router.patch("/microsoft/calendar/events/{event_id}")
 async def ms_calendar_update(event_id: str, body: dict[str, Any], user: dict = Depends(current_user), session: AsyncSession = Depends(get_db)):
-    from app.integrations.microsoft.client import MicrosoftGraphClient
     from app.integrations.microsoft.calendar import MicrosoftCalendarService
+    from app.integrations.microsoft.client import MicrosoftGraphClient
     svc = IntegrationService(session)
     org = await svc.resolve_org(user)
     await svc.require_org_admin(org, user)
@@ -708,8 +709,8 @@ async def ms_calendar_update(event_id: str, body: dict[str, Any], user: dict = D
 
 @router.delete("/microsoft/calendar/events/{event_id}")
 async def ms_calendar_delete(event_id: str, user: dict = Depends(current_user), session: AsyncSession = Depends(get_db)):
-    from app.integrations.microsoft.client import MicrosoftGraphClient
     from app.integrations.microsoft.calendar import MicrosoftCalendarService
+    from app.integrations.microsoft.client import MicrosoftGraphClient
     svc = IntegrationService(session)
     org = await svc.resolve_org(user)
     await svc.require_org_admin(org, user)

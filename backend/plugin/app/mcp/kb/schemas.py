@@ -1,13 +1,13 @@
 from __future__ import annotations
 
 from datetime import datetime
-from enum import Enum
+from enum import StrEnum
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
 
-class EffectiveStatus(str, Enum):
+class EffectiveStatus(StrEnum):
     in_force = "in_force"
     not_yet = "not_yet"
     partially_in_force = "partially_in_force"
@@ -15,7 +15,7 @@ class EffectiveStatus(str, Enum):
     status_unverified = "status_unverified"
 
 
-class VerificationState(str, Enum):
+class VerificationState(StrEnum):
     verified = "verified"
     metadata_only = "metadata_only"
     unverified = "unverified"
