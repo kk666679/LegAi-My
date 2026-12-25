@@ -1,3 +1,5 @@
+'use client'
+
 /**
  * Saved research collection.
  *
