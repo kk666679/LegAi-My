@@ -1,0 +1,89 @@
+{
+  "title": "Review queue",
+  "subtitle": "Human review for AI actions, approvals, and escalations",
+  "scopes": {
+    "overview": "Overview",
+    "inbox": "Inbox",
+    "assigned": "Assigned",
+    "team": "Team queue",
+    "escalations": "Escalations",
+    "history": "History",
+    "rules": "Routing rules",
+    "analytics": "Analytics"
+  },
+  "status": {
+    "pending": "Pending",
+    "inReview": "In review",
+    "escalated": "Escalated",
+    "changesRequested": "Changes requested",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "deferred": "Deferred",
+    "expired": "Expired",
+    "cancelled": "Cancelled"
+  },
+  "actions": {
+    "claim": "Claim",
+    "approve": "Approve",
+    "reject": "Reject",
+    "requestChanges": "Request changes",
+    "escalate": "Escalate",
+    "defer": "Defer",
+    "comment": "Comment",
+    "internalComment": "Internal only",
+    "submitFeedback": "Submit feedback"
+  },
+  "decisions": {
+    "title": "Decision",
+    "closed": "Closed",
+    "comments": "Comments",
+    "claimToDecide": "Claim this request to make a decision.",
+    "approvals": "Approvals"
+  },
+  "sla": {
+    "breached": "SLA breached",
+    "remaining": "{{time}} remaining"
+  },
+  "feedback": {
+    "title": "Provide feedback on the AI output",
+    "score": "Score",
+    "notes": "Notes",
+    "correctedOutput": "Corrected output (optional)",
+    "allowTraining": "Allow this feedback to be used for training"
+  },
+  "analytics": {
+    "totalInQueue": "Total in queue",
+    "approvedToday": "Approved today",
+    "rejectedToday": "Rejected today",
+    "avgDecision": "Avg decision"
+  },
+  "empty": {
+    "allCaughtUp": "You're all caught up",
+    "allCaughtUpDescription": "No pending review items in this queue."
+  },
+  "messages": {
+    "claimed": "You claimed this request",
+    "approved": "Approved",
+    "rejected": "Rejected"
+  },
+  "description": "การกำกับดูแลโดยมนุษย์ในวงรอบสำหรับการดำเนินการของเอเจนต์ AI อนุมัติ หยุดชั่วคราว หรือแทรกแซงในขั้นตอนใดก็ได้",
+  "viewAgents": "ดูเอเจนต์",
+  "newAgentRun": "เรียกใช้เอเจนต์ใหม่",
+  "activeRuns": "การทำงานที่ใช้งานอยู่",
+  "activeRunsDescription": "กำลังดำเนินการ",
+  "awaitingApproval": "รอการอนุมัติ",
+  "awaitingApprovalDescription": "ต้องการการตรวจสอบจากมนุษย์",
+  "completedToday": "เสร็จสิ้นวันนี้",
+  "completedTodayDescription": "เสร็จสมบูรณ์แล้ว",
+  "failedRuns": "ล้มเหลว",
+  "failedRunsDescription": "ต้องลองใหม่",
+  "statusRunning": "กำลังทำงาน",
+  "statusPaused": "หยุดชั่วคราว",
+  "statusAwaitingApproval": "รอการอนุมัติ",
+  "statusCompleted": "เสร็จสิ้น",
+  "statusFailed": "ล้มเหลว",
+  "progress": "ความคืบหน้า",
+  "pause": "หยุดชั่วคราว",
+  "retry": "ลองใหม่",
+  "details": "รายละเอียด"
+}

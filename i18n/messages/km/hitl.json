@@ -1,0 +1,89 @@
+{
+  "title": "Review queue",
+  "subtitle": "Human review for AI actions, approvals, and escalations",
+  "scopes": {
+    "overview": "Overview",
+    "inbox": "Inbox",
+    "assigned": "Assigned",
+    "team": "Team queue",
+    "escalations": "Escalations",
+    "history": "History",
+    "rules": "Routing rules",
+    "analytics": "Analytics"
+  },
+  "status": {
+    "pending": "Pending",
+    "inReview": "In review",
+    "escalated": "Escalated",
+    "changesRequested": "Changes requested",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "deferred": "Deferred",
+    "expired": "Expired",
+    "cancelled": "Cancelled"
+  },
+  "actions": {
+    "claim": "Claim",
+    "approve": "Approve",
+    "reject": "Reject",
+    "requestChanges": "Request changes",
+    "escalate": "Escalate",
+    "defer": "Defer",
+    "comment": "Comment",
+    "internalComment": "Internal only",
+    "submitFeedback": "Submit feedback"
+  },
+  "decisions": {
+    "title": "Decision",
+    "closed": "Closed",
+    "comments": "Comments",
+    "claimToDecide": "Claim this request to make a decision.",
+    "approvals": "Approvals"
+  },
+  "sla": {
+    "breached": "SLA breached",
+    "remaining": "{{time}} remaining"
+  },
+  "feedback": {
+    "title": "Provide feedback on the AI output",
+    "score": "Score",
+    "notes": "Notes",
+    "correctedOutput": "Corrected output (optional)",
+    "allowTraining": "Allow this feedback to be used for training"
+  },
+  "analytics": {
+    "totalInQueue": "Total in queue",
+    "approvedToday": "Approved today",
+    "rejectedToday": "Rejected today",
+    "avgDecision": "Avg decision"
+  },
+  "empty": {
+    "allCaughtUp": "You're all caught up",
+    "allCaughtUpDescription": "No pending review items in this queue."
+  },
+  "messages": {
+    "claimed": "You claimed this request",
+    "approved": "Approved",
+    "rejected": "Rejected"
+  },
+  "description": "ការត្រួតពិនិត្យដោយមនុស្សក្នុងរង្វិលសម្រាប់ដំណើរការភ្នាក់ងារ AI។ អនុម័ត ផ្អាក ឬអន្តរាគមន៍នៅជំហានណាមួយ។",
+  "viewAgents": "មើលភ្នាក់ងារ",
+  "newAgentRun": "ដំណើរការភ្នាក់ងារថ្មី",
+  "activeRuns": "ដំណើរការសកម្ម",
+  "activeRunsDescription": "កំពុងអនុវត្ត",
+  "awaitingApproval": "រង់ចាំការអនុម័ត",
+  "awaitingApprovalDescription": "ត្រូវការការពិនិត្យដោយមនុស្ស",
+  "completedToday": "បានបញ្ចប់ថ្ងៃនេះ",
+  "completedTodayDescription": "បានបញ្ចប់ដោយជោគជ័យ",
+  "failedRuns": "បរាជ័យ",
+  "failedRunsDescription": "ត្រូវការព្យាយាមម្តងទៀត",
+  "statusRunning": "កំពុងដំណើរការ",
+  "statusPaused": "បានផ្អាក",
+  "statusAwaitingApproval": "រង់ចាំការអនុម័ត",
+  "statusCompleted": "បានបញ្ចប់",
+  "statusFailed": "បរាជ័យ",
+  "progress": "វឌ្ឍនភាព",
+  "pause": "ផ្អាក",
+  "retry": "ព្យាយាមម្តងទៀត",
+  "details": "ព័ត៌មានលម្អិត"
+}

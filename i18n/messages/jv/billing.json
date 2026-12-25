@@ -1,0 +1,12 @@
+{
+  "title": "Billing",
+  "subtitle": "Plans, usage, and invoices.",
+  "currentPlan": "Current plan",
+  "usage": "Usage",
+  "invoices": "Invoices",
+  "upgrade": "Upgrade",
+  "manage": "Manage plan",
+  "credits": "Credits",
+  "used": "Used",
+  "remaining": "Remaining"
+}

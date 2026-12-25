@@ -1,0 +1,23 @@
+{
+  "title": "Clients",
+  "subtitle": "Manage client records and relationships.",
+  "newClient": "New client",
+  "searchPlaceholder": "Search clients…",
+  "empty": {
+    "title": "No clients yet",
+    "description": "Add your first client to get started."
+  },
+  "fields": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "company": "Company",
+    "type": "Type",
+    "status": "Status"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "archived": "Archived"
+  }
+}

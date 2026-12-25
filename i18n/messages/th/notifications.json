@@ -1,0 +1,21 @@
+{
+  "title": "Notifications",
+  "subtitle": "Stay on top of approvals, deadlines, and AI activity.",
+  "empty": "No notifications",
+  "markAllRead": "Mark all read",
+  "markRead": "Mark read",
+  "filters": {
+    "all": "All",
+    "unread": "Unread",
+    "approvals": "Approvals",
+    "deadlines": "Deadlines",
+    "system": "System"
+  },
+  "kinds": {
+    "approval": "Approval",
+    "deadline": "Deadline",
+    "system": "System",
+    "mention": "Mention",
+    "document": "Document"
+  }
+}

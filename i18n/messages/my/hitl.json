@@ -1,0 +1,89 @@
+{
+  "title": "Review queue",
+  "subtitle": "Human review for AI actions, approvals, and escalations",
+  "scopes": {
+    "overview": "Overview",
+    "inbox": "Inbox",
+    "assigned": "Assigned",
+    "team": "Team queue",
+    "escalations": "Escalations",
+    "history": "History",
+    "rules": "Routing rules",
+    "analytics": "Analytics"
+  },
+  "status": {
+    "pending": "Pending",
+    "inReview": "In review",
+    "escalated": "Escalated",
+    "changesRequested": "Changes requested",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "deferred": "Deferred",
+    "expired": "Expired",
+    "cancelled": "Cancelled"
+  },
+  "actions": {
+    "claim": "Claim",
+    "approve": "Approve",
+    "reject": "Reject",
+    "requestChanges": "Request changes",
+    "escalate": "Escalate",
+    "defer": "Defer",
+    "comment": "Comment",
+    "internalComment": "Internal only",
+    "submitFeedback": "Submit feedback"
+  },
+  "decisions": {
+    "title": "Decision",
+    "closed": "Closed",
+    "comments": "Comments",
+    "claimToDecide": "Claim this request to make a decision.",
+    "approvals": "Approvals"
+  },
+  "sla": {
+    "breached": "SLA breached",
+    "remaining": "{{time}} remaining"
+  },
+  "feedback": {
+    "title": "Provide feedback on the AI output",
+    "score": "Score",
+    "notes": "Notes",
+    "correctedOutput": "Corrected output (optional)",
+    "allowTraining": "Allow this feedback to be used for training"
+  },
+  "analytics": {
+    "totalInQueue": "Total in queue",
+    "approvedToday": "Approved today",
+    "rejectedToday": "Rejected today",
+    "avgDecision": "Avg decision"
+  },
+  "empty": {
+    "allCaughtUp": "You're all caught up",
+    "allCaughtUpDescription": "No pending review items in this queue."
+  },
+  "messages": {
+    "claimed": "You claimed this request",
+    "approved": "Approved",
+    "rejected": "Rejected"
+  },
+  "description": "AI ကိုယ်စားလှယ်များ လည်ပတ်မှုအတွက် လူသား-အလယ်အဝိုင်း ကြီးကြပ်မှု။ မည်သည့်အဆင့်တွင်မဆို အတည်ပြုပါ၊ ခေတ္တရပ်ပါ သို့မဟုတ် ဝင်ရောက်ဆောင်ရွက်ပါ။",
+  "viewAgents": "ကိုယ်စားလှယ်များ ကြည့်ရန်",
+  "newAgentRun": "ကိုယ်စားလှယ် အသစ်လည်ပတ်ရန်",
+  "activeRuns": "လက်ရှိလည်ပတ်မှုများ",
+  "activeRunsDescription": "လုပ်ဆောင်နေသည်",
+  "awaitingApproval": "အတည်ပြုချက် စောင့်ဆိုင်းနေသည်",
+  "awaitingApprovalDescription": "လူသားစစ်ဆေးမှု လိုအပ်သည်",
+  "completedToday": "ယနေ့ ပြီးစီးသည်",
+  "completedTodayDescription": "အောင်မြင်စွာ ပြီးစီးသည်",
+  "failedRuns": "မအောင်မြင်မှုများ",
+  "failedRunsDescription": "ထပ်ကြိုးစားရန် လိုအပ်သည်",
+  "statusRunning": "လည်ပတ်နေသည်",
+  "statusPaused": "ခေတ္တရပ်ထားသည်",
+  "statusAwaitingApproval": "အတည်ပြုချက် စောင့်ဆိုင်းနေသည်",
+  "statusCompleted": "ပြီးစီးသည်",
+  "statusFailed": "မအောင်မြင်ပါ",
+  "progress": "တိုးတက်မှု",
+  "pause": "ခေတ္တရပ်",
+  "retry": "ထပ်ကြိုးစားရန်",
+  "details": "အသေးစိတ်"
+}
