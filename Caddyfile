@@ -1,0 +1,18 @@
+# Caddy reverse proxy — single origin for web + API.
+# Frontend and backend are served from the same host, so the browser
+# calls the REST API at /api (same-origin, no CORS, no public backend DNS).
+#
+# For production TLS, replace `:80` with your domain and Caddy will
+# auto-provision Let's Encrypt certificates.
+
+:80 {
+	handle /health* {
+		reverse_proxy backend:8000
+	}
+	handle /metrics {
+		reverse_proxy backend:8000
+	}
+
+	# Everything else → Next.js frontend
+	reverse_proxy frontend:3000
+}

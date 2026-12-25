@@ -1,0 +1,3 @@
+[submodule "backend/nemotron-3-super"]
+	path = backend/nemotron-3-super
+	url = https://huggingface.co/KurniaKadir/nemotron-3-super

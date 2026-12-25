@@ -1,0 +1,14 @@
+node_modules
+.autoclaw
+.openclaw
+.kilo
+.clinerules
+.vercel
+.env.local
+.env 
+.next
+cache/*
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
