@@ -1,393 +1,365 @@
 # LAWMATE ⚖️🤖
 
-![Version](https://img.shields.io/badge/version-1.0.9-blue?style=flat)
+![Version](https://img.shields.io/badge/version-1.2.2-blue?style=flat)
 ![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat&logo=next.js)
-![Node](https://img.shields.io/badge/Node-%3E=24-green?style=flat&logo=node.js)
+![Node](https://img.shields.io/badge/Node-%3E%3D24-green?style=flat&logo=node.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-7-blue?style=flat&logo=typescript)
 ![Prisma](https://img.shields.io/badge/Prisma-7-2D3748?style=flat&logo=prisma)
 ![License](https://img.shields.io/badge/License-MIT-yellow?style=flat)
 
 **The Legal AI Operating Platform for your legal team.**
 
-Combines pgVector RAG, a 12-worker BullMQ agent swarm, REST, Ollama, and Next.js 16 into a single production-ready platform covering matter management, contract intelligence, legal research, HITL agent control, AI governance, and executive analytics.
+LAW MATE is a Malaysian legal-tech platform that combines a Next.js workspace, a FastAPI backend plugin, PostgreSQL + pgVector, Redis/BullMQ workers, and OpenClaw agent skills. It is designed for evidence-grounded legal research, drafting, review, HITL-governed agent actions, and auditable operations.
 
----
+> AI augments lawyers — it does not replace professional judgment.
+
+## Current Implementation Snapshot
+
+- **Frontend:** Next.js 16 App Router (`app/`) with landing page and LAW MATE workspace routes under `app/legai/`.
+- **API bridge:** Next.js route `app/api/v1/[...path]/route.ts` proxies `/api/v1/*` requests to the FastAPI backend (`BACKEND_URL`, default `http://localhost:8000`).
+- **Backend plugin:** FastAPI app in `backend/plugin/app/main.py` exposing `/health*`, `/metrics`, and `/v1/*` endpoints (auth, documents, matters, approvals, search, RAG, agent runs, drafting/debate/contracts/provider utilities) and mounting MCP at `/mcp`.
+- **Data model:** Prisma schema (`prisma/schema.prisma`) defines 43 models and 5 enums for auth/multi-tenancy, legal operations, drafting workspace, HITL/approvals, governance, billing, and BYOK/provider config.
+- **Workers:** 13 BullMQ worker processes in `workers/` for retrieval, analysis, drafting, validation, audit, orchestration, privacy, debate, monitoring, indexing, testing, sandbox, and AI developer tasks.
+- **Agent config:** OpenClaw commands/skills/workflows/config live under `.openclaw/`.
+- **Local infra:** `docker-compose.yml` provides PostgreSQL (pgVector) and Redis; `docker-compose.prod.yml` adds frontend, backend, and Caddy.
 
 ## Architecture
 
-```
-┌─────────────────────────────────────────────────────────┐
-│  Next.js 16 Frontend  (port 3000)                       │
-│  /legai/*  ·  /dashboard/*  ·  REST React Query       │
-└────────────────────┬────────────────────────────────────┘
-                     │ REST over HTTP
-┌────────────────────▼────────────────────────────────────┐
-│  FastAPI Backend  (port 8000)                    │
-│  12 routers  ·  RBAC  ·  Session auth  ·  Provenance   │
-└──────┬──────────────────────────┬───────────────────────┘
-       │ BullMQ jobs              │ Prisma ORM
-┌──────▼──────────┐   ┌───────────▼──────────────────────┐
-│  Redis (BullMQ) │   │  PostgreSQL + pgVector            │
-│  11 queues      │   │  17 models  ·  vector(1536)       │
-└──────┬──────────┘   └──────────────────────────────────┘
-       │
-┌──────▼──────────────────────────────────────────────────┐
-│  12 BullMQ Workers                                      │
-│  retrieval · analysis · drafting · validation · audit   │
-│  orchestrator · privacy · debate · monitoring           │
-│  indexing · testing · ai-developer                      │
-└──────────────────────┬──────────────────────────────────┘
-                       │
-              ┌────────▼────────┐
-              │  Ollama (11434) │
-              │  llama3.1       │
-              │  mxbai-embed    │
-              └─────────────────┘
+```mermaid
+flowchart TB
+    User[Legal User / Operator]
+
+    subgraph FE["Frontend (Next.js 16, :3000)"]
+        Landing["app/page.tsx<br/>Landing"]
+        Legai["app/legai/*<br/>Workspace UI"]
+        I18N["app/api/i18n/messages<br/>Locale messages"]
+        Proxy["app/api/v1/[...path]<br/>Backend proxy"]
+    end
+
+    subgraph BE["Backend Plugin (FastAPI, :8000)"]
+        Health["/health, /metrics"]
+        V1["/v1/* REST endpoints"]
+        MCP["/mcp FastMCP mount"]
+        Services["Services: documents, RAG, retrieval,<br/>agents, approvals, audit, matters"]
+    end
+
+    subgraph Data["Data & Queue"]
+        PG[("PostgreSQL + pgVector")]
+        Redis[("Redis / BullMQ")]
+    end
+
+    subgraph Workers["Worker Processes (workers/*.js)"]
+        W1["retrieval"]
+        W2["analysis"]
+        W3["drafting"]
+        W4["validation"]
+        W5["audit"]
+        W6["orchestrator"]
+        W7["privacy"]
+        W8["debate"]
+        W9["monitoring"]
+        W10["indexing"]
+        W11["testing"]
+        W12["sandbox"]
+        W13["ai-developer"]
+    end
+
+    subgraph LLM["Model / Tooling"]
+        Ollama["Ollama (local models)"]
+        OpenClaw[".openclaw skills/commands/workflows"]
+    end
+
+    User --> Landing
+    User --> Legai
+    Legai --> I18N
+    Legai --> Proxy
+    Proxy --> V1
+    User -. direct API / ops .-> Health
+    V1 --> Services
+    Services --> PG
+    Services --> Redis
+    MCP --> Services
+    Redis --> Workers
+    Workers --> PG
+    Workers --> Ollama
+    W6 -. coordinates .-> Redis
+    OpenClaw -. agent/tool definitions .-> Services
 ```
 
----
+## Request & Data Flow
 
-## Quick Start
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as User Browser
+    participant N as Next.js App
+    participant P as /api/v1 proxy
+    participant F as FastAPI /v1
+    participant DB as PostgreSQL + pgVector
+    participant Q as Redis/BullMQ
+    participant W as Worker
+    participant O as Ollama/LLM
+
+    U->>N: Open /legai workspace
+    N->>P: Fetch /api/v1/*
+    P->>F: Forward request (relay auth/client IP)
+    alt Synchronous API path
+        F->>DB: Read/write matter/document/auth data
+        DB-->>F: Result
+        F-->>P: JSON response
+        P-->>N: Response
+        N-->>U: Render UI
+    else Async agent path
+        F->>Q: Enqueue job (trace/user/matter context)
+        Q-->>F: Job accepted / run id
+        F-->>P: Accepted response
+        P-->>N: Status
+        W->>Q: Consume job
+        W->>DB: Load context / vectors / records
+        W->>O: Embed or generate (when configured)
+        O-->>W: Model output
+        W->>DB: Persist output + audit/provenance
+        N->>P: Poll status/result
+        P->>F: Fetch run/document/approval status
+        F->>DB: Read latest state
+        F-->>N: Updated state
+    end
+```
+
+## Agent Workflow (Orchestration + HITL)
+
+```mermaid
+flowchart TD
+    A[User request / workflow trigger] --> B[Orchestrator queue]
+    B --> C[Retrieval fan-out]
+    C --> C1[Federal / court-filtered retrieval]
+    C --> C2[Appeal / court-filtered retrieval]
+    C --> C3[High court / court-filtered retrieval]
+    C --> C4[Malay/broad retrieval]
+    C1 --> D[Analysis / IRAC reasoning]
+    C2 --> D
+    C3 --> D
+    C4 --> D
+    D --> E{Draft needed?}
+    E -->|Yes| F[Drafting worker]
+    E -->|No| G[Validation worker]
+    F --> G[Validation / citation checks]
+    G --> H{HITL level requires approval?}
+    H -->|L0-L1 auto| I[Return result + audit trail]
+    H -->|L2-L5 gated| J[Approval queue / human review]
+    J -->|Approved| K[Execute or release output]
+    J -->|Rejected| L[Record rejection + audit]
+    K --> I
+    L --> I
+```
+
+## Repository Structure
+
+```mermaid
+flowchart LR
+    Root["LegAi-My-main/"]
+
+    Root --> App["app/<br/>Next.js routes, layouts, API proxy, i18n"]
+    Root --> Components["components/<br/>UI and feature components"]
+    Root --> Lib["lib/<br/>navigation, permissions, backend proxy, utils"]
+    Root --> Workers["workers/<br/>BullMQ worker processes"]
+    Root --> Prisma["prisma/<br/>schema.prisma"]
+    Root --> Backend["backend/plugin/<br/>FastAPI app, services, schemas, tests"]
+    Root --> OpenClaw[".openclaw/<br/>agent config, commands, skills, workflows"]
+    Root --> Docs["docs/<br/>deployment, wiring, infra, AI, workers"]
+    Root --> Tests["tests/<br/>AutoClaw/unit-style test scripts"]
+    Root --> Scripts["scripts/<br/>LOM sync/health utilities"]
+    Root --> Infra["docker-compose*.yml, Dockerfiles, Caddyfile"]
+
+    App --> Legai["app/legai/(public|auth|dashboard)"]
+    App --> Api["app/api/v1/[...path]/route.ts"]
+    Backend --> Main["app/main.py / v1 endpoints / MCP mount"]
+```
+
+## Frontend Routes (Current)
+
+| Route | Purpose |
+|---|---|
+| `/` | Public landing page |
+| `/legai` | Dashboard/workspace entry |
+| `/legai/assistant` | AI command center / assistant workspace |
+| `/legai/matters` | Matters and case views |
+| `/legai/contracts` | Contract review workspace |
+| `/legai/documents` | Document management views |
+| `/legai/research` | Research workspace routes |
+| `/legai/agents` | Agent registry/history/live views (routed) |
+| `/legai/debate` | Debate simulation |
+| `/legai/hitl` | HITL/approvals workspace |
+| `/legai/automations` | Automation views |
+| `/legai/settings` | Settings and administration views |
+
+The dashboard navigation is defined in `lib/navigation.ts` and includes additional nested routes (some are served by existing pages and/or catch-all routing under the dashboard segment).
+
+## Backend API Surface (Current)
+
+The FastAPI plugin (`backend/plugin/app/main.py`) currently includes endpoints for:
+
+- Health/ops: `/health`, `/health/providers`, `/health/tokenizers`, `/metrics`
+- Auth: `/v1/auth/signup`, `/v1/auth/register`, `/v1/auth/login`, `/v1/auth/me`, user role endpoints
+- Documents: matter document upload/list/get/delete/status, global document list/stats
+- Search/RAG: `/v1/matters/{matter_id}/search`, `/v1/matters/{matter_id}/rag/query`
+- Agent runs: `/v1/matters/{matter_id}/agents/{agent_type}/run`, `/v1/agent-runs/{run_id}`
+- HITL/approvals: approval list/stats/get/approve/reject
+- Audit: `/v1/matters/{matter_id}/audit`
+- Drafting/debate/contracts/provider helper endpoints used by workspace modules
+- MCP mount: `/mcp`
+
+## Workers (Current)
+
+| Worker file | Queue / purpose |
+|---|---|
+| `workers/legal-retrieval.js` | `legal-retrieval` — pgVector/Ollama hybrid retrieval |
+| `workers/legal-analysis.js` | `legal-analysis` — analysis/IRAC-style processing |
+| `workers/legal-drafting.js` | `legal-drafting` — draft generation |
+| `workers/legal-validation.js` | `legal-validation` — citation/validation checks |
+| `workers/legal-audit.js` | `legal-audit` — audit logging tasks |
+| `workers/legal-orchestrator.js` | `legal-orchestrator` — workflow fan-out/coordination |
+| `workers/legal-privacy.js` | `legal-privacy` — privacy/PII handling tasks |
+| `workers/legal-debate.js` | `legal-debate` — debate simulation jobs |
+| `workers/legal-monitoring.js` | `legal-monitoring` — monitoring/alerts tasks |
+| `workers/legal-indexing.js` | `legal-indexing` — ingestion/chunking/embedding/indexing |
+| `workers/legal-testing.js` | `legal-testing` — evaluation/testing jobs |
+| `workers/legal-sandbox.js` | `legal-sandbox` — isolated sandbox execution |
+| `workers/ai-developer.js` | `ai-developer` — development utility worker |
+
+## Quick Start (Local)
+
+### Prerequisites
+
+- Node.js `>=24`
+- npm
+- Docker (PostgreSQL + Redis)
+- Ollama (for local model features)
+- Python 3.14+ (for `backend/plugin` local development, optional if using Docker only)
+
+### Setup
 
 ```bash
-# 1. Install
+# 1. Install dependencies
 npm install
 
-# 2. Configure
+# 2. Configure environment
 cp .env.example .env
-# Set DATABASE_URL, REDIS_URL, OLLAMA_URL
+# Set at minimum: DATABASE_URL, REDIS_URL/REDIS_HOST+REDIS_PORT,
+# SESSION_SECRET, HMAC_SECRET, ENCRYPTION_KEY
 
-# 3. Start infrastructure
-docker compose up -d        # PostgreSQL+pgVector, Redis, Ollama
+# 3. Start local infrastructure
+docker compose up -d
 
-# 4. Sync database
-npx prisma db push
+# 4. Generate Prisma client and sync schema
+npm run db:generate
+npm run db:push
 
-# 5. Pull Ollama models
+# 5. (Optional) Pull local models
 ollama pull llama3.1
 ollama pull mxbai-embed-large
 
-# 6. Seed legal documents (optional)
-node scripts/seed_legal_documents.mjs
-
-# 7. Start everything
+# 6. Start Next.js app
 npm run dev
 ```
 
-`npm run dev` starts: Redis, all 11 workers, the FastAPI backend, and Next.js concurrently.
-
----
-
-## Service URLs
-
-| Service | URL |
-|---|---|
-| Frontend | http://localhost:3000 |
-| Backend REST | http://localhost:8000/api |
-| Health | http://localhost:8000/health |
-| Queue health | http://localhost:8000/health/queue |
-| Ollama health | http://localhost:8000/health/ollama |
-| Prometheus metrics | http://localhost:8000/metrics |
-| Audit logs | http://localhost:8000/audit |
-| OpenClaw gateway | http://localhost:3002 |
-| Prisma Studio | `npm run db:studio` |
-
----
-
-## Frontend Pages
-
-All pages live under `/legai/` with a collapsible sidebar nav.
-
-| Route | Description |
-|---|---|
-| `/` | Landing page — platform overview |
-| `/dashboard` | Agent swarm status, recent activity, quick actions |
-| `/legai` | IRAC legal chat (Issue / Law / Analysis / Conclusion) |
-| `/legai/agent` | AI Copilot — 6 specialized agents with evidence panel |
-| `/legai/matters` | Matter registry — risk scores, deadlines, HITL actions |
-| `/legai/clients` | Client registry with conflict-check status |
-| `/legai/contracts` | Contract analyzer — risk heatmap, IRAC, redline chat |
-| `/legai/draft` | Document drafting — Writ, Affidavit, Submission, etc. |
-| `/legai/research` | Evidence-first legal research with citation verification |
-| `/legai/debate` | Multi-agent argument simulation |
-| `/legai/hitl` | Agent Control Center — L0–L5 HITL authorization |
-| `/legai/governance` | AI Governance — model registry, data classes, kill switch |
-| `/legai/risk` | Proactive alerts and evidence-grounded risk scores |
-| `/legai/monitor` | Legal change monitoring and alert subscriptions |
-| `/legai/audit` | Immutable audit trail viewer |
-| `/legai/compliance` | Regulatory framework mapping |
-| `/legai/analytics` | Executive dashboard — AI ROI, team utilization |
-| `/legai/billing` | Billing intelligence and time entry suggestions |
-| `/legai/search` | Universal search across all entity types |
-| `/legai/insights` | Legal timeline and developments |
-| `/dashboard/query` | Direct agent query interface |
-| `/dashboard/debate` | Debate setup and transcript viewer |
-
----
-
-## AI Agent Swarm (12 Workers)
-
-Workers run as independent Node.js processes connected to Redis via BullMQ.
-
-| Worker | Queue | Responsibility |
-|---|---|---|
-| `legal-retrieval` | `legal-retrieval` | pgVector semantic search, hybrid retrieval, citation-aware ranking |
-| `legal-analysis` | `legal-analysis` | IRAC reasoning, LLM cascade, confidence scoring |
-| `legal-drafting` | `legal-drafting` | Document generation — Writ, Affidavit, Submission, etc. |
-| `legal-validation` | `legal-validation` | Citation verification, hallucination detection |
-| `legal-audit` | `legal-audit` | Hash-chain audit logs, legal hold, PDPA forget-user |
-| `legal-orchestrator` | `legal-orchestrator` | Workflow DAG — parallel fan-out retrieval → analysis → drafting |
-| `legal-privacy` | `legal-privacy` | PII redaction, consent management, data minimisation |
-| `legal-debate` | `legal-debate` | Multi-agent argument simulation with adjudication |
-| `legal-monitoring` | `legal-monitoring` | Regulatory change detection, trend analysis, alert dispatch |
-| `legal-indexing` | `legal-indexing` | Document ingestion, embedding generation, index management |
-| `legal-testing` | `legal-testing` | Gold eval dataset, adversarial test vectors, benchmarks |
-| `ai-developer` | — | Development utility worker |
-
-### Orchestrator workflow (fan-out)
-
-```
-Query
-  └─ Retrieval fan-out (5 parallel: FEDERAL, APPEAL, HIGH, Malay, broad)
-       └─ Analysis (IRAC + LLM cascade)
-            ├─ Drafting (if docType provided)
-            └─ Validation (citation check)
-```
-
----
-
-## HITL Authorization Levels
-
-Every agent action is classified before execution. Levels 2+ require explicit human approval via the Agent Control Center (`/legai/hitl`).
-
-| Level | Name | Behaviour |
-|---|---|---|
-| 0 | Read | AI retrieves and analyses — auto-approved |
-| 1 | Recommend | AI recommends — auto-approved, no execution |
-| 2 | Draft | AI creates draft — human must review and approve |
-| 3 | Execute + Approval | AI prepares action — explicit human authorization required |
-| 4 | Controlled Auto | Pre-approved low-risk workflow — executes automatically |
-| 5 | Prohibited | Never autonomous — blocked at registration |
-
-Every action records: **Who → What → Why → Data Used → AI Model → Tools → Result → Approval → Timestamp**
-
----
-
-## Database Schema
-
-17 Prisma models across 3 layers:
-
-**Auth & Multi-tenancy**
-- `Organisation` — org with plan (free / pro / enterprise)
-- `User` — roles: admin, lawyer, paralegal, viewer
-- `Session` — token-based sessions with TTL
-- `UserConsent` — LLM consent, data region, draft permissions
-
-**Legal Operations**
-- `Client` — individual / corporate / government, conflict-check flag
-- `Matter` — full matter lifecycle with risk score, deadline, timeline
-- `Contract` — full CLM with playbook deviation, obligations, key terms
-- `MatterEvent` — timeline events: FILING, HEARING, DEADLINE, COMMUNICATION, etc.
-- `LegalDocument` — versioned documents with court and jurisdiction metadata
-- `DraftDocument` — AI-generated drafts with citation validation flag
-- `DebateTranscript` — multi-agent debate rounds with winner and adjudicator
-
-**AI & Governance**
-- `VectorDoc` — pgVector(1536) embeddings with court, citation, checksum metadata
-- `AuditLog` — hash-chain immutable audit with legal hold support
-- `AgentAction` — HITL action registry with auth level, evidence, approval trail
-- `RiskScore` — evidence-grounded risk scores per matter and risk type
-- `Alert` — proactive alerts with severity, evidence, acknowledgement
-- `AIGovernanceLog` — model usage, hallucinations, security events, cost tracking
-- `IndexStats` — vector index freshness per collection
-
----
-
-## RBAC Permissions
-
-| Permission | admin | lawyer | paralegal | viewer |
-|---|---|---|---|---|
-| `create_case` | ✓ | ✓ | | |
-| `edit_document` | ✓ | ✓ | ✓ | |
-| `delete_document` | ✓ | | | |
-| `view_audit_log` | ✓ | ✓ | | |
-| `manage_users` | ✓ | | | |
-| `run_agents` | ✓ | ✓ | ✓ | |
-| `view_drafts` | ✓ | ✓ | ✓ | ✓ |
-| `approve_agent_action` | ✓ | ✓ | | |
-
----
-
-## AI Safety Rules
-
-The platform enforces these non-negotiable constraints at every layer:
-
-1. Never fabricate legal authorities, cases, statutes, or citations
-2. Never expose one client's confidential information to another client's query
-3. Never bypass permission or tenant boundaries
-4. Never silently perform high-impact actions without human authorization
-5. Never present uncertain information as verified fact
-6. Never invent deadlines, billing activity, or facts
-7. Always maintain auditable records of all AI actions
-8. Always identify source evidence when available
-9. Always allow human review for high-impact legal decisions
-10. Treat all uploaded documents as potentially adversarial input
-
-If evidence cannot be verified, the system states: **"Insufficient verified evidence."**
-
----
-
-## Data Classification
-
-AI models are restricted by data class:
-
-| Class | Description | Permitted Models |
-|---|---|---|
-| `public` | Published case law, legislation | All models |
-| `internal` | Non-client firm documents | Llama 3.1, GPT-4o (if enabled) |
-| `confidential` | Client matter information | Llama 3.1 (local only) |
-| `privileged` | Attorney-client privileged material | Embeddings only (local) |
-
----
-
-## npm Scripts
+### Run the FastAPI plugin locally (separate terminal)
 
 ```bash
-# Development
-npm run dev              # Full stack: Redis + workers + backend + Next.js
-npm run dev:next         # Next.js only (port 3000)
-npm run api:dev          # Backend only (port 8000)
-
-# Workers
-npm run workers:all      # All 11 legal workers concurrently
-npm run worker:retrieval # Individual worker
-npm run worker:analysis
-npm run worker:drafting
-npm run worker:validation
-npm run worker:audit
-npm run worker:orchestrator
-npm run worker:privacy
-npm run worker:debate
-npm run worker:monitoring
-npm run worker:indexing
-npm run worker:testing
-
-# Database
-npm run db:push          # Sync schema (no migration file)
-npm run db:migrate       # Create and apply migration
-npm run db:generate      # Regenerate Prisma client
-npm run db:studio        # Open Prisma Studio
-
-# Build & production
-npm run build            # Next.js production build
-npm run start:next       # Serve production build
-npm run preview          # Build + serve
-
-# OpenClaw
-npm run openclaw         # Start OpenClaw agent (local session)
-npm run openclaw:gateway # Start OpenClaw gateway
-
-# Quality
-npm run lint             # ESLint (zero warnings)
-npm run type-check       # TypeScript check (no emit)
-
-# Evaluation
-npm run test:gold        # Run gold eval dataset against live system
+cd backend/plugin
+python -m venv .venv
+# Windows PowerShell:
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
----
+### Run workers (separate terminal(s))
+
+Workers are Node.js processes and expect Redis/Postgres/Ollama env vars as applicable.
+
+```bash
+node workers/legal-orchestrator.js
+node workers/legal-retrieval.js
+node workers/legal-analysis.js
+# ...run other workers as needed
+```
+
+## Docker / Production Compose
+
+- `docker-compose.yml`: local PostgreSQL (`pgvector/pgvector:pg16`) + Redis.
+- `docker-compose.prod.yml`: production-style stack with `postgres`, `redis`, `backend`, `frontend`, and `caddy`.
+- `Caddyfile`: routes `/health*` and `/metrics` to backend and all other traffic to frontend.
+
+```bash
+docker compose -f docker-compose.prod.yml --env-file .env up -d --build
+```
 
 ## Environment Variables
 
+See [.env.example](./.env.example) for the full list. Key values:
+
 ```bash
-# Database
-DATABASE_URL=postgresql://user:pass@localhost:5432/legai
+# Core
+DATABASE_URL=postgresql://...
+REDIS_URL=redis://...
+BACKEND_URL=http://localhost:8000
 
-# Redis
-REDIS_HOST=localhost
-REDIS_PORT=6379
+# Security (32+ random chars; production should fail closed on weak/missing values)
+SESSION_SECRET=...
+HMAC_SECRET=...
+ENCRYPTION_KEY=...
 
-# Ollama
+# Models
 OLLAMA_URL=http://localhost:11434
 LLM_MODEL=llama3.1
 EMBED_MODEL=mxbai-embed-large
-
-# Auth
-# 32+ random chars. Generate with: openssl rand -hex 32
-# Production refuses to start on a missing, placeholder, or short value.
-SESSION_SECRET=change-me-at-least-32-random-characters-long
-# Signs agent output + audit hash chain. Also 32+ random chars, also fail-closed.
-HMAC_SECRET=change-me-at-least-32-random-characters-long
-# Encrypts BYOK provider keys at rest. Separate from SESSION_SECRET.
-# MIGRATION: if you relied on the old ENCRYPTION_KEY || SESSION_SECRET fallback,
-# set this to your current SESSION_SECRET first or stored credentials break.
-ENCRYPTION_KEY=change-me-at-least-32-random-characters-long
-
-# Optional: OpenAI (for GPT-4o — confidential data must not be sent)
-OPENAI_API_KEY=sk-...
-
-# Backend
-PORT=8000
 ```
 
----
+## Scripts (Root `package.json`)
 
-## Tech Stack
+```bash
+npm run dev            # Start Next.js dev server
+npm run build          # Build Next.js
+npm run start          # Start Next.js production server
+npm run preview        # Build + start
+npm run lint           # TypeScript no-emit check
+npm run type-check     # TypeScript no-emit check
+npm run test           # AutoClaw/worker logic tests (node --test ...)
 
-| Layer | Technology |
-|---|---|
-| Frontend | Next.js 16, React 19, TanStack Query, Tailwind CSS 4, Radix UI, Framer Motion |
-| Backend | FastAPI, REST 11, Prisma 7, Node.js ≥22 |
-| AI / LLM | Ollama (llama3.1, mxbai-embed-large), AI SDK, TanStack AI |
-| Vector DB | pgVector (PostgreSQL) — 1536-dimension embeddings |
-| Queue | BullMQ 6 (Redis) — 11 queues, flow producer, dead-letter |
-| Auth | Session tokens, HMAC-SHA256 passwords, RBAC |
-| Observability | Prometheus metrics endpoint, structured Pino logging, SSE event stream |
-| Agent framework | OpenClaw gateway — 30+ legal skills |
-| Infrastructure | Docker Compose — PostgreSQL, Redis, Ollama |
+npm run db:generate    # Prisma generate
+npm run db:migrate     # Prisma migrate dev
+npm run db:push        # Prisma db push
+npm run db:studio      # Prisma Studio
 
----
+npm run lom:sync       # Sync LOM dataset
+npm run lom:health     # LOM health check
+```
 
-## OpenClaw Skills
+## Documentation
 
-30+ legal skill files under `.openclaw/skills/`:
+- [AGENTS.md](./AGENTS.md) — agent swarm, safety rules, HITL model
+- [CONTRIBUTING.md](./CONTRIBUTING.md) — local setup and contribution workflow
+- [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) — community expectations
+- [SECURITY.md](./SECURITY.md) — vulnerability reporting policy
+- [SUPPORT.md](./SUPPORT.md) — support channels
+- [GOVERNANCE.md](./GOVERNANCE.md) — decision-making model
+- [MAINTAINERS.md](./MAINTAINERS.md) — maintainers and responsibilities
+- [AUTHORS.md](./AUTHORS.md) — authors and contributors
+- [CHANGE_LOG.md](./CHANGE_LOG.md) — changelog
+- [docs/](./docs/) — architecture, deployment, wiring, workers/queues, and integration docs
 
-`legal-my` · `legal-analyse` · `legal-draft` · `legal-retrieve` · `legal-audit` · `legal-debate` · `legal-monitor` · `legal-privacy` · `legal-validate` · `legal-index` · `legal-orchestrate` · `legal-hitl` · `legal-contract-law` · `legal-civil-litigation` · `legal-criminal-procedure` · `legal-employment` · `legal-family-law` · `legal-company-law` · `legal-banking-finance` · `legal-cyber-law` · `legal-digital-assets` · `legal-esg` · `legal-human-rights` · `legal-intellectual-property` · `legal-probate-estate` · `legal-arbitration-nonparty` · `legal-environment-law` · `legal-tort-law` · `legal-evidence-law` · `legal-ethics-expert` · `legal-adr`
+## Safety & Compliance Notes
 
----
+LAW MATE is designed with legal safety constraints:
 
-## Datasets
-
-Seed data and evaluation sets under `datasets/`:
-
-| File | Contents |
-|---|---|
-| `01_contracts_seed.txt` – `13_intellectual_property_seed.txt` | Malaysian case law by area |
-| `gold_eval_dataset.json` | Ground-truth Q&A pairs for accuracy evaluation |
-| `adversarial_test_vectors.json` | Prompt injection and hallucination test cases |
-| `sample-contracts.txt` | Sample Malaysian contracts for contract agent testing |
-| `use-cases.json` / `use-cases-02.json` / `use-cases-03.json` | End-to-end workflow test cases |
-
----
-
-## Troubleshooting
-
-| Symptom | Fix |
-|---|---|
-| DB connection error | `docker compose logs postgres` — check `DATABASE_URL` |
-| Queues stuck / not processing | `curl localhost:8000/health/queue` — check Redis connection |
-| Ollama models missing | `ollama ps` — run `ollama pull llama3.1 && ollama pull mxbai-embed-large` |
-| Slow first response | Model cold start — subsequent requests are faster |
-| REST 401 errors | Session token missing or expired — re-authenticate |
-| Build fails: `setRawMode EIO` | Codespace TTY issue — build succeeded if `✓ Compiled successfully` appears |
-| `radix-ui` module not found | Use `@radix-ui/react-*` scoped packages, not `radix-ui` |
-
----
+- No fabricated authorities/citations.
+- No silent high-impact autonomous actions.
+- HITL levels gate sensitive actions.
+- Audit/provenance-oriented operation model.
+- PDPA-aware privacy/redaction intent in worker and governance design.
+- Confidential/privileged data handling must follow configured model/data-class restrictions.
 
 ## License
 
-MIT — see [LICENSE](LICENSE)
-
----
-
-🇲🇾 Built for Malaysian legal practice. AI augments lawyers — it does not replace professional judgment.
+MIT — see [LICENSE](./LICENSE).
