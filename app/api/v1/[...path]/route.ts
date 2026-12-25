@@ -40,6 +40,7 @@ async function proxy(req: NextRequest, context: { params: Promise<{ path: string
       body,
       redirect: "manual",
       cache: "no-store",
+      signal: AbortSignal.timeout(30000),
     });
   } catch (err) {
     return NextResponse.json(

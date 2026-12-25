@@ -1,12 +1,8 @@
 name: Git Config Manager
 
-# Maintains a consistent, cross-platform git configuration for the repository.
-# The primary concern this addresses is line-ending normalization: contributors
-# develop on Windows (core.autocrlf=true) while CI/builds run on Linux, which
-# otherwise produces noisy diffs and broken shell scripts (*.sh / Dockerfiles).
-# Instead of trying to commit the local .git/config (untracked, per-clone state),
-# this workflow enforces settings through the tracked .gitattributes file and
-# validates the working tree on every push/PR.
+# Maintains consistent, cross-platform git configuration.
+# The repo is developed on Windows and built/tested on Linux, so line-ending
+# normalization is enforced via tracked .gitattributes and validated in CI.
 
 on:
   push:
@@ -40,7 +36,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -50,6 +46,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git config core.autocrlf false
+          git config core.eol lf
           git config core.ignorecase false
           git config pull.rebase true
           git config push.default simple
@@ -69,12 +66,12 @@ jobs:
               echo "deduped=false" >> "$GITHUB_OUTPUT"
             fi
           else
-            touch "$ATTR"
+            : > "$ATTR"
             echo "deduped=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Ensure .gitattributes normalizes line endings
-        if: ${{ github.event.inputs.enforce_eol != 'false' }}
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.enforce_eol }}
         id: attrs
         run: |
           set -euo pipefail
@@ -82,11 +79,9 @@ jobs:
           NEEDS_UPDATE=false
 
           ensure_rule() {
-            local pattern="$1" local_attr="$2"
-            local escaped_pattern="${pattern//./\\.}"
-            escaped_pattern="${escaped_pattern//\*/.*}"
-            if ! grep -qP "^${escaped_pattern}\s+${local_attr}( |$)" "$ATTR" 2>/dev/null; then
-              echo "${pattern} ${local_attr}" >> "$ATTR"
+            local pattern="$1" attr="$2"
+            if ! grep -Fqx "${pattern} ${attr}" "$ATTR" 2>/dev/null; then
+              echo "${pattern} ${attr}" >> "$ATTR"
               NEEDS_UPDATE=true
             fi
           }
@@ -101,9 +96,12 @@ jobs:
           ensure_rule "*.tsx"        "text eol=lf"
           ensure_rule "*.js"         "text eol=lf"
           ensure_rule "*.mjs"        "text eol=lf"
+          ensure_rule "*.py"         "text eol=lf"
           ensure_rule "*.md"         "text eol=lf"
           ensure_rule "Dockerfile*"  "text eol=lf"
           ensure_rule "Makefile"     "text eol=lf"
+          ensure_rule "*.cmd"        "text eol=crlf"
+          ensure_rule "*.bat"        "text eol=crlf"
           ensure_rule "*.png"        "binary"
           ensure_rule "*.jpg"        "binary"
           ensure_rule "*.gif"        "binary"
@@ -114,7 +112,7 @@ jobs:
 
           if [ "$NEEDS_UPDATE" = "true" ]; then
             echo "updated=true" >> "$GITHUB_OUTPUT"
-            echo ".gitattributes was missing/updated with line-ending rules."
+            echo ".gitattributes updated with missing line-ending rules."
           else
             echo "updated=false" >> "$GITHUB_OUTPUT"
             echo ".gitattributes already enforces consistent line endings."
@@ -125,14 +123,14 @@ jobs:
         continue-on-error: true
         run: |
           set -euo pipefail
-          mapfile -t crlf_files < <(git grep -Il $'\r' -- '*.ts' '*.tsx' '*.js' '*.mjs' '*.json' '*.yml' '*.yaml' '*.md' '*.sh' 'Dockerfile*' || true)
+          mapfile -t crlf_files < <(git grep -Il $'\r' -- '*.ts' '*.tsx' '*.js' '*.mjs' '*.py' '*.json' '*.yml' '*.yaml' '*.md' '*.sh' 'Dockerfile*' 'Makefile' || true)
           if [ "${#crlf_files[@]}" -gt 0 ]; then
             echo "The following tracked files contain CRLF line endings:"
             printf '  %s\n' "${crlf_files[@]}"
             printf '%s\n' "${crlf_files[@]}" > crlf_files.txt
             echo "found=true" >> "$GITHUB_OUTPUT"
           else
-            echo "No CRLF line endings detected in tracked text files."
+            echo "No CRLF line endings detected in tracked LF-normalized files."
             echo "found=false" >> "$GITHUB_OUTPUT"
           fi
 
@@ -160,8 +158,8 @@ jobs:
             git diff --staged --stat
           fi
 
-      - name: Commit directly (push)
-        if: ${{ steps.changes.outputs.has_changes == 'true' && github.event_name == 'workflow_dispatch' && github.event.inputs.open_pr == 'false' }}
+      - name: Commit directly (workflow_dispatch)
+        if: ${{ steps.changes.outputs.has_changes == 'true' && github.event_name == 'workflow_dispatch' && inputs.open_pr == false }}
         run: |
           set -euo pipefail
           git pull --rebase origin "${GITHUB_REF_NAME}"
@@ -169,8 +167,8 @@ jobs:
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Open PR with fixes
-        if: ${{ steps.changes.outputs.has_changes == 'true' && (github.event.inputs.open_pr == 'true' || github.event_name == 'pull_request') }}
-        uses: peter-evans/create-pull-request@v6
+        if: ${{ steps.changes.outputs.has_changes == 'true' && ((github.event_name == 'workflow_dispatch' && inputs.open_pr) || github.event_name == 'schedule') }}
+        uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           commit-message: "chore: normalize git configuration (line endings)"

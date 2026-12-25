@@ -2,46 +2,47 @@ name: Fix Git Configuration
 
 on:
   push:
-    branches:
-      - main
-      - develop
+    branches: [main, develop]
   schedule:
     - cron: '0 0 * * 0' # Weekly
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   fix-git-config:
+    name: Validate git config and line endings
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v4
         with:
           node-version: '24'
 
-      - name: Validate & fix git configuration
+      - name: Validate git configuration
         run: |
           set -euo pipefail
-          # Initialize global gitconfig if missing (fresh runners have no .gitconfig)
           if [ ! -f ~/.gitconfig ]; then
             touch ~/.gitconfig
           fi
+
           echo "=== Git configuration before fixes ==="
-          git config --global --list
+          git config --global --list || true
 
           FIXES=0
-
           ensure_config() {
             local key="$1" expected="$2"
             local current
             current=$(git config --global "$key" 2>/dev/null || echo "")
             if [ "$current" != "$expected" ]; then
-              echo "Fixing $key: '$current' → '$expected'"
+              echo "Fixing $key: '$current' -> '$expected'"
               git config --global "$key" "$expected"
               FIXES=$((FIXES + 1))
             else
@@ -59,15 +60,16 @@ jobs:
           git config --global --list
           echo "Total fixes applied: $FIXES"
 
-      - name: Verify .gitattributes line endings
+      - name: Verify tracked line endings match .gitattributes
         run: |
           set -euo pipefail
-          echo "=== .gitattributes content ==="
+          echo "=== .gitattributes ==="
           cat .gitattributes
-          echo "=== Checking for CRLF in tracked files ==="
-          if git grep -Il $'\r' -- '*.ts' '*.tsx' '*.js' '*.mjs' '*.json' '*.yml' '*.yaml' '*.md' '*.sh' 'Dockerfile*' 2>/dev/null; then
-            echo "WARNING: CRLF line endings detected in tracked files"
+
+          echo "=== Checking for CRLF in LF-normalized tracked files ==="
+          if git grep -Il $'\r' -- '*.ts' '*.tsx' '*.js' '*.mjs' '*.json' '*.yml' '*.yaml' '*.md' '*.sh' 'Dockerfile*' 'Makefile' 2>/dev/null; then
+            echo "ERROR: CRLF line endings detected in files that should use LF"
             exit 1
           else
-            echo "No CRLF line endings detected"
+            echo "No unexpected CRLF line endings detected"
           fi
