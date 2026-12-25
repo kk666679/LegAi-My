@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "matrix": {
+    "generatedAt": "2026-09-23T17:54:42.432Z",
+    "totalSessions": 8,
+    "byTool": [
+      {
+        "tool": "AutoClaw Orchestrator",
+        "project": "(all)",
+        "projectLabel": "(all)",
+        "sessions": 7,
+        "shipped": 0,
+        "discarded": 0,
+        "keptSignals": 0,
+        "estTokens": 1642,
+        "shipRate": 0,
+        "keptPerSession": 0,
+        "tokensPerKept": 1642
+      },
+      {
+        "tool": "KDream Memory",
+        "project": "(all)",
+        "projectLabel": "(all)",
+        "sessions": 1,
+        "shipped": 0,
+        "discarded": 0,
+        "keptSignals": 0,
+        "estTokens": 137,
+        "shipRate": 0,
+        "keptPerSession": 0,
+        "tokensPerKept": 137
+      }
+    ],
+    "byToolProject": [
+      {
+        "tool": "AutoClaw Orchestrator",
+        "project": "C:/Users/kurni/OneDrive/Desktop/turbo",
+        "projectLabel": "turbo",
+        "sessions": 7,
+        "shipped": 0,
+        "discarded": 0,
+        "keptSignals": 0,
+        "estTokens": 1642,
+        "shipRate": 0,
+        "keptPerSession": 0,
+        "tokensPerKept": 1642
+      },
+      {
+        "tool": "KDream Memory",
+        "project": "C:/Users/kurni/OneDrive/Desktop/turbo",
+        "projectLabel": "turbo",
+        "sessions": 1,
+        "shipped": 0,
+        "discarded": 0,
+        "keptSignals": 0,
+        "estTokens": 137,
+        "shipRate": 0,
+        "keptPerSession": 0,
+        "tokensPerKept": 137
+      }
+    ]
+  }
+}
