@@ -1,0 +1,19 @@
+﻿kind,name,value,source
+repo,name,lawmate,package.json
+repo,version,1.0.9,package.json
+repo,license,MIT,package.json
+repo,author,Kurnia,package.json
+repo,node_engine,>=24,package.json
+stack,frontend,Next.js 16 + React 19 + TypeScript 7 + Tailwind 4,package.json+README.md
+stack,backend,FastAPI (README) + BullMQ worker processes (Node.js),README.md+workers/
+stack,database,PostgreSQL + pgVector (Prisma 7; vector(1536)),prisma/schema.prisma+README.md
+stack,queue,Redis + BullMQ,README.md+package.json
+stack,llm,Ollama (llama3.1; mxbai-embed-large),README.md
+count,prisma_models,43,prisma/schema.prisma
+count,worker_files,13,workers/
+count,legai_top_level_route_dirs,11,app/legai/
+count,dashboard_route_dirs,14,app/legai/(dashboard)/
+count,agent_subroutes,8,app/legai/(dashboard)/agents/
+drift,workers_readme_vs_code,README states 12 workers/11 queues; code has 13 worker files,README.md+workers/
+drift,models_readme_vs_code,README states 17 Prisma models; schema defines 43 models,README.md+prisma/schema.prisma
+drift,routes_readme_vs_code,README states /dashboard/*; observed /legai/* routes only,README.md+app/legai/

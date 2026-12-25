@@ -1,0 +1,117 @@
+{
+  "generatedAt": "2026-03-23",
+  "repo": "LegAi-My (lawmate)",
+  "component": "LOM (Laws of Malaysia) AGC portal seed source",
+  "source": {
+    "name": "Laws of Malaysia (LOM) - Attorney General's Chambers (AGC) Official Portal",
+    "portalUrl": "https://lom.agc.gov.my/",
+    "entrypoints": {
+      "home": "https://lom.agc.gov.my/",
+      "federalConstitution": "https://lom.agc.gov.my/federal-constitution.php",
+      "principalActsOriginal": "https://lom.agc.gov.my/principal-act.php?type=original",
+      "principalActsAmendment": "https://lom.agc.gov.my/principal-act.php?type=amendment",
+      "ordinances": "https://lom.agc.gov.my/ordinance.php",
+      "subsidiaryPUA": "https://lom.agc.gov.my/subsidiary-legislation.php?type=pua",
+      "subsidiaryPUB": "https://lom.agc.gov.my/subsidiary-legislation.php?type=pub",
+      "search": "https://lom.agc.gov.my/search-legislation.php"
+    },
+    "authority": "Official and authoritative publication of the laws of Malaysia (AGC/LOM)."
+  },
+  "artifacts": {
+    "catalogJson": "backend/multimodal-knowledge-agent/datasets/lom_principal_acts_catalog.json",
+    "catalogCsv": "backend/multimodal-knowledge-agent/datasets/lom_principal_acts_catalog.csv",
+    "domainSeedMap": "backend/multimodal-knowledge-agent/datasets/lom_domain_seed_map.json"
+  },
+  "counts": {
+    "principalActsCatalogued": 888,
+    "curatedDomains": 13,
+    "curatedActSeeds": 71,
+    "curatedConstitutionSeeds": 1
+  },
+  "domains": [
+    {
+      "id": "federal_constitution",
+      "label": "Federal Constitution",
+      "actSeedCount": 0,
+      "constitutionSeedCount": 1
+    },
+    {
+      "id": "contracts_commercial",
+      "label": "Contracts & Commercial",
+      "actSeedCount": 4,
+      "constitutionSeedCount": 0
+    },
+    {
+      "id": "civil_litigation_evidence",
+      "label": "Civil Litigation, Evidence & Limitation",
+      "actSeedCount": 7,
+      "constitutionSeedCount": 0
+    },
+    {
+      "id": "criminal_law_procedure",
+      "label": "Criminal Law & Procedure",
+      "actSeedCount": 6,
+      "constitutionSeedCount": 0
+    },
+    {
+      "id": "employment_labour",
+      "label": "Employment & Labour",
+      "actSeedCount": 6,
+      "constitutionSeedCount": 0
+    },
+    {
+      "id": "company_insolvency",
+      "label": "Company, Corporate & Insolvency",
+      "actSeedCount": 6,
+      "constitutionSeedCount": 0
+    },
+    {
+      "id": "family_personal_status",
+      "label": "Family & Personal Status",
+      "actSeedCount": 5,
+      "constitutionSeedCount": 0
+    },
+    {
+      "id": "property_land_housing",
+      "label": "Property, Land & Housing",
+      "actSeedCount": 8,
+      "constitutionSeedCount": 0
+    },
+    {
+      "id": "pdpa_privacy_cyber",
+      "label": "PDPA, Privacy & Cyber",
+      "actSeedCount": 6,
+      "constitutionSeedCount": 0
+    },
+    {
+      "id": "ip_technology",
+      "label": "Intellectual Property & Technology",
+      "actSeedCount": 6,
+      "constitutionSeedCount": 0
+    },
+    {
+      "id": "tax_finance",
+      "label": "Tax, Finance & Revenue",
+      "actSeedCount": 7,
+      "constitutionSeedCount": 0
+    },
+    {
+      "id": "administrative_judicial_review",
+      "label": "Administrative & Judicial Review / Public Bodies",
+      "actSeedCount": 7,
+      "constitutionSeedCount": 0
+    },
+    {
+      "id": "public_order_national_security",
+      "label": "Public Order & National Security",
+      "actSeedCount": 3,
+      "constitutionSeedCount": 0
+    }
+  ],
+  "notes": [
+    "Principal act catalog was parsed from LOM principal-act.php?type=original on 2026-03-23 (888 numeric act rows captured).",
+    "LOM site uses processFile tokenized links and an encrypted JSON endpoint for some table loads; catalog stores stable source entrypoint URLs plus act numbers/titles.",
+    "Curated domain seed map is a high-value subset for LawMate agent domains; it is not an exhaustive legal classification of all 888 acts.",
+    "Before legal reliance, verify in-force status, amendments, and latest revision on LOM for each act."
+  ]
+}

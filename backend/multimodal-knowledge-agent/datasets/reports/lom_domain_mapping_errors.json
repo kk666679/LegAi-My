@@ -1,0 +1,35 @@
+[
+  {
+    "type": "legacy_status_check",
+    "domain": "contracts_commercial",
+    "actNo": 93,
+    "why": "Arbitration Act 1952 (legacy reference; verify status)."
+  },
+  {
+    "type": "wrong_why",
+    "domain": "civil_litigation_evidence",
+    "actNo": 55,
+    "why": "Oaths and Affirmations Act 1949.",
+    "expected": "Subordinate Courts Rules Act 1955"
+  },
+  {
+    "type": "legacy_status_check",
+    "domain": "company_insolvency",
+    "actNo": 125,
+    "why": "Companies Act 1965 (legacy reference; verify in-force status on LOM)."
+  },
+  {
+    "type": "provenance_check",
+    "domain": "pdpa_privacy_cyber",
+    "actNo": 889,
+    "why": "Cybercrimes Act 2026.",
+    "note": "Verify not-yet-in-force status and snapshot-date inconsistency."
+  },
+  {
+    "type": "wrong_why",
+    "domain": "ip_technology",
+    "actNo": 372,
+    "why": "Patents Act 1983.",
+    "expected": "Banking and Financial Institutions Act 1989 (BAFIA); patents is Act 291"
+  }
+]

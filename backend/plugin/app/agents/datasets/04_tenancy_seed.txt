@@ -1,0 +1,52 @@
+# TENANCY SEED DATASET (Malaysian)
+
+DOCUMENT TYPE: AGREEMENT
+
+Section: HELD:
+Tenancy terms should clearly specify rent, duration, and remedies for default.
+
+Section: Ratio:
+Landlord may enforce remedies where tenant fails to pay rent or breaches material terms.
+
+Section: FACTS:
+Tenant occupies residential premises in Penang.
+
+Section: ISSUES:
+Whether landlord may terminate for non-payment and what notice is required.
+
+Section: DECISION:
+Non-payment of rent may constitute material breach and supports termination under contractual terms.
+
+---
+
+Tenancy Agreement (Sample)
+
+Clause 1: Term
+1.1 Duration.
+The tenancy shall be for twelve (12) months commencing from the Effective Date.
+
+Clause 2: Rent
+2.1 Rent Amount.
+The Tenant shall pay rent monthly in advance.
+2.2 Late Payment.
+Overdue rent may attract penalties as permitted by the agreement.
+
+Clause 3: Default and Termination
+3.1 Material Breach.
+Non-payment constitutes material breach.
+3.2 Notice.
+If rent is unpaid for thirty (30) days after written notice, the Landlord may terminate.
+
+Clause 4: Repairs and Maintenance
+4.1 Tenant responsibility.
+Tenant shall maintain the premises in good condition except reasonable wear and tear.
+
+Clause 5: Governing Law
+5.1 Governing law.
+Malaysia.
+5.2 Courts.
+Courts in George Town, Penang.
+
+Signed: 5 Apr 2025
+
+

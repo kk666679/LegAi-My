@@ -1,0 +1,54 @@
+# CONTRACT SEED DATASET (Malaysian-friendly)
+
+DOCUMENT TYPE: AGREEMENT
+
+Section: HELD: 
+This agreement is intended to be binding upon the parties upon acceptance and consideration.
+
+Section: Ratio:
+The obligations of confidentiality and termination are enforceable where they are clear, specific, and supported by consideration.
+
+Section: FACTS:
+1. Parties enter a services agreement in Kuala Lumpur.
+2. The Client requires work performed by the Vendor.
+
+Section: ISSUES:
+Whether termination may occur on notice and whether confidentiality survives termination.
+
+Section: DECISION:
+Termination is permitted upon 1 month prior notice.
+Confidential information remains protected for 2 years after the end of the agreement.
+
+---
+
+Clause 1: Term and Termination
+1.1 Term.
+This agreement shall commence on the Effective Date and continue for twelve (12) months.
+1.2 Termination for Convenience.
+Either party may terminate by providing one (1) calendar month written notice to the other.
+1.3 Termination for Cause.
+Either party may terminate immediately if the other commits a material breach and fails to remedy within fourteen (14) days.
+
+Clause 2: Confidentiality
+2.1 Definition.
+Confidential information includes trade secrets, customer information, and internal documents.
+2.2 Non-Disclosure.
+The receiving party shall not disclose confidential information to any third party.
+2.3 Duration.
+The obligations in this clause shall survive termination for two (2) years.
+
+Clause 3: Governing Law and Jurisdiction
+3.1 Governing law.
+This agreement shall be governed by the laws of Malaysia.
+3.2 Jurisdiction.
+Disputes shall be referred to the courts located in Kuala Lumpur.
+
+Clause 4: Data Protection (PDPA)
+4.1 Compliance.
+Personal data shall be processed in accordance with the Personal Data Protection Act 2010.
+4.2 Purpose limitation.
+Data shall be used only for the purposes of performing the services.
+
+Signed: 1 Jan 2025
+
+

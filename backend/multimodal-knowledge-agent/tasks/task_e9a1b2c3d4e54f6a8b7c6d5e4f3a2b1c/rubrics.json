@@ -1,0 +1,74 @@
+{
+  "criterion 1": {
+    "description": "Returns the audit as response text (not an attached file) and uses the six required headings in this exact order: # LOM LEGAL SEED PLAN, ## 1. SOURCE OF TRUTH, ## 2. CATALOG COVERAGE, ## 3. DOMAIN SEED MAP, ## 4. INGESTION PIPELINE PLAN, ## 5. RETRIEVAL & EVALUATION GUARDRAILS, ## 6. RECOMMENDED NEXT ACTIONS.",
+    "justification": "Prompt specifies exact headings and order.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 2,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 2": {
+    "description": "Section 1 identifies Laws of Malaysia (LOM) AGC portal (https://lom.agc.gov.my/) as primary source and lists key entrypoints including federal constitution, principal-act original, principal-act amendment, P.U.(A), P.U.(B), and search; includes verification/authority note grounded in snapshot.",
+    "justification": "Entrypoints and authority note are in lom_source_snapshot.json.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 3,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 3": {
+    "description": "Section 2 states principal Acts catalogued = 888 and that records include actNo, EN/MS titles, source URL; includes Markdown table `Metric | Value` with rows for principal acts catalogued (888), curated domains (13), curated act seeds (80), constitution seeds (1).",
+    "justification": "Counts are in lom_source_snapshot.json/csv and domain seed map.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 3,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 4": {
+    "description": "Section 3 lists every curated domain from the domain seed map with act seed counts and names seeded Act numbers/titles for at least federal_constitution, contracts_commercial, civil_litigation_evidence, criminal_law_procedure, employment_labour, pdpa_privacy_cyber, company_insolvency, consistent with lom_domain_seed_map.json.",
+    "justification": "Domain seed map contains the authoritative mapping; prompt requires those domains to be named.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 4,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 5": {
+    "description": "Section 4 provides a numbered ingestion plan that uses LOM catalog/entrypoints as seed source, preserves actNo/titleEn/titleMs/sourceUrl, captures verificationRequired, and references JSONL seed/indexing pipeline concept evidenced by dataset manifest/snapshot artifacts without speculative infrastructure.",
+    "justification": "Prompt requires these specific ingestion fields/behaviors grounded in supplied artifacts.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 4,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 6": {
+    "description": "Section 5 includes `-` guardrails covering: verify in-force/amendment/commencement on LOM before legal reliance; do not treat catalog titles as full legal text; keep EN/MS titles; citation/act-number integrity; handle tokenized LOM links by storing stable entrypoints + act numbers; each grounded in supplied artifacts.",
+    "justification": "Prompt enumerates required guardrails and grounding.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 4,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 7": {
+    "description": "Section 6 provides exactly three recommended next actions, each with a concrete verification command or file to check.",
+    "justification": "Prompt requires exactly three concrete next actions.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 2,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 8": {
+    "description": "Report contains no invented acts/URLs/counts/domains/capabilities and no emojis; uses `-` for bullets; Markdown tables appear only where requested (Section 2).",
+    "justification": "Prompt constraints.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 2,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  }
+}

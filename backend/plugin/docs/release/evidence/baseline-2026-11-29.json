@@ -1,0 +1,31 @@
+﻿{
+    "docker_available":  false,
+    "branch":  "main",
+    "docker_error":  "docker CLI not found in PATH",
+    "short":  "9551030",
+    "commit":  "95510308dc4da2f343171ea196191138165eb8a1",
+    "python":  "Python 3.14.7",
+    "timestamp":  "2026-11-29T17:33:41+08:00",
+    "status":  [
+                   " M app/main.py",
+                   " M app/mcp/middleware/authentication.py",
+                   " M app/mcp/middleware/authorization.py",
+                   " M app/mcp/pg_tools.py",
+                   " M app/mcp/registry.py",
+                   " M app/mcp/services/agent_service.py",
+                   " M app/mcp/tools/agent_tools.py",
+                   " M app/mcp/tools/kb_tools.py",
+                   " M app/mcp/tools/research_tools.py",
+                   " M app/services/agents.py",
+                   " M app/services/approvals.py",
+                   " M app/services/embeddings.py",
+                   " M app/services/matters.py",
+                   " M compose.yaml",
+                   " M tests/integration/test_live_db_smoke.py",
+                   "?? docs/release/",
+                   "?? scripts/backfill_embeddings.py",
+                   "?? scripts/pgai_vectorizer_safe_setup.py",
+                   "?? tests/unit/test_backfill_embeddings_script.py"
+               ],
+    "dirty":  true
+}

@@ -1,0 +1,107 @@
+[
+  {
+    "id": "uc1",
+    "title": "Solicitor attempting to enforce exclusive appointment clause in constitution (2026)",
+    "scenario": "In 2026, a solicitor drafts the constitution of a newly incorporated company under the Companies Act 2016. The constitution states that he shall act as the company’s solicitor for all legal matters and may only be removed for misconduct. The company later stops engaging him.",
+    "question": "Can the solicitor sue the company for breach of the constitution in 2026?",
+    "application_of_law": "The rule in Eley v Positive Government Security Life Assurance Co Ltd (1876) continues to apply in Malaysia under the Companies Act 2016. A company constitution constitutes a contract among members inter se. A solicitor who is not enforcing rights in the capacity of a member is treated as an outsider and acquires no contractual rights merely from the constitution. Accordingly, the clause is unenforceable against the company. The legal position remains unchanged in 2026.",
+    "outcome": "The solicitor cannot enforce the clause against the company.",
+    "jurisdiction": "Malaysia (applying English common law principles)",
+    "source_case": "Eley v Positive Government Security Life Assurance Co Ltd (1876)",
+    "statute_ref": "Companies Act 2016, ss 33–34"
+  },
+  {
+    "id": "uc2",
+    "title": "Member attempting court proceedings despite arbitration clause in constitution (2026)",
+    "scenario": "In 2026, a member of an association disputes the association’s refusal to register his livestock in its published registry. The company’s constitution contains a clause requiring disputes between the association and members to be referred to arbitration.",
+    "question": "Can the member commence court proceedings instead of arbitration under Malaysian law?",
+    "application_of_law": "Under Hickman v Kent or Romney Marsh Sheep-Breeders’ Association (1915), the constitution operates as a binding contract between the company and its members. Section 33 of the Companies Act 2016 preserves this statutory effect. Since the dispute falls within the scope of the arbitration clause, the member is bound to arbitrate. This remains the law in 2026.",
+    "outcome": "Court proceedings will be stayed and the dispute referred to arbitration.",
+    "jurisdiction": "Malaysia",
+    "source_case": "Hickman v Kent or Romney Marsh Sheep-Breeders' Association (1915)",
+    "statute_ref": "Companies Act 2016, s 33"
+  },
+  {
+    "id": "uc3",
+    "title": "Director relying on arbitration clause when sued by company (2026)",
+    "scenario": "In 2026, a company brings proceedings against one of its directors to recover money allegedly paid improperly to him. The director, who is also a shareholder, seeks to rely on an arbitration clause in the constitution.",
+    "question": "Can the director enforce the arbitration clause in 2026?",
+    "application_of_law": "The decision in Beattie v E & F Beattie Ltd (1938) remains authoritative. Constitutional provisions bind members only in their capacity as members. Here, the claim concerns the director’s conduct as a director rather than his rights as a member. Consequently, the arbitration clause cannot be invoked. Malaysian courts continue to follow this distinction.",
+    "outcome": "The director cannot rely on the arbitration clause.",
+    "jurisdiction": "Malaysia",
+    "source_case": "Beattie v E & F Beattie Ltd (1938)"
+  },
+  {
+    "id": "uc4",
+    "title": "Member seeking to compel directors to purchase shares under constitution (2026)",
+    "scenario": "In 2026, a shareholder of a private company wishes to transfer his shares. Article 11 of the company’s constitution provides that the directors shall purchase the shares equally at fair value. The directors refuse, arguing that they are acting solely in their capacity as directors.",
+    "question": "Can the shareholder enforce Article 11 under the Companies Act 2016?",
+    "application_of_law": "Rayfield v Hands (1960) established that constitutional provisions may regulate obligations between members inter se. Although the obligation is imposed on directors, they are bound because they are also members. Malaysian courts have accepted this reasoning, and the principle remains applicable in 2026.",
+    "outcome": "The directors may be compelled to acquire the shares at fair value.",
+    "jurisdiction": "Malaysia",
+    "source_case": "Rayfield v Hands (1960)",
+    "statute_ref": "Companies Act 2016, s 33(1)"
+  },
+  {
+    "id": "uc5",
+    "title": "Non-member lessor attempting to appoint director under constitution (2026)",
+    "scenario": "In 2026, a commercial lessor that is not a shareholder relies on Article 77 of a company’s constitution, which purports to give the lessor power to appoint a director. The lessor passes a resolution appointing itself as director.",
+    "question": "Is the appointment valid under Malaysian law in 2026?",
+    "application_of_law": "Malayan Banking Ltd v Raffles Hotel Ltd (1986) established that constitutional provisions do not confer enforceable rights on outsiders unless incorporated into a separate contract. The Malaysian Court of Appeal in Perdana Petroleum Berhad v Tengku Dato’ Ibrahim Petra (2020) reaffirmed this principle. Since the lessor is not a member and no separate agreement exists, the constitutional provision cannot be enforced.",
+    "outcome": "The appointment is invalid and ineffective.",
+    "jurisdiction": "Malaysia",
+    "source_case": "Malayan Banking Ltd v Raffles Hotel Ltd (1986); Perdana Petroleum Berhad v Tengku Dato' Ibrahim Petra (2020)"
+  },
+  {
+    "id": "uc6",
+    "title": "Director claiming indemnity under constitution without separate contract (2026)",
+    "scenario": "Former directors seek indemnity in 2026 for legal expenses incurred in defending claims brought by the company. The company’s constitution contains an indemnity clause, but the directors have no employment contract or appointment letter incorporating it.",
+    "question": "Can the directors enforce the indemnity provision?",
+    "application_of_law": "In Perdana Petroleum Berhad v Tengku Dato’ Ibrahim Petra (2020), the Malaysian Court of Appeal held that constitutional provisions do not automatically create contractual rights between the company and directors. The indemnity clause must be expressly or impliedly incorporated into a separate contractual arrangement. Mere inclusion in the constitution is insufficient. This remains the legal position in 2026.",
+    "outcome": "The directors cannot enforce the indemnity provision.",
+    "jurisdiction": "Malaysia",
+    "source_case": "Perdana Petroleum Berhad v Tengku Dato' Ibrahim Petra & 3 Ors (2020)",
+    "statute_ref": "Companies Act 2016, s 33"
+  },
+  {
+    "id": "uc7",
+    "title": "Auditor seeking to rely on constitutional protections (2026)",
+    "scenario": "In 2026, a company auditor argues that the constitution grants auditors certain protections, including indemnity and limitation of liability. The company disputes the claim.",
+    "question": "Can the auditor enforce provisions in the constitution?",
+    "application_of_law": "John & Ors v PriceWaterhouse (1989) and Globalink Telecommunications Ltd v Wilmbury Ltd (2002) confirm that the constitution constitutes a contract only between the company and its members. Auditors are outsiders and cannot enforce constitutional rights merely by virtue of their office. The Malaysian Court of Appeal endorsed this approach in Perdana Petroleum (2020). No statutory amendment under the Companies Act 2016 changes this position as of 2026.",
+    "outcome": "The auditor cannot enforce the constitutional provisions.",
+    "jurisdiction": "Malaysia",
+    "source_case": "John & Ors v PriceWaterhouse (1989); Perdana Petroleum Berhad (2020)"
+  },
+  {
+    "id": "uc8",
+    "title": "Director appointed on basis of constitution — implied incorporation (2026)",
+    "scenario": "In 2026, a director accepts appointment with the understanding that the company’s constitution will govern his rights and obligations. The constitution contains an indemnity clause, and the director later seeks indemnity for legal expenses.",
+    "question": "Can the indemnity clause be treated as incorporated into the director’s contract?",
+    "application_of_law": "Globalink Telecommunications Ltd v Wilmbury Ltd (2002) recognised that constitutional provisions may be incorporated into a director’s contract either expressly or by implication where the appointment is accepted ‘on the footing of the articles’. The Malaysian Court of Appeal in Perdana Petroleum (2020) cited this principle approvingly. Therefore, if surrounding circumstances indicate implied incorporation, the director may succeed.",
+    "outcome": "The indemnity clause may be enforceable if implied incorporation is established from the facts.",
+    "jurisdiction": "Malaysia",
+    "source_case": "Globalink Telecommunications Ltd v Wilmbury Ltd (2002); Perdana Petroleum Berhad (2020)"
+  },
+  {
+    "id": "uc9",
+    "title": "Company secretary advising directors on indemnity protection (2026)",
+    "scenario": "In 2026, directors assume that an indemnity clause in the company’s constitution automatically protects them from liability. The company secretary is asked to advise on the legal position.",
+    "question": "What advice should the company secretary provide under Malaysian law?",
+    "application_of_law": "Perdana Petroleum Berhad (2020) clarified that directors cannot rely solely on constitutional provisions for indemnity protection. The company secretary should advise that indemnity clauses must be expressly or impliedly incorporated into directors’ appointment letters or service agreements. This remains best practice in 2026. Tax deductions for company secretarial fees under PU(A) 162/2020 also continue to apply.",
+    "outcome": "Directors should secure a separate contractual basis for indemnity protection, and the company secretary should ensure incorporation into appointment documentation.",
+    "jurisdiction": "Malaysia",
+    "source_case": "Perdana Petroleum Berhad v Tengku Dato' Ibrahim Petra (2020)",
+    "statutory_ref": "Companies Act 2016, s 33; Income Tax (Deduction for Secretarial and Tax Fees) Rules 2020 [PU(A) 162/2020]"
+  },
+  {
+    "id": "uc10",
+    "title": "Enforcement of constitution against members for unpaid calls (2026)",
+    "scenario": "In 2026, a company’s constitution authorises the board to make calls on shares. A shareholder fails to pay call money after a valid call is made, and the company commences legal proceedings.",
+    "question": "Can the company recover the unpaid call money as a debt?",
+    "application_of_law": "Section 33(2) of the Companies Act 2016 expressly provides that money payable by a member under the constitution constitutes a debt due to the company. The constitution therefore operates as a statutory contract enforceable by the company against its members. The provision remains fully effective in 2026.",
+    "outcome": "The shareholder is liable for the unpaid call money, and the company may recover it as a debt.",
+    "jurisdiction": "Malaysia",
+    "statute_ref": "Companies Act 2016, s 33(2)"
+  }
+]

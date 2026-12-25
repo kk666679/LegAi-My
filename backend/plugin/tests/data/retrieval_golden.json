@@ -1,0 +1,1950 @@
+{
+  "version": "2.0",
+  "description": "Expanded retrieval evaluation dataset for Legai-My (Phase 0 gate prep). Covers paraphrases, cross-lingual (EN/MS/ZH), multi-section synthesis, negative queries, distractors, abbreviations, and edge cases.",
+  "language_codes": [
+    "en",
+    "ms",
+    "zh"
+  ],
+  "total_queries": 197,
+  "category_counts": {
+    "paraphrase": 91,
+    "cross_lingual": 47,
+    "multi_section": 15,
+    "negative": 25,
+    "distractor": 10,
+    "abbreviation": 5,
+    "edge_case": 4
+  },
+  "queries": [
+    {
+      "id": "p01",
+      "query": "What is the contractual scope of a company constitution regarding directors' indemnity?",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:2:2f9a4f3ba70018b4"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "p02",
+      "query": "Can directors automatically enforce indemnity clauses in company articles?",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:2:2f9a4f3ba70018b4"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "p03",
+      "query": "Are debentures secured by sale of land illegal under Malaysian contract law?",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:3:b301fdf1912bff3a"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "p04",
+      "query": "Limitation period for unjust enrichment claims",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:4:1e3c26eef8c86d92"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "p05",
+      "query": "How are international human rights conventions enforced in Malaysia?",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:5:7f539ea95eb77ef2"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "p06",
+      "query": "Probate and estate administration process in West Malaysia",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:6:4a8c41255f58a921"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "p07",
+      "query": "Cyber Security Act 2024 and NACSA powers",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:7:5e3cc49526a6a147"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "p08",
+      "query": "AI regulation in the legal profession and hallucination risks",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:8:fd5b2de319a9f0e5"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "p09",
+      "query": "Stay of court proceedings for non-parties in arbitration",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:9:8dee74e0877ecd66"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "p10",
+      "query": "Cryptocurrency and digital asset regulation 2025 Malaysia",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:10:b79cbac161a09581"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "p11",
+      "query": "ESG mandatory reporting and greenwashing liability",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:11:d15d81f7180ed06c"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "p12",
+      "query": "PDPA amendments and cross-border data transfer",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:12:47e8e09a6f38d447"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "p13",
+      "query": "AI-assisted case management in Malaysian courts",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:13:5d5b4766b2ff6aa1"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "p14",
+      "query": "Human-in-the-loop requirements for AI governance",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:14:8122d244cd9d3998"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "p15",
+      "query": "ASEAN comparative law and regional legal integration",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:15:ce8a4b3f8a62e05f"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "ms01",
+      "query": "Apakah skop kontrak perlembagaan syarikat berkenaan indemniti pengarah?",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:2:2f9a4f3ba70018b4"
+      ],
+      "category": "cross_lingual",
+      "language": "ms",
+      "notes": ""
+    },
+    {
+      "id": "ms02",
+      "query": "Adakah debentur yang dijamin dengan jualan tanah menyalahi undang-undang kontrak?",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:3:b301fdf1912bff3a"
+      ],
+      "category": "cross_lingual",
+      "language": "ms",
+      "notes": ""
+    },
+    {
+      "id": "ms03",
+      "query": "Tempoh had untuk tuntutan pengayaan tidak adil",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:4:1e3c26eef8c86d92"
+      ],
+      "category": "cross_lingual",
+      "language": "ms",
+      "notes": ""
+    },
+    {
+      "id": "ms04",
+      "query": "Penguatkuasaan konvensyen hak asasi manusia di Malaysia",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:5:7f539ea95eb77ef2"
+      ],
+      "category": "cross_lingual",
+      "language": "ms",
+      "notes": ""
+    },
+    {
+      "id": "ms05",
+      "query": "Proses probet dan pentadbiran estet di Semenanjung Malaysia",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:6:4a8c41255f58a921"
+      ],
+      "category": "cross_lingual",
+      "language": "ms",
+      "notes": ""
+    },
+    {
+      "id": "ms06",
+      "query": "Akta Keselamatan Siber 2024 dan kuasa NACSA",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:7:5e3cc49526a6a147"
+      ],
+      "category": "cross_lingual",
+      "language": "ms",
+      "notes": ""
+    },
+    {
+      "id": "ms07",
+      "query": "Pengawalseliaan AI dalam profesion guaman",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:8:fd5b2de319a9f0e5"
+      ],
+      "category": "cross_lingual",
+      "language": "ms",
+      "notes": ""
+    },
+    {
+      "id": "ms08",
+      "query": "Penangguhan prosiding untuk bukan pihak dalam timbang tara",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:9:8dee74e0877ecd66"
+      ],
+      "category": "cross_lingual",
+      "language": "ms",
+      "notes": ""
+    },
+    {
+      "id": "ms09",
+      "query": "Peraturan aset digital dan mata wang kripto 2025",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:10:b79cbac161a09581"
+      ],
+      "category": "cross_lingual",
+      "language": "ms",
+      "notes": ""
+    },
+    {
+      "id": "ms10",
+      "query": "Pelaporan ESG mandatori dan liabiliti greenwashing",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:11:d15d81f7180ed06c"
+      ],
+      "category": "cross_lingual",
+      "language": "ms",
+      "notes": ""
+    },
+    {
+      "id": "ms11",
+      "query": "Pindaan PDPA dan aliran data rentas sempadan",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:12:47e8e09a6f38d447"
+      ],
+      "category": "cross_lingual",
+      "language": "ms",
+      "notes": ""
+    },
+    {
+      "id": "ms12",
+      "query": "Pengurusan kes berbantukan AI dalam mahkamah",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:13:5d5b4766b2ff6aa1"
+      ],
+      "category": "cross_lingual",
+      "language": "ms",
+      "notes": ""
+    },
+    {
+      "id": "zh01",
+      "query": "公司宪法中董事赔偿条款的合同范围",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:2:2f9a4f3ba70018b4"
+      ],
+      "category": "cross_lingual",
+      "language": "zh",
+      "notes": ""
+    },
+    {
+      "id": "zh02",
+      "query": "马来西亚合同法下以土地出售担保的债券是否违法",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:3:b301fdf1912bff3a"
+      ],
+      "category": "cross_lingual",
+      "language": "zh",
+      "notes": ""
+    },
+    {
+      "id": "zh03",
+      "query": "不当得利的诉讼时效",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:4:1e3c26eef8c86d92"
+      ],
+      "category": "cross_lingual",
+      "language": "zh",
+      "notes": ""
+    },
+    {
+      "id": "zh04",
+      "query": "马来西亚如何执行国际人权公约",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:5:7f539ea95eb77ef2"
+      ],
+      "category": "cross_lingual",
+      "language": "zh",
+      "notes": ""
+    },
+    {
+      "id": "zh05",
+      "query": "西马遗产管理与遗嘱认证",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:6:4a8c41255f58a921"
+      ],
+      "category": "cross_lingual",
+      "language": "zh",
+      "notes": ""
+    },
+    {
+      "id": "zh06",
+      "query": "2024年网络安全法与NACSA权限",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:7:5e3cc49526a6a147"
+      ],
+      "category": "cross_lingual",
+      "language": "zh",
+      "notes": ""
+    },
+    {
+      "id": "zh07",
+      "query": "法律 profession 中的人工智能监管与幻觉风险",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:8:fd5b2de319a9f0e5"
+      ],
+      "category": "cross_lingual",
+      "language": "zh",
+      "notes": ""
+    },
+    {
+      "id": "zh08",
+      "query": "仲裁中非当事方的诉讼中止",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:9:8dee74e0877ecd66"
+      ],
+      "category": "cross_lingual",
+      "language": "zh",
+      "notes": ""
+    },
+    {
+      "id": "zh09",
+      "query": "2025年数字资产与加密货币监管",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:10:b79cbac161a09581"
+      ],
+      "category": "cross_lingual",
+      "language": "zh",
+      "notes": ""
+    },
+    {
+      "id": "zh10",
+      "query": "ESG 强制报告与漂绿责任",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:11:d15d81f7180ed06c"
+      ],
+      "category": "cross_lingual",
+      "language": "zh",
+      "notes": ""
+    },
+    {
+      "id": "syn01",
+      "query": "How do company constitution indemnity and director service contracts interact under Malaysian law?",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:2:2f9a4f3ba70018b4"
+      ],
+      "category": "multi_section",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "syn02",
+      "query": "Compare PDPA data protection with ESG reporting obligations",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:12:47e8e09a6f38d447",
+        "kb:malaysian-legal-developments-2022-2026:11:d15d81f7180ed06c"
+      ],
+      "category": "multi_section",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "syn03",
+      "query": "What are the legal risks of AI in courts and legal profession combined?",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:13:5d5b4766b2ff6aa1",
+        "kb:malaysian-legal-developments-2022-2026:8:fd5b2de319a9f0e5"
+      ],
+      "category": "multi_section",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "syn04",
+      "query": "Cybersecurity and digital asset regulation landscape in Malaysia",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:7:5e3cc49526a6a147",
+        "kb:malaysian-legal-developments-2022-2026:10:b79cbac161a09581"
+      ],
+      "category": "multi_section",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "syn05",
+      "query": "Human rights and AI governance frameworks comparison",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:5:7f539ea95eb77ef2",
+        "kb:malaysian-legal-developments-2022-2026:14:8122d244cd9d3998"
+      ],
+      "category": "multi_section",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "syn06",
+      "query": "Arbitration and judicial AI case management trends",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:9:8dee74e0877ecd66",
+        "kb:malaysian-legal-developments-2022-2026:13:5d5b4766b2ff6aa1"
+      ],
+      "category": "multi_section",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "syn07",
+      "query": "Estate administration and unjust enrichment limitation interaction",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:6:4a8c41255f58a921",
+        "kb:malaysian-legal-developments-2022-2026:4:1e3c26eef8c86d92"
+      ],
+      "category": "multi_section",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "syn08",
+      "query": "Property law illegality and contract enforcement",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:3:b301fdf1912bff3a"
+      ],
+      "category": "multi_section",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "syn09",
+      "query": "ASEAN legal developments and legislative timeline 2025-2026",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:15:ce8a4b3f8a62e05f",
+        "kb:malaysian-legal-developments-2022-2026:16:3eb1629af76afdb4"
+      ],
+      "category": "multi_section",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "syn10",
+      "query": "ESG and cyber security regulatory cross-references",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:11:d15d81f7180ed06c",
+        "kb:malaysian-legal-developments-2022-2026:7:5e3cc49526a6a147"
+      ],
+      "category": "multi_section",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "neg01",
+      "query": "What is the penalty for tax evasion under Malaysian Income Tax Act?",
+      "relevant": [],
+      "category": "negative",
+      "language": "en",
+      "notes": "not in KB"
+    },
+    {
+      "id": "neg02",
+      "query": "How to register a trademark in Singapore?",
+      "relevant": [],
+      "category": "negative",
+      "language": "en",
+      "notes": "not in KB"
+    },
+    {
+      "id": "neg03",
+      "query": "Indonesian civil code provisions on inheritance",
+      "relevant": [],
+      "category": "negative",
+      "language": "en",
+      "notes": "not in KB"
+    },
+    {
+      "id": "neg04",
+      "query": "What is the speed limit on Malaysian highways?",
+      "relevant": [],
+      "category": "negative",
+      "language": "en",
+      "notes": "not in KB"
+    },
+    {
+      "id": "neg05",
+      "query": "Best restaurants in Kuala Lumpur",
+      "relevant": [],
+      "category": "negative",
+      "language": "en",
+      "notes": "not in KB"
+    },
+    {
+      "id": "neg06",
+      "query": "Python programming tutorial for beginners",
+      "relevant": [],
+      "category": "negative",
+      "language": "en",
+      "notes": "not in KB"
+    },
+    {
+      "id": "neg07",
+      "query": "Weather forecast for tomorrow",
+      "relevant": [],
+      "category": "negative",
+      "language": "en",
+      "notes": "not in KB"
+    },
+    {
+      "id": "neg08",
+      "query": "How to cook nasi lemak",
+      "relevant": [],
+      "category": "negative",
+      "language": "en",
+      "notes": "not in KB"
+    },
+    {
+      "id": "neg09",
+      "query": "Stock market investment advice for 2026",
+      "relevant": [],
+      "category": "negative",
+      "language": "en",
+      "notes": "not in KB"
+    },
+    {
+      "id": "neg10",
+      "query": "Medical treatment for diabetes",
+      "relevant": [],
+      "category": "negative",
+      "language": "en",
+      "notes": "not in KB"
+    },
+    {
+      "id": "dis01",
+      "query": "AI hallucinations in medical diagnosis",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:8:fd5b2de319a9f0e5"
+      ],
+      "category": "distractor",
+      "language": "en",
+      "notes": "AI term but legal context expected"
+    },
+    {
+      "id": "dis02",
+      "query": "Green energy subsidies in Germany",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:11:d15d81f7180ed06c"
+      ],
+      "category": "distractor",
+      "language": "en",
+      "notes": "green term but ESG legal context"
+    },
+    {
+      "id": "dis03",
+      "query": "Cryptocurrency trading tips and prices",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:10:b79cbac161a09581"
+      ],
+      "category": "distractor",
+      "language": "en",
+      "notes": "crypto term but regulatory context"
+    },
+    {
+      "id": "dis04",
+      "query": "Cyber bullying among teenagers",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:7:5e3cc49526a6a147"
+      ],
+      "category": "distractor",
+      "language": "en",
+      "notes": "cyber term but security law context"
+    },
+    {
+      "id": "dis05",
+      "query": "Company party planning and events",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:2:2f9a4f3ba70018b4"
+      ],
+      "category": "distractor",
+      "language": "en",
+      "notes": "company term but corporate law context"
+    },
+    {
+      "id": "abbr01",
+      "query": "PDPA",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:12:47e8e09a6f38d447"
+      ],
+      "category": "abbreviation",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "abbr02",
+      "query": "ESG reporting",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:11:d15d81f7180ed06c"
+      ],
+      "category": "abbreviation",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "abbr03",
+      "query": "NACSA cyber",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:7:5e3cc49526a6a147"
+      ],
+      "category": "abbreviation",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "abbr04",
+      "query": "MLJ citation",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:1:676c3433adc2868c"
+      ],
+      "category": "abbreviation",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "abbr05",
+      "query": "Sdn Bhd constitution",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:2:2f9a4f3ba70018b4"
+      ],
+      "category": "abbreviation",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "edge01",
+      "query": "a",
+      "relevant": [],
+      "category": "edge_case",
+      "language": "en",
+      "notes": "single char"
+    },
+    {
+      "id": "edge02",
+      "query": "the and or",
+      "relevant": [],
+      "category": "edge_case",
+      "language": "en",
+      "notes": "stopwords only"
+    },
+    {
+      "id": "edge03",
+      "query": "Malaysia",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:0:138afcaa51001429"
+      ],
+      "category": "edge_case",
+      "language": "en",
+      "notes": "broad country term"
+    },
+    {
+      "id": "edge04",
+      "query": "2025 2026",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:16:3eb1629af76afdb4"
+      ],
+      "category": "edge_case",
+      "language": "en",
+      "notes": "year-only query"
+    },
+    {
+      "id": "x01",
+      "query": "director indemnity enforceability in company articles",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:2:2f9a4f3ba70018b4"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "x02",
+      "query": "landed property sale illegality contracts act 1950",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:3:b301fdf1912bff3a"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "x03",
+      "query": "unjust enrichment period of limitation",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:4:1e3c26eef8c86d92"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "x04",
+      "query": "international law human rights enforcement",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:5:7f539ea95eb77ef2"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "x05",
+      "query": "probate administration West Malaysia estate",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:6:4a8c41255f58a921"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "x06",
+      "query": "cyber security act critical infrastructure",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:7:5e3cc49526a6a147"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "x07",
+      "query": "AI in legal profession regulation",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:8:fd5b2de319a9f0e5"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "x08",
+      "query": "arbitration stay non-parties",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:9:8dee74e0877ecd66"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "x09",
+      "query": "digital assets regulation",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:10:b79cbac161a09581"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "x10",
+      "query": "ESG greenwashing",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:11:d15d81f7180ed06c"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "x11",
+      "query": "personal data protection cross border",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:12:47e8e09a6f38d447"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "x12",
+      "query": "e-court AI case management",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:13:5d5b4766b2ff6aa1"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "x13",
+      "query": "AI governance human in the loop",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:14:8122d244cd9d3998"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "x14",
+      "query": "ASEAN comparative law",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:15:ce8a4b3f8a62e05f"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "x15",
+      "query": "legislative timeline 2026",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:16:3eb1629af76afdb4"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "x16",
+      "query": "citation policy MLJ format",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:1:676c3433adc2868c"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "x17",
+      "query": "company constitution binds members only",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:2:2f9a4f3ba70018b4"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "x18",
+      "query": "debentures landed property illegality",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:3:b301fdf1912bff3a"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "x19",
+      "query": "unjust enrichment limitation",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:4:1e3c26eef8c86d92"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "x20",
+      "query": "human rights conventions",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:5:7f539ea95eb77ef2"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": ""
+    },
+    {
+      "id": "gen_000",
+      "query": "director indemnity deed filing SSM 14 days",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:2:2f9a4f3ba70018b4"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_001",
+      "query": "outsider rights under company constitution",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:2:2f9a4f3ba70018b4"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_002",
+      "query": "section 33 Companies Act 2016 constitution contract",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:2:2f9a4f3ba70018b4"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_003",
+      "query": "Hickman v Kent Romney Marsh sheep breeders",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:2:2f9a4f3ba70018b4"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_004",
+      "query": "Beattie v EF Beattie arbitration clause director",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:2:2f9a4f3ba70018b4"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_005",
+      "query": "Rayfield v Hands member capacity obligations",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:2:2f9a4f3ba70018b4"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_006",
+      "query": "Perdana Petroleum indemnity contractual incorporation",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:2:2f9a4f3ba70018b4"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_007",
+      "query": "2025 Companies Amendment Act section 289A clawback",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:2:2f9a4f3ba70018b4"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_008",
+      "query": "company secretary advice constitutional indemnity",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:2:2f9a4f3ba70018b4"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_009",
+      "query": "Eley v Positive Government Security Life Assurance",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:2:2f9a4f3ba70018b4"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_010",
+      "query": "debenture secured by land sale illegality",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:3:b301fdf1912bff3a"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_011",
+      "query": "Contracts Act 1950 section 24 illegality",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:3:b301fdf1912bff3a"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_012",
+      "query": "National Land Code debenture enforcement",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:3:b301fdf1912bff3a"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_013",
+      "query": "landed property transfer restriction",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:3:b301fdf1912bff3a"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_014",
+      "query": "unjust enrichment limitation period Malaysia",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:4:1e3c26eef8c86d92"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_015",
+      "query": "restitution claim time bar",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:4:1e3c26eef8c86d92"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_016",
+      "query": "human rights conventions international law Malaysia",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:5:7f539ea95eb77ef2"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_017",
+      "query": "fundamental liberties enforcement",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:5:7f539ea95eb77ef2"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_018",
+      "query": "probate application West Malaysia",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:6:4a8c41255f58a921"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_019",
+      "query": "estate administration small estates",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:6:4a8c41255f58a921"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_020",
+      "query": "letters of administration",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:6:4a8c41255f58a921"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_021",
+      "query": "NACSA critical information infrastructure",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:7:5e3cc49526a6a147"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_022",
+      "query": "cyber security act 2024 NCII",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:7:5e3cc49526a6a147"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_023",
+      "query": "cyber attack reporting obligation",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:7:5e3cc49526a6a147"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_024",
+      "query": "AI hallucinations legal profession",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:8:fd5b2de319a9f0e5"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_025",
+      "query": "legal ethics AI tools",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:8:fd5b2de319a9f0e5"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_026",
+      "query": "Malaysian Bar Council AI guidelines",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:8:fd5b2de319a9f0e5"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_027",
+      "query": "stay of proceedings arbitration Act 2005",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:9:8dee74e0877ecd66"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_028",
+      "query": "non-party arbitration stay",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:9:8dee74e0877ecd66"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_029",
+      "query": "section 10 arbitration Act",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:9:8dee74e0877ecd66"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_030",
+      "query": "digital asset exchange regulation SC",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:10:b79cbac161a09581"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_031",
+      "query": "cryptocurrency Malaysia 2025",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:10:b79cbac161a09581"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_032",
+      "query": "tokenisation securities",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:10:b79cbac161a09581"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_033",
+      "query": "ESG reporting Bursa Malaysia",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:11:d15d81f7180ed06c"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_034",
+      "query": "greenwashing liability",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:11:d15d81f7180ed06c"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_035",
+      "query": "sustainability reporting mandatory",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:11:d15d81f7180ed06c"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_036",
+      "query": "personal data protection amendment 2024",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:12:47e8e09a6f38d447"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_037",
+      "query": "data breach notification 72 hours",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:12:47e8e09a6f38d447"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_038",
+      "query": "cross border data transfer",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:12:47e8e09a6f38d447"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_039",
+      "query": "data protection officer appointment",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:12:47e8e09a6f38d447"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_040",
+      "query": "e-court system Malaysia",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:13:5d5b4766b2ff6aa1"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_041",
+      "query": "AI case management",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:13:5d5b4766b2ff6aa1"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_042",
+      "query": "judicial technology",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:13:5d5b4766b2ff6aa1"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_043",
+      "query": "AI governance framework Malaysia",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:14:8122d244cd9d3998"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_044",
+      "query": "human in the loop AI",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:14:8122d244cd9d3998"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_045",
+      "query": "AI accountability",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:14:8122d244cd9d3998"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_046",
+      "query": "ASEAN legal harmonization",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:15:ce8a4b3f8a62e05f"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_047",
+      "query": "comparative law Southeast Asia",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:15:ce8a4b3f8a62e05f"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_048",
+      "query": "Malaysian legislation 2025 2026",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:16:3eb1629af76afdb4"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_049",
+      "query": "recent statutory amendments",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:16:3eb1629af76afdb4"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_050",
+      "query": "thematic cross reference legal developments",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:17:7c954380c77b9fca"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_051",
+      "query": "legal topic matrix",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:17:7c954380c77b9fca"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_052",
+      "query": "MLJ citation format",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:1:676c3433adc2868c"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_053",
+      "query": "editorial policy legal writing",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:1:676c3433adc2868c"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_054",
+      "query": "Malaysian legal developments overview",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:0:138afcaa51001429"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "gen_055",
+      "query": "legal developments 2022 2026",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:0:138afcaa51001429"
+      ],
+      "category": "paraphrase",
+      "language": "en",
+      "notes": "generated paraphrase"
+    },
+    {
+      "id": "ms_gen_000",
+      "query": "syarikat perlembagaan indemniti pengarah",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:2:2f9a4f3ba70018b4"
+      ],
+      "category": "cross_lingual",
+      "language": "ms",
+      "notes": "generated"
+    },
+    {
+      "id": "ms_gen_001",
+      "query": "debentur jualan tanah menyalahi undang-undang",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:3:b301fdf1912bff3a"
+      ],
+      "category": "cross_lingual",
+      "language": "ms",
+      "notes": "generated"
+    },
+    {
+      "id": "ms_gen_002",
+      "query": "pengayaan tidak adil tempoh had",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:4:1e3c26eef8c86d92"
+      ],
+      "category": "cross_lingual",
+      "language": "ms",
+      "notes": "generated"
+    },
+    {
+      "id": "ms_gen_003",
+      "query": "hak asasi manusia konvensyen",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:5:7f539ea95eb77ef2"
+      ],
+      "category": "cross_lingual",
+      "language": "ms",
+      "notes": "generated"
+    },
+    {
+      "id": "ms_gen_004",
+      "query": "probet pentadbiran estet",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:6:4a8c41255f58a921"
+      ],
+      "category": "cross_lingual",
+      "language": "ms",
+      "notes": "generated"
+    },
+    {
+      "id": "ms_gen_005",
+      "query": "keselamatan siber NACSA",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:7:5e3cc49526a6a147"
+      ],
+      "category": "cross_lingual",
+      "language": "ms",
+      "notes": "generated"
+    },
+    {
+      "id": "ms_gen_006",
+      "query": "AI profesion guaman",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:8:fd5b2de319a9f0e5"
+      ],
+      "category": "cross_lingual",
+      "language": "ms",
+      "notes": "generated"
+    },
+    {
+      "id": "ms_gen_007",
+      "query": "timbang tara bukan pihak",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:9:8dee74e0877ecd66"
+      ],
+      "category": "cross_lingual",
+      "language": "ms",
+      "notes": "generated"
+    },
+    {
+      "id": "ms_gen_008",
+      "query": "aset digital mata wang kripto",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:10:b79cbac161a09581"
+      ],
+      "category": "cross_lingual",
+      "language": "ms",
+      "notes": "generated"
+    },
+    {
+      "id": "ms_gen_009",
+      "query": "ESG pelaporan mandatori",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:11:d15d81f7180ed06c"
+      ],
+      "category": "cross_lingual",
+      "language": "ms",
+      "notes": "generated"
+    },
+    {
+      "id": "ms_gen_010",
+      "query": "PDPA pindaan data",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:12:47e8e09a6f38d447"
+      ],
+      "category": "cross_lingual",
+      "language": "ms",
+      "notes": "generated"
+    },
+    {
+      "id": "ms_gen_011",
+      "query": "mahkamah AI pengurusan kes",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:13:5d5b4766b2ff6aa1"
+      ],
+      "category": "cross_lingual",
+      "language": "ms",
+      "notes": "generated"
+    },
+    {
+      "id": "ms_gen_012",
+      "query": "tadbir urus AI manusia dalam gelung",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:14:8122d244cd9d3998"
+      ],
+      "category": "cross_lingual",
+      "language": "ms",
+      "notes": "generated"
+    },
+    {
+      "id": "zh_gen_000",
+      "query": "公司宪法 董事赔偿",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:2:2f9a4f3ba70018b4"
+      ],
+      "category": "cross_lingual",
+      "language": "zh",
+      "notes": "generated"
+    },
+    {
+      "id": "zh_gen_001",
+      "query": "债券 土地出售 违法",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:3:b301fdf1912bff3a"
+      ],
+      "category": "cross_lingual",
+      "language": "zh",
+      "notes": "generated"
+    },
+    {
+      "id": "zh_gen_002",
+      "query": "不当得利 时效",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:4:1e3c26eef8c86d92"
+      ],
+      "category": "cross_lingual",
+      "language": "zh",
+      "notes": "generated"
+    },
+    {
+      "id": "zh_gen_003",
+      "query": "人权公约 执行",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:5:7f539ea95eb77ef2"
+      ],
+      "category": "cross_lingual",
+      "language": "zh",
+      "notes": "generated"
+    },
+    {
+      "id": "zh_gen_004",
+      "query": "遗产管理 遗嘱认证",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:6:4a8c41255f58a921"
+      ],
+      "category": "cross_lingual",
+      "language": "zh",
+      "notes": "generated"
+    },
+    {
+      "id": "zh_gen_005",
+      "query": "网络安全法 NACSA",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:7:5e3cc49526a6a147"
+      ],
+      "category": "cross_lingual",
+      "language": "zh",
+      "notes": "generated"
+    },
+    {
+      "id": "zh_gen_006",
+      "query": "AI 法律 profession",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:8:fd5b2de319a9f0e5"
+      ],
+      "category": "cross_lingual",
+      "language": "zh",
+      "notes": "generated"
+    },
+    {
+      "id": "zh_gen_007",
+      "query": "仲裁 非当事人 中止",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:9:8dee74e0877ecd66"
+      ],
+      "category": "cross_lingual",
+      "language": "zh",
+      "notes": "generated"
+    },
+    {
+      "id": "zh_gen_008",
+      "query": "数字资产 加密货币",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:10:b79cbac161a09581"
+      ],
+      "category": "cross_lingual",
+      "language": "zh",
+      "notes": "generated"
+    },
+    {
+      "id": "zh_gen_009",
+      "query": "ESG 报告",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:11:d15d81f7180ed06c"
+      ],
+      "category": "cross_lingual",
+      "language": "zh",
+      "notes": "generated"
+    },
+    {
+      "id": "zh_gen_010",
+      "query": "PDPA 数据保护",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:12:47e8e09a6f38d447"
+      ],
+      "category": "cross_lingual",
+      "language": "zh",
+      "notes": "generated"
+    },
+    {
+      "id": "zh_gen_011",
+      "query": "AI 案件管理 法院",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:13:5d5b4766b2ff6aa1"
+      ],
+      "category": "cross_lingual",
+      "language": "zh",
+      "notes": "generated"
+    },
+    {
+      "id": "neg_gen_000",
+      "query": "What is the corporate tax rate in Malaysia?",
+      "relevant": [],
+      "category": "negative",
+      "language": "en",
+      "notes": "not in KB"
+    },
+    {
+      "id": "neg_gen_001",
+      "query": "How to apply for a driving license?",
+      "relevant": [],
+      "category": "negative",
+      "language": "en",
+      "notes": "not in KB"
+    },
+    {
+      "id": "neg_gen_002",
+      "query": "Malaysian immigration visa requirements",
+      "relevant": [],
+      "category": "negative",
+      "language": "en",
+      "notes": "not in KB"
+    },
+    {
+      "id": "neg_gen_003",
+      "query": "Stock exchange listing rules for IPO",
+      "relevant": [],
+      "category": "negative",
+      "language": "en",
+      "notes": "not in KB"
+    },
+    {
+      "id": "neg_gen_004",
+      "query": "Family law divorce proceedings custody",
+      "relevant": [],
+      "category": "negative",
+      "language": "en",
+      "notes": "not in KB"
+    },
+    {
+      "id": "neg_gen_005",
+      "query": "Criminal procedure arrest warrant",
+      "relevant": [],
+      "category": "negative",
+      "language": "en",
+      "notes": "not in KB"
+    },
+    {
+      "id": "neg_gen_006",
+      "query": "Intellectual property patent filing process",
+      "relevant": [],
+      "category": "negative",
+      "language": "en",
+      "notes": "not in KB"
+    },
+    {
+      "id": "neg_gen_007",
+      "query": "Employment termination notice period",
+      "relevant": [],
+      "category": "negative",
+      "language": "en",
+      "notes": "not in KB"
+    },
+    {
+      "id": "neg_gen_008",
+      "query": "Land title transfer process",
+      "relevant": [],
+      "category": "negative",
+      "language": "en",
+      "notes": "not in KB"
+    },
+    {
+      "id": "neg_gen_009",
+      "query": "Tax audit procedures",
+      "relevant": [],
+      "category": "negative",
+      "language": "en",
+      "notes": "not in KB"
+    },
+    {
+      "id": "neg_gen_010",
+      "query": "Bankruptcy proceedings",
+      "relevant": [],
+      "category": "negative",
+      "language": "en",
+      "notes": "not in KB"
+    },
+    {
+      "id": "neg_gen_011",
+      "query": "Company winding up",
+      "relevant": [],
+      "category": "negative",
+      "language": "en",
+      "notes": "not in KB"
+    },
+    {
+      "id": "neg_gen_012",
+      "query": "Marriage registration requirements",
+      "relevant": [],
+      "category": "negative",
+      "language": "en",
+      "notes": "not in KB"
+    },
+    {
+      "id": "neg_gen_013",
+      "query": "Citizenship application",
+      "relevant": [],
+      "category": "negative",
+      "language": "en",
+      "notes": "not in KB"
+    },
+    {
+      "id": "neg_gen_014",
+      "query": "Passport renewal process",
+      "relevant": [],
+      "category": "negative",
+      "language": "en",
+      "notes": "not in KB"
+    },
+    {
+      "id": "dis_gen_000",
+      "query": "artificial intelligence medical",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:8:fd5b2de319a9f0e5"
+      ],
+      "category": "distractor",
+      "language": "en",
+      "notes": "generated distractor"
+    },
+    {
+      "id": "dis_gen_001",
+      "query": "green technology subsidies",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:11:d15d81f7180ed06c"
+      ],
+      "category": "distractor",
+      "language": "en",
+      "notes": "generated distractor"
+    },
+    {
+      "id": "dis_gen_002",
+      "query": "blockchain technology",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:10:b79cbac161a09581"
+      ],
+      "category": "distractor",
+      "language": "en",
+      "notes": "generated distractor"
+    },
+    {
+      "id": "dis_gen_003",
+      "query": "cyber attack prevention",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:7:5e3cc49526a6a147"
+      ],
+      "category": "distractor",
+      "language": "en",
+      "notes": "generated distractor"
+    },
+    {
+      "id": "dis_gen_004",
+      "query": "company annual dinner planning",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:2:2f9a4f3ba70018b4"
+      ],
+      "category": "distractor",
+      "language": "en",
+      "notes": "generated distractor"
+    },
+    {
+      "id": "syn_gen_000",
+      "query": "PDPA and AI governance combined obligations",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:12:47e8e09a6f38d447",
+        "kb:malaysian-legal-developments-2022-2026:14:8122d244cd9d3998"
+      ],
+      "category": "multi_section",
+      "language": "en",
+      "notes": "generated"
+    },
+    {
+      "id": "syn_gen_001",
+      "query": "Cyber security and digital assets regulation",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:7:5e3cc49526a6a147",
+        "kb:malaysian-legal-developments-2022-2026:10:b79cbac161a09581"
+      ],
+      "category": "multi_section",
+      "language": "en",
+      "notes": "generated"
+    },
+    {
+      "id": "syn_gen_002",
+      "query": "ESG and ASEAN comparative law",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:11:d15d81f7180ed06c",
+        "kb:malaysian-legal-developments-2022-2026:15:ce8a4b3f8a62e05f"
+      ],
+      "category": "multi_section",
+      "language": "en",
+      "notes": "generated"
+    },
+    {
+      "id": "syn_gen_003",
+      "query": "Judicial AI and legal profession AI",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:13:5d5b4766b2ff6aa1",
+        "kb:malaysian-legal-developments-2022-2026:8:fd5b2de319a9f0e5"
+      ],
+      "category": "multi_section",
+      "language": "en",
+      "notes": "generated"
+    },
+    {
+      "id": "syn_gen_004",
+      "query": "Company constitution and debentures property",
+      "relevant": [
+        "kb:malaysian-legal-developments-2022-2026:2:2f9a4f3ba70018b4",
+        "kb:malaysian-legal-developments-2022-2026:3:b301fdf1912bff3a"
+      ],
+      "category": "multi_section",
+      "language": "en",
+      "notes": "generated"
+    }
+  ]
+}

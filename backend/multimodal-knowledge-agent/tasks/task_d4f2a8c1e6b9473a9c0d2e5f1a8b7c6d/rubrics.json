@@ -1,0 +1,92 @@
+﻿{
+  "criterion 1": {
+    "description": "Returns the audit as response text (not an attached file) and uses the six required headings in this exact order: # LAWMATE REPOSITORY AUDIT, ## 1. PLATFORM SNAPSHOT, ## 2. WORKER INVENTORY, ## 3. ROUTE SURFACE, ## 4. DATA MODEL SURFACE, ## 5. DOCUMENTATION DRIFT, ## 6. RECOMMENDED NEXT ACTIONS.",
+    "justification": "Prompt requires a text response and specifies the exact section headings and order.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 2,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 2": {
+    "description": "Section 1 states repo name `lawmate` (LegAi-My), version `1.0.9`, license `MIT`, author `Kurnia`, Node engine `>=24`, and the five stack components: frontend `Next.js 16 + React 19 + TypeScript 7 + Tailwind 4`, backend `FastAPI (per README) + BullMQ worker processes (Node.js)`, database `PostgreSQL + pgVector (Prisma 7, vector(1536))`, queue `Redis + BullMQ`, LLM `Ollama (llama3.1, mxbai-embed-large)`.",
+    "justification": "All values are present in lawmate_repo_snapshot.json/package metadata; prompt requires them to be stated.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 3,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 3": {
+    "description": "Section 1 includes a Markdown table with columns `Metric | Value | Source` containing rows for Prisma models = 43 (source prisma/schema.prisma), worker files = 13 (source workers/), LegAI top-level route dirs = 11 (source app/legai/), dashboard route dirs = 14 (source app/legai/(dashboard)/), agent subroutes = 8 (source app/legai/(dashboard)/agents/).",
+    "justification": "Counts and sources are in lawmate_repo_snapshot.csv/json; prompt specifies the table columns and required rows.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 3,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 4": {
+    "description": "Section 2 lists all 13 worker files in alphabetical order and for each includes the file name, queue name, agent label (or `none` for ai-developer.js), and a responsibility summary consistent with the snapshot notes; ends with a total count of 13.",
+    "justification": "Worker inventory is fully enumerated in lawmate_repo_snapshot.json; alphabetical ordering and per-worker fields are explicitly requested.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 4,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 5": {
+    "description": "Section 3 groups exact route strings from the snapshot under subheadings `Top-level`, `Dashboard`, and `Agent console`. Top-level contains /legai/agent, /legai/alerts, /legai/analytics, /legai/billing, /legai/clients, /legai/compliance, /legai/draft, /legai/governance, /legai/insights, /legai/monitor, /legai/profile. Dashboard contains /legai/agents, /legai/analysis, /legai/assistant, /legai/automations, /legai/contracts, /legai/debate, /legai/documents, /legai/hitl, /legai/matters, /legai/research, /legai/risk, /legai/saved, /legai/search, /legai/settings. Agent console contains /legai/agents/[agentId], /legai/agents/analytics, /legai/agents/audit, /legai/agents/budget, /legai/agents/live, /legai/agents/registry, /legai/agents/runs, /legai/agents/skills. No route strings are invented or omitted.",
+    "justification": "Route lists are derivable from repo_tree.txt and lawmate_repo_snapshot.json; prompt requires exact strings and the three groupings.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 4,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 6": {
+    "description": "Section 4 states total Prisma model count as 43 and lists all 43 model names in schema order as a comma-separated line matching: Organisation, User, Session, VectorDoc, AuditLog, DraftDocument, CitationReference, EvidenceReference, DraftJob, DraftAnalysis, UserConsent, DebateTranscript, IndexStats, LegalDocument, Client, Matter, Contract, MatterEvent, AgentAction, RiskScore, Alert, AIGovernanceLog, Device, PairingRequest, ProviderConfig, KeyAuditLog, ModelRoutingConfig, Subscription, CreditAccount, CreditTransaction, Promotion, PaymentCustomer, PaymentRecord, PaymentRefund, PaymentAuditLog, PaymentWebhookEvent, PaymentProviderAccount, PaymentRoutingRule, CountryConfig, TaxRule, Invoice, InvoiceItem, PlanPrice.",
+    "justification": "Model count and schema-order names are present in snapshot/repo_tree; prompt requires exact count and schema-order listing.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 3,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 7": {
+    "description": "Section 4 assigns every one of the 43 models to exactly one of the five named groups (Auth/Tenancy, Legal/RAG, Workflow/Audit, Agent/Governance, Billing/Payments) with no omissions or duplicates. A valid grouping consistent with names is: Auth/Tenancy={Organisation, User, Session, Device, PairingRequest}; Legal/RAG={VectorDoc, LegalDocument, CitationReference, EvidenceReference, Client, Matter, Contract, MatterEvent}; Workflow/Audit={AuditLog, DraftDocument, DraftJob, DraftAnalysis, UserConsent, DebateTranscript, IndexStats, Alert, RiskScore}; Agent/Governance={AgentAction, AIGovernanceLog, ProviderConfig, KeyAuditLog, ModelRoutingConfig}; Billing/Payments={Subscription, CreditAccount, CreditTransaction, Promotion, PaymentCustomer, PaymentRecord, PaymentRefund, PaymentAuditLog, PaymentWebhookEvent, PaymentProviderAccount, PaymentRoutingRule, CountryConfig, TaxRule, Invoice, InvoiceItem, PlanPrice}.",
+    "justification": "Prompt requires five named groups and that every model appear in exactly one group; grouping must be evidenced by model names.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 4,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 8": {
+    "description": "Section 5 identifies exactly the three drift items supported by the snapshot: (1) workers/queues count drift (README 12 workers/11 queues vs 13 worker files including legal-sandbox.js and ai-developer.js), (2) Prisma model count drift (README 17 vs 43), (3) route drift (README /dashboard/* vs observed /legai/*, no top-level app/dashboard). Each item includes Observed, Evidence, and Impact bullets and no unsupported drift items are added.",
+    "justification": "The three drift items are explicitly listed in lawmate_repo_snapshot.json driftNotes; prompt forbids unsupported drift items.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 4,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 9": {
+    "description": "Section 6 provides exactly three recommended next actions, each explicitly tied to one of the Section 5 drift items, and each includes a concrete verification command or file to check (e.g., inspect workers/ or package scripts, inspect prisma/schema.prisma, inspect app/legai/).",
+    "justification": "Prompt requires exactly three next actions tied to drift items with a concrete verification command or file.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 3,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 10": {
+    "description": "The report contains no invented files/routes/models/workers/versions and no emojis, and uses `-` for bullets; Markdown tables appear only in Section 1 (and nowhere else unless required by the headings themselves).",
+    "justification": "Prompt constraints: do not invent facts, no emojis, use `-` for bullets, Markdown tables only where requested (Section 1).",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 2,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  }
+}

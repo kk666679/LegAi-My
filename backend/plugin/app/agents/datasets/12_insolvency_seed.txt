@@ -1,0 +1,59 @@
+# INSOLVENCY LAW SEED DATASET (Malaysian)
+
+DOCUMENT TYPE: BRIEF
+
+Section: HELD:
+A creditor may present a bankruptcy petition against a debtor who has committed an act of bankruptcy and whose debt exceeds the statutory minimum. The court may make a bankruptcy order if satisfied that the debt is owing and the act of bankruptcy is established.
+
+Section: Ratio:
+Failure to comply with a bankruptcy notice within 7 days of service constitutes an act of bankruptcy under section 3(1)(i) of the Insolvency Act 1967. The creditor must serve the bankruptcy notice personally or by substituted service as permitted by the court.
+
+Section: FACTS:
+A creditor obtained judgment for RM 150,000 against a debtor. The creditor served a bankruptcy notice on the debtor. The debtor failed to comply within 7 days. The creditor presents a bankruptcy petition. The debtor disputes the debt and applies to set aside the bankruptcy notice.
+
+Section: ISSUES:
+(1) Whether the bankruptcy notice was validly served.
+(2) Whether the debtor has committed an act of bankruptcy.
+(3) Whether the court should exercise discretion to dismiss the petition.
+
+Section: DECISION:
+Valid service of the bankruptcy notice is a jurisdictional requirement. Failure to comply within 7 days constitutes an act of bankruptcy. The court has discretion to dismiss the petition if the debtor establishes a genuine triable issue as to the debt. A bankruptcy order is made if no valid defence is raised.
+
+---
+
+Insolvency Law Brief (Sample)
+
+Citation: [2022] 2 MLJ 180 (High Court)
+Court: High Court of Malaya — Insolvency Division
+Area of Law: Insolvency Law — Bankruptcy
+
+1. Applicable Statutes
+- Insolvency Act 1967 (as amended by Insolvency (Amendment) Act 2017)
+- Insolvency Act 1967, s 3: Acts of bankruptcy
+- Insolvency Act 1967, s 5: Minimum debt threshold (RM 100,000 from 2017)
+- Insolvency Act 1967, s 6: Bankruptcy petition
+- Insolvency Act 1967, s 33: Automatic discharge after 3 years (2017 amendment)
+- Companies Act 2016, s 465: Winding up — just and equitable ground
+- Companies Act 2016, s 466: Winding up — inability to pay debts
+
+2. Acts of Bankruptcy (s 3)
+2.1 Failure to comply with bankruptcy notice within 7 days.
+2.2 Fraudulent conveyance of property.
+2.3 Departure from Malaysia with intent to defraud creditors.
+2.4 Execution levied on goods and goods remain unsold for 21 days.
+
+3. Corporate Insolvency
+3.1 Winding up petition: Creditor must establish debt exceeds RM 10,000 and company unable to pay.
+3.2 Statutory demand: 21 days to pay before petition may be presented.
+3.3 Judicial management: Alternative to winding up — moratorium while restructuring.
+3.4 Corporate voluntary arrangement (CVA): Scheme of arrangement with creditors.
+
+4. Key Authorities
+- Re Tan Sri Dato' Seri Vincent Tan Chee Yioun [2019] 1 MLJ 1 (High Court)
+- Perwira Affin Bank Bhd v Lim Ah Hee [2004] 2 MLJ 1 (Federal Court)
+- Dato' Seri Khalid bin Abu Bakar v Arab-Malaysian Finance Bhd [2009] 3 MLJ 1 (Court of Appeal)
+
+5. Relief Sought
+Bankruptcy order; Appointment of Director General of Insolvency as trustee; Vesting of property in trustee.
+
+Prepared: 2025-06-01

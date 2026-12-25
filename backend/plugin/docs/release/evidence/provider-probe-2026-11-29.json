@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-11-29T16:58:08+08:00",
+  "commit": "95510308dc4da2f343171ea196191138165eb8a1",
+  "database": {
+    "ok": true
+  },
+  "probes": [
+    {
+      "name": "ollama_tags",
+      "ok": true,
+      "status_code": 200,
+      "body": "{\"models\":[]}"
+    },
+    {
+      "name": "ollama_embed_api",
+      "ok": false,
+      "status_code": 404,
+      "body": "{\"error\":\"model 'bge-m3' not found\"}"
+    },
+    {
+      "name": "ollama_embeddings_api",
+      "ok": false,
+      "status_code": 404,
+      "body": "{\"error\":\"model \\\"bge-m3\\\" not found, try pulling it first\"}"
+    },
+    {
+      "name": "ollama_v1_embeddings",
+      "ok": false,
+      "status_code": 404,
+      "body": "{\"error\":{\"message\":\"model 'bge-m3' not found\",\"type\":\"not_found_error\",\"param\":null,\"code\":null}}\n"
+    },
+    {
+      "name": "ollama_chat",
+      "ok": false,
+      "status_code": 404,
+      "body": "{\"error\":\"model 'qwen3.5' not found\"}"
+    },
+    {
+      "name": "tgi_small",
+      "ok": false,
+      "error": "All connection attempts failed"
+    },
+    {
+      "name": "tgi_large",
+      "ok": false,
+      "error": "All connection attempts failed"
+    }
+  ]
+}

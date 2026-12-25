@@ -1,0 +1,56 @@
+# LAND LAW / NATIONAL LAND CODE SEED DATASET (Malaysian)
+
+DOCUMENT TYPE: BRIEF
+
+Section: HELD:
+The National Land Code 1965 (NLC) governs all dealings in land in Peninsular Malaysia. The Torrens system of land registration confers indefeasibility of title on a registered proprietor subject to the exceptions in section 340(2) NLC.
+
+Section: Ratio:
+A registered proprietor obtains indefeasible title upon registration. However, title obtained by fraud, misrepresentation, or forgery is defeasible. A bona fide purchaser for value without notice of the fraud acquires an indefeasible title: immediate indefeasibility applies in Malaysia following Tan Ying Hong v Tan Sian San [2010] 2 MLJ 1 (Federal Court).
+
+Section: FACTS:
+A fraudster forged the registered proprietor's signature on a memorandum of transfer and registered himself as proprietor. He then sold the land to a bona fide purchaser for value who had no notice of the fraud. The original proprietor seeks to recover the land.
+
+Section: ISSUES:
+(1) Whether the bona fide purchaser obtains indefeasible title under the NLC.
+(2) Whether immediate or deferred indefeasibility applies in Malaysia.
+(3) What remedies are available to the original proprietor.
+
+Section: DECISION:
+Malaysia applies immediate indefeasibility. The bona fide purchaser for value without notice obtains indefeasible title upon registration notwithstanding the fraud of the immediate transferor. The original proprietor's remedy lies in damages against the fraudster, not recovery of the land.
+
+---
+
+Land Law Brief (Sample)
+
+Citation: [2010] 2 MLJ 1 (Federal Court)
+Court: Federal Court of Malaysia
+Area of Law: Land Law — Indefeasibility of Title
+
+1. Applicable Statutes
+- National Land Code 1965, s 340: Indefeasibility of title
+- National Land Code 1965, s 340(2): Exceptions — fraud, misrepresentation, forgery
+- National Land Code 1965, s 340(3): Bona fide purchaser protection
+- National Land Code 1965, s 206: Dealings — registration requirement
+- Specific Relief Act 1950, s 52: Perpetual injunction
+
+2. Indefeasibility Principles
+2.1 Immediate indefeasibility: Title is indefeasible upon registration even if the immediate transferor obtained title by fraud.
+2.2 Deferred indefeasibility (rejected in Malaysia): Title only becomes indefeasible after a subsequent bona fide transfer.
+2.3 Exceptions to indefeasibility: Fraud, misrepresentation, forgery, insufficient consideration, or breach of trust.
+
+3. Caveats
+3.1 Private caveat (s 322): Protects an interest pending resolution of a dispute.
+3.2 Registrar's caveat (s 319): Entered by the Registrar to protect public interest.
+3.3 Lien-holder's caveat (s 330): Protects a lien over land.
+
+4. Key Authorities
+- Tan Ying Hong v Tan Sian San [2010] 2 MLJ 1 (Federal Court) — immediate indefeasibility confirmed
+- Adorna Properties Sdn Bhd v Boonsom Boonyanit [2001] 1 MLJ 241 (Federal Court) — overruled by Tan Ying Hong
+- Kamarulzaman bin Omar v Yakub bin Husin [1988] 3 MLJ 281 (Supreme Court)
+- Loke Yew v Port Swettenham Rubber Co Ltd [1913] AC 491 (Privy Council — persuasive)
+
+5. Relief Sought
+Declaration of indefeasible title; Injunction restraining dealings; Damages against fraudster.
+
+Prepared: 2025-06-01

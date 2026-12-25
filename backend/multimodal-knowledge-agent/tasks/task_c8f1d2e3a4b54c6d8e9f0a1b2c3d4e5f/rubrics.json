@@ -1,0 +1,74 @@
+﻿{
+  "criterion 1": {
+    "description": "Returns the audit as response text (not an attached file) and uses the six required headings in this exact order: # AGENT DATASETS AUDIT, ## 1. DATASET PACK SNAPSHOT, ## 2. FILE INVENTORY, ## 3. JSON EVAL / USE-CASE DATASETS, ## 4. SEED CORPUS COVERAGE, ## 5. READINESS NOTES / RISKS, ## 6. RECOMMENDED NEXT ACTIONS.",
+    "justification": "Prompt requires a text response and specifies exact headings and order.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 2,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 2": {
+    "description": "Section 1 states component path `backend/plugin/app/agents/datasets` and totals: total files 20, JSON files 5, text files 14, markdown files 1, total bytes 60399, JSON item count 49; and includes a Markdown table `Metric | Value` containing those six rows.",
+    "justification": "Totals are in lawmate_plugin_agent_datasets_snapshot.json; prompt requires the path and table rows.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 3,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 3": {
+    "description": "Section 2 lists every file in alphabetical order in a Markdown table with columns `File | Type | Bytes | Items`, including correct bytes and `-` for non-JSON item counts; covers all 20 files from the snapshot.",
+    "justification": "The snapshot provides the authoritative file inventory; prompt requires full alphabetical table.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 4,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 4": {
+    "description": "Section 3 covers all five JSON datasets (adversarial_test_vectors.json, gold_eval_dataset.json, use-cases.json, use-cases-02.json, use-cases-03.json) and for each states purpose, item count, and schema exactly as evidenced by the snapshot (items 10,10,10,9,10 respectively).",
+    "justification": "JSON dataset metadata is explicit in the snapshot; prompt requires each dataset's purpose/item count/schema.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 4,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 5": {
+    "description": "Section 4 lists the 13 domain seed `.txt` files in filename order (01_contracts_seed.txt through 13_intellectual_property_seed.txt) and states they are plain text domain seed corpora for ingestion/indexing experiments; also mentions `sample-contracts.txt` separately as a small sample contract text.",
+    "justification": "Seed corpus set and sample-contracts.txt are evidenced in snapshot; prompt requires this separation.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 3,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 6": {
+    "description": "Section 5 includes all three snapshot notes as readiness notes/risks: (1) gold_eval_dataset.json is QA-oriented and not retrieval-ground-truth (no relevant_chunk_ids), (2) adversarial vectors are synthetic safety probes (PII/citation fabrication/scope/injection), (3) seed .txt files cover 13 Malaysian legal domains for ingestion/indexing experiments. Each has Observed and Impact bullets.",
+    "justification": "The snapshot notes are the only evidenced readiness/risk notes; prompt requires them as Observed/Impact bullets.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 4,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 7": {
+    "description": "Section 6 provides exactly three recommended next actions, each tied to a Section 5 note/risk, and each includes a concrete verification command or file to check.",
+    "justification": "Prompt requires exactly three concrete next actions tied to Section 5 notes/risks.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 3,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  },
+  "criterion 8": {
+    "description": "Report contains no invented files/counts/schemas/capabilities and no emojis; uses `-` for bullets; Markdown tables appear only in Sections 1 and 2.",
+    "justification": "Prompt constraints prohibit invention/emojis and limit tables to requested sections.",
+    "weight": "Primary objective(s)",
+    "criterion_tags": [],
+    "criterion_weight": 2,
+    "grading_target": "All output (modified files and final message in console)",
+    "dependencies": []
+  }
+}

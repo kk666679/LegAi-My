@@ -1,0 +1,39 @@
+# TORT / LIMITATION SEED DATASET (Malaysian)
+
+DOCUMENT TYPE: BRIEF
+
+Section: HELD:
+Limitation periods for tort claims require timely initiation based on accrual of cause of action.
+
+Section: Ratio:
+A claimant must file within the statutory period; otherwise the claim may be barred.
+
+Section: FACTS:
+A plaintiff suffered loss due to an alleged negligence event.
+
+Section: ISSUES:
+When the cause of action accrued and what limitation period applies.
+
+Section: DECISION:
+Limitation runs from accrual; late filing may result in dismissal.
+
+---
+
+Tort / Limitation (Sample Brief)
+
+1. Material Facts
+The alleged negligence occurred on 1 Jan 2021. The plaintiff discovered the loss on 1 Jun 2021.
+
+2. Legal Issues
+2.1 Accrual of cause of action.
+2.2 Limitation period.
+
+3. Submissions (Sample)
+The claim should be considered within the limitation period measured from accrual. The defendant may argue time-bar if filed beyond the statutory limitation.
+
+4. Relief Sought
+Damages for loss and costs.
+
+Prepared: 2025-05-01
+
+
