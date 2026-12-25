@@ -40,7 +40,7 @@ function isRetrievalCourtLevel(value: string): value is keyof typeof RETRIEVAL_C
 export function ResearchHomePage() {
   const router = useRouter();
   const [query, setQuery] = React.useState("");
-  const [queuedJob, setQueuedJob] = React.useState<{ jobId?: string; traceId: string } | null>(null);
+  const [searchResult, setSearchResult] = React.useState<any | null>(null);
   const [searchError, setSearchError] = React.useState<string | null>(null);
   const [scope, setScope] = React.useState<ResearchScope>({
     jurisdictions: ["MY"],
@@ -48,7 +48,7 @@ export function ResearchHomePage() {
     includeSecondary: false,
   });
 
-  const retrieval = apiClient.agents.retrieve.useMutation();
+  const retrieval = apiClient.research.search.useMutation();
   const { sessions, stats } = useResearch({ scope: "recent" });
   const metrics = React.useMemo(() => toDashboardMetrics(stats), [stats]);
   const savedItems = React.useMemo(() => toDashboardSavedItems(sessions), [sessions]);
@@ -58,31 +58,16 @@ export function ResearchHomePage() {
     const searchQuery = query.trim();
     if (!searchQuery || retrieval.isPending) return;
 
-    setQueuedJob(null);
-    setSearchError(null);
+      setSearchResult(null);
+      setSearchError(null);
     try {
-      const selectedCourtLevel = scope.courtLevels?.length === 1 ? scope.courtLevels[0] : undefined;
-      const selectedCourt =
-        selectedCourtLevel && isRetrievalCourtLevel(selectedCourtLevel)
-          ? RETRIEVAL_COURT_FILTERS[selectedCourtLevel]
-          : undefined;
       const result = await retrieval.mutateAsync({
         query: searchQuery,
-        filters: {
-          ...(selectedCourt ? { court: selectedCourt } : {}),
-          ...(scope.dateFrom ? { dateFrom: scope.dateFrom } : {}),
-          ...(scope.dateTo ? { dateTo: scope.dateTo } : {}),
-        },
-        topK: 10,
+        jurisdiction: "MY",
+        limit: 10,
       });
-      if (typeof result.traceId !== "string") {
-        throw new Error("The retrieval service returned an invalid job response");
-      }
-      setQueuedJob({
-        ...(typeof result.jobId === "string" ? { jobId: result.jobId } : {}),
-        traceId: result.traceId,
-      });
-      toast.success("Research retrieval queued");
+      setSearchResult(result);
+      toast.success("Research completed");
     } catch (e) {
       const message = e instanceof Error ? e.message : "Could not queue research retrieval";
       setSearchError(message);
@@ -117,16 +102,37 @@ export function ResearchHomePage() {
           </p>
         ) : null}
 
-        {queuedJob ? (
-          <div className="mt-3 rounded-lg border border-border/60 bg-muted/30 p-3 text-sm" role="status">
-            <p className="font-medium">Retrieval job queued</p>
-            <p className="mt-1 text-muted-foreground">
-              The backend accepted this search, but this UI cannot yet retrieve completed results or save research sessions.
-              Only date filters and a single supported court filter are sent; jurisdiction and source-type filters are not applied.
+        {searchResult ? (
+          <div className="mt-3 rounded-lg border border-border/60 bg-muted/30 p-3 text-sm space-y-2" role="status">
+            <p className="font-medium">
+              {searchResult.verification_status === "verified" ? "Verified" : searchResult.verification_status === "refused_unverified" ? "Refused" : "Draft (unverified)"}
+              {searchResult.requires_human_approval ? " · requires human approval" : ""}
             </p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {queuedJob.jobId ? `Job ${queuedJob.jobId} · ` : ""}Trace {queuedJob.traceId}
-            </p>
+            {Array.isArray(searchResult.warnings) && searchResult.warnings.length > 0 ? (
+              <ul className="list-disc pl-5 text-xs text-muted-foreground">
+                {searchResult.warnings.map((w: string, i: number) => <li key={i}>{w}</li>)}
+              </ul>
+            ) : null}
+            {Array.isArray(searchResult.citations) && searchResult.citations.length > 0 ? (
+              <div className="space-y-1">
+                <p className="text-xs font-medium">Citations</p>
+                {searchResult.citations.map((c: any, i: number) => (
+                  <div key={i} className="rounded border border-border/40 p-2 text-xs">
+                    <span className="font-medium">{c.citation}</span>
+                    <span className="ml-2 text-muted-foreground">[{c.status}]</span>
+                    {c.provenance?.snapshot_hash ? (
+                      <span className="ml-2 text-muted-foreground">snapshot {c.provenance.snapshot_hash.slice(0, 12)}</span>
+                    ) : null}
+                    {Array.isArray(c.reasons) && c.reasons.length > 0 ? (
+                      <p className="mt-1 text-muted-foreground">{c.reasons.join("; ")}</p>
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+            ) : null}
+            {Array.isArray(searchResult.results) && searchResult.results.length > 0 ? (
+              <p className="text-xs text-muted-foreground">{searchResult.results.length} result(s) returned.</p>
+            ) : null}
           </div>
         ) : null}
 

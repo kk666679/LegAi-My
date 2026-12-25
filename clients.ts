@@ -103,6 +103,10 @@ function resolveFastApiEndpoint(namespace: string, procedure: string, input?: un
     }
   }
 
+  if (namespace === "research") {
+    if (procedure === "search") return { path: "/v1/research/search", method: "POST" };
+  }
+
   if (namespace === "drafting") {
     if (procedure === "quality") return { path: "/v1/drafting/quality", method: "POST" };
     if (procedure === "listEvidence") return { path: "/v1/drafting/evidence", method: "GET" };

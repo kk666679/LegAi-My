@@ -1,9 +1,9 @@
 # LAWMATE ⚖️🤖
 
-![Version](https://img.shields.io/badge/version-1.2.2-blue?style=flat)
-![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat&logo=next.js)
+![Version](https://img.shields.io/badge/version-1.2.6-blue?style=flat)
+![Next.js](https://img.shields.io/badge/Next.js-16.5.3-black?style=flat&logo=next.js)
 ![Node](https://img.shields.io/badge/Node-%3E%3D24-green?style=flat&logo=node.js)
-![TypeScript](https://img.shields.io/badge/TypeScript-7-blue?style=flat&logo=typescript)
+![TypeScript](https://img.shields.io/badge/TypeScript-7.1.2-blue?style=flat&logo=typescript)
 ![Prisma](https://img.shields.io/badge/Prisma-7-2D3748?style=flat&logo=prisma)
 ![License](https://img.shields.io/badge/License-MIT-yellow?style=flat)
 
