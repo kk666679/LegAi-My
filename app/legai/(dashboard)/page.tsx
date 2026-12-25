@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { MetricCard } from "@/components/shared";
+import { MatterStatusChart } from "@/components/charts";
 import {
   Briefcase, FileText, FileCheck, Clock, AlertTriangle, Activity, Sparkles,
 } from "lucide-react";
@@ -90,6 +91,18 @@ export default function OverviewPage() {
         onOpenTask={(t) => router.push("/legai/matters")}
       />
 
+      <Card>
+        <CardHeader><CardTitle className="text-base">Matter status distribution</CardTitle></CardHeader>
+        <CardContent>
+          <MatterStatusChart data={[
+            { status: "open", count: defaultStats.open },
+            { status: "on-hold", count: defaultStats.onHold },
+            { status: "pending", count: defaultStats.pending },
+            { status: "closed", count: defaultStats.closed },
+          ]} />
+        </CardContent>
+      </Card>
+
       {/* Recent activity */}
       <Card>
         <CardHeader>
@@ -102,3 +115,5 @@ export default function OverviewPage() {
     </div>
   );
 }
+
+

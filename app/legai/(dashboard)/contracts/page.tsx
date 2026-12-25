@@ -4,7 +4,6 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { apiClient } from "@/clients";
 import { ContractsShell, ContractsHeader, ContractsNavigation, ContractsToolbar, ContractLibrary, ContractLoading, ContractError, ContractEmpty } from "@/components/contracts";
-import { PageHeader } from "@/components/shared";
 
 export default function ContractsPage() {
   const router = useRouter();
@@ -27,13 +26,13 @@ export default function ContractsPage() {
 
   return (
     <ContractsShell
-      header={<ContractsHeader title="Contracts" subtitle="Contract lifecycle management" />}
+      header={<ContractsHeader title="Contracts" description="Contract lifecycle management" />}
       navigation={<ContractsNavigation />}
       toolbar={<ContractsToolbar end={<button className="rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground" onClick={() => router.push("/legai/contracts/new")}>New contract</button>} />}
     >
       {isLoading && <ContractLoading />}
-      {error && <ContractError message={(error as Error).message} onRetry={() => refetch()} />}
-      {!isLoading && !error && mapped.length === 0 && <ContractEmpty onNew={() => router.push("/legai/contracts/new")} />}
+      {error && <ContractError description={(error as Error).message} onRetry={() => refetch()} />}
+      {!isLoading && !error && mapped.length === 0 && <ContractEmpty primaryAction={{ label: "New contract", onClick: () => router.push("/legai/contracts/new") }} />}
       {!isLoading && !error && mapped.length > 0 && (
         <ContractLibrary contracts={mapped as any} onOpen={(c: any) => router.push(`/legai/contracts/${c.id}`)} />
       )}

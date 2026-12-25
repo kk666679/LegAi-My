@@ -83,9 +83,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = useCallback(
     async (email: string, password: string) => {
-      const res = await loginMut.mutateAsync({ email, password });
+      const res = await loginMut.mutateAsync({ email: email.trim(), password });
       const data = res as { access_token?: string; token?: string };
-      persist(data.access_token ?? data.token ?? "");
+      const accessToken = data.access_token ?? data.token ?? "";
+      if (!accessToken) {
+        throw new Error("Login succeeded but no session token was returned.");
+      }
+      persist(accessToken);
     },
     [loginMut, persist],
   );
@@ -98,9 +102,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       orgName: string;
       orgSlug: string;
     }) => {
-      const res = await signupMut.mutateAsync(input);
+      const res = await signupMut.mutateAsync({
+        ...input,
+        email: input.email.trim(),
+        name: input.name?.trim(),
+        orgName: input.orgName.trim(),
+        orgSlug: input.orgSlug.trim(),
+      });
       const data = res as { access_token?: string; token?: string };
-      persist(data.access_token ?? data.token ?? "");
+      const accessToken = data.access_token ?? data.token ?? "";
+      if (!accessToken) {
+        throw new Error("Signup succeeded but no session token was returned.");
+      }
+      persist(accessToken);
     },
     [signupMut, persist],
   );

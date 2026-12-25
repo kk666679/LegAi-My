@@ -12,7 +12,7 @@ export default function AutomationsPage() {
 
   return (
     <AutomationShell
-      header={<AutomationHeader title="Automations" subtitle="Workflow automation centre" />}
+      header={<AutomationHeader workflowName="Automations" />}
       toolbar={<AutomationToolbar />}
       canvas={
         <div className="p-4">

@@ -119,7 +119,7 @@ export function Navbar() {
           ))}
           <li className="mt-2 flex flex-col gap-2 border-t border-border/70 pt-4">
             <Link
-              href="/legai"
+              href="/legai/login"
               onClick={() => setOpen(false)}
               className="rounded-lg border border-border/70 px-4 py-3 text-center text-sm font-semibold text-foreground"
             >
@@ -133,7 +133,7 @@ export function Navbar() {
               Drafting Studio
             </Link>
             <Link
-              href="/legai"
+              href="/legai/login"
               onClick={() => setOpen(false)}
               className="rounded-lg bg-gradient-to-r from-[hsl(var(--brand-blue))] to-[hsl(var(--brand-indigo))] px-4 py-3 text-center text-sm font-semibold text-primary-foreground"
             >

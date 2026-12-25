@@ -23,10 +23,6 @@ export default function MatterDetailPage() {
       <PageHeader
         title={m.title ?? m.name ?? "Matter"}
         description={m.description ?? m.matterNumber ?? id}
-        breadcrumbs={[
-          { label: "Matters", href: "/legai/matters" },
-          { label: m.title ?? "Matter" },
-        ]}
       />
       <div className="grid gap-4 md:grid-cols-2">
         <Card>

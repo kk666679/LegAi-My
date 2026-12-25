@@ -143,12 +143,26 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
         {/* Desktop sidebar */}
         <aside
           className={cn(
-            "hidden md:flex flex-col border-r border-border/60 bg-card/40 backdrop-blur transition-[width] duration-200",
+            "relative hidden md:flex flex-col border-r border-border/60 bg-card/40 backdrop-blur transition-[width] duration-200",
             collapsed ? "w-16" : ""
           )}
           style={collapsed ? undefined : { width }}
         >
           {SidebarContent}
+          {!collapsed && (
+            <div
+              className="absolute right-0 top-0 h-full w-1 cursor-col-resize hover:bg-primary/40"
+              onMouseDown={(e) => {
+                e.preventDefault();
+                const startX = e.clientX;
+                const startW = width;
+                const onMove = (ev: MouseEvent) => setWidth(Math.min(420, Math.max(200, startW + (ev.clientX - startX))));
+                const onUp = () => { window.removeEventListener("mousemove", onMove); window.removeEventListener("mouseup", onUp); };
+                window.addEventListener("mousemove", onMove);
+                window.addEventListener("mouseup", onUp);
+              }}
+            />
+          )}
         </aside>
 
         {/* Mobile drawer */}
@@ -363,3 +377,4 @@ function SidebarItem({
   }
   return <li>{content}</li>;
 }
+

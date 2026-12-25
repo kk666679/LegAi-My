@@ -3,24 +3,21 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { useMattersList } from "@/components/matters";
-import { MattersShell, MattersHeader, MattersNavigation, MattersToolbar, MatterLibrary } from "@/components/matters";
+import { MattersShell, MattersHeader, MattersNavigation, MattersToolbar, MatterLibrary, type MatterViewMode } from "@/components/matters";
 
 export default function MattersPage() {
   const router = useRouter();
   const { matters, loading, error, reload } = useMattersList({});
-  const [view, setView] = React.useState<"grid" | "list" | "table">("table");
+  const [view, setView] = React.useState<MatterViewMode>("table");
 
   return (
     <MattersShell
-      header={<MattersHeader title="Matters" subtitle="All matters in your workspace" />}
+      header={<MattersHeader title="Matters" description="All matters in your workspace" />}
       navigation={<MattersNavigation />}
       toolbar={
         <MattersToolbar
           end={
-            <button
-              className="rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground"
-              onClick={() => router.push("/legai/matters/new")}
-            >
+            <button className="rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground" onClick={() => router.push("/legai/matters/new")}>
               New matter
             </button>
           }
@@ -36,7 +33,7 @@ export default function MattersPage() {
         matters={matters}
         loading={loading}
         view={view}
-        onViewChange={setView}
+        onViewChange={(v) => setView(v)}
         onOpen={(m) => router.push(`/legai/matters/${m.id}`)}
         emptyAction={{ label: "Create matter", onClick: () => router.push("/legai/matters/new") }}
       />
