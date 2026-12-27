@@ -5,7 +5,7 @@ import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import type { WorkflowNodeStatus } from "../types";
 
-const ICONS: Record<WorkflowNodeStatus, React.ReactNode> = {
+const ICONS: Partial<Record<WorkflowNodeStatus, React.ReactNode>> = {
   idle: <Circle className="size-4 text-muted-foreground" />,
   queued: <Circle className="size-4 text-muted-foreground" />,
   running: <Loader2 className="size-4 animate-spin text-blue-500" />,
@@ -30,7 +30,7 @@ export function RunNodeResult({ nodeTitle, status, durationMs, message, input, o
   return (
     <Card className={cn("overflow-hidden", status === "failed" && "border-destructive/40")}>
       <button type="button" onClick={() => setOpen((v) => !v)} className="flex w-full items-center gap-3 p-3 text-left transition-colors hover:bg-accent/30">
-        {ICONS[status]}
+        {ICONS[status] ?? <Circle className="size-4 text-muted-foreground" />}
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm font-medium">{nodeTitle}</span>
           {message ? <span className="block truncate text-xs text-muted-foreground">{message}</span> : null}

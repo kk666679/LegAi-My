@@ -1,6 +1,6 @@
-import * as React from "react";
-import { DashboardShell } from "@/components/dashboard";
+import type { ReactNode } from "react";
+import { DashboardSectionLayout } from "@/components/dashboard";
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-  return <DashboardShell>{children}</DashboardShell>;
+export default function Layout({ children }: { children: ReactNode }) {
+  return <DashboardSectionLayout>{children}</DashboardSectionLayout>;
 }

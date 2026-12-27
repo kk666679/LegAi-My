@@ -12,6 +12,7 @@ const STATUS_TONE: Record<WorkflowMeta["status"], string> = {
   active: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
   paused: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
   archived: "bg-muted text-muted-foreground",
+  published: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
 };
 
 export interface AutomationCardProps {
@@ -67,7 +68,7 @@ export function AutomationCard({ workflow, stats, onOpen, onRun, onMenu, classNa
         <div className="mt-auto grid grid-cols-3 gap-2 border-t border-border/60 pt-3 text-[11px]">
           <div><p className="text-muted-foreground">Runs</p><p className="font-medium tabular-nums">{stats.totalRuns}</p></div>
           <div><p className="text-muted-foreground">Success</p><p className="font-medium tabular-nums">{stats.successRate.toFixed(0)}%</p></div>
-          <div><p className="text-muted-foreground">Last run</p><p className="font-medium">{stats.lastRunAt ? new Date(stats.lastRunAt).toLocaleDateString() : "—"}</p></div>
+          <div><p className="text-muted-foreground">Last run</p><p className="font-medium">{stats.lastRunAt ? new Date(stats.lastRunAt).toLocaleDateString("en-US", { timeZone: "Asia/Kuala_Lumpur" }) : "—"}</p></div>
         </div>
       ) : null}
     </Card>

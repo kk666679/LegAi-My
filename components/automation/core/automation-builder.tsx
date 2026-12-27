@@ -16,6 +16,9 @@ import { DEFAULT_PALETTE } from "../palette/default-palette";
 import { DEFAULT_TEMPLATES } from "../templates/default-templates";
 import { NODE_TYPE } from "../nodes";
 import { useAutomation } from "./automation-context";
+import { validateWorkflowGraph } from "../validation/validate-workflow";
+import { executeWorkflow } from "../execution/execution-service";
+import { ValidationPanel } from "../validation/validation-panel";
 import type { PaletteItem, WorkflowTemplate } from "../types";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -45,6 +48,13 @@ export function AutomationBuilder({
     replaceWorkflow,
     record,
     markSaved,
+    undo,
+    redo,
+    canUndo,
+    canRedo,
+    selectedId,
+    setSelectedId,
+    updateNodeStatus,
   } = useAutomation();
 
   const [paletteOpen, setPaletteOpen] = React.useState(true);
@@ -55,6 +65,8 @@ export function AutomationBuilder({
   const [aiResult, setAiResult] = React.useState<string>();
   const [leftTab, setLeftTab] = React.useState<"library" | "templates">("library");
   const [running, setRunning] = React.useState(false);
+  const [validationResult, setValidationResult] = React.useState<any>(null);
+  const [validationOpen, setValidationOpen] = React.useState(false);
 
   const handleAddFromPalette = React.useCallback(
     (item: PaletteItem) => {
@@ -65,11 +77,15 @@ export function AutomationBuilder({
         position: { x: 120 + (nodes.length % 3) * 260, y: 120 + Math.floor(nodes.length / 3) * 140 },
         data: {
           kind: item.kind,
+          subtype: item.subtype,
           title: item.title,
           description: item.description,
           icon: item.icon,
           accent: item.accent,
           status: "idle" as const,
+          fields: item.defaultFields ? item.defaultFields.map((f) => ({ ...f })) : [],
+          inputs: item.defaultInputs ? item.defaultInputs.map((p) => ({ ...p })) : (item.kind === "trigger" ? [] : [{ id: "in", label: "Input" }]),
+          outputs: item.defaultOutputs ? item.defaultOutputs.map((p) => ({ ...p })) : (item.kind === "output" ? [] : [{ id: "out", label: "Output" }]),
         },
       };
       addNode(node);
@@ -127,18 +143,31 @@ export function AutomationBuilder({
     [replaceWorkflow],
   );
 
+  const handleValidate = React.useCallback(() => {
+    const res = validateWorkflowGraph({ nodes, edges, meta });
+    setValidationResult(res);
+    setValidationOpen(true);
+    record(res.ok ? "Validation passed" : `Validation: ${res.issues.length} issues`, res.ok ? "success" : "warning");
+  }, [nodes, edges, meta, record]);
+
   const handleTest = React.useCallback(async () => {
     setRunning(true);
     record("Test run started", "action");
     try {
-      if (onTestRun) await onTestRun();
+      await executeWorkflow({
+        nodes,
+        edges,
+        meta,
+        onNodeStatus: (id, status, message) => updateNodeStatus(id, status, message),
+        onLog: (message, kind, nodeId) => record(message, (kind as any) ?? "info", nodeId),
+      });
+      record("Test run finished", "success");
+    } catch (e: any) {
+      record(`Test run error: ${e?.message ?? e}`, "error");
     } finally {
-      setTimeout(() => {
-        setRunning(false);
-        record("Test run finished", "success");
-      }, 800);
+      setRunning(false);
     }
-  }, [onTestRun, record]);
+  }, [nodes, edges, meta, record, updateNodeStatus]);
 
   const handleAIAction = React.useCallback(
     async (action: AutomationAIAction) => {
@@ -215,6 +244,11 @@ export function AutomationBuilder({
           onToggleTheme={onToggleTheme}
           onTogglePalette={() => setPaletteOpen((v) => !v)}
           onToggleInspector={() => setInspectorOpen((v) => !v)}
+          onUndo={undo}
+          onRedo={redo}
+          onValidate={handleValidate}
+          canUndo={canUndo}
+          canRedo={canRedo}
           onToggleLog={() => setLogOpen((v) => !v)}
           aiOpen={aiOpen}
           dark={dark}
@@ -237,7 +271,9 @@ export function AutomationBuilder({
         </WorkflowCanvas>
       }
       bottomPanel={
-        aiOpen ? (
+        validationOpen && validationResult ? (
+          <ValidationPanel result={validationResult} onClose={() => setValidationOpen(false)} onSelectNode={(nid) => { setSelectedId(nid); setValidationOpen(false); }} />
+        ) : aiOpen ? (
           <AutomationAIPanel
             busy={aiBusy}
             result={aiResult}

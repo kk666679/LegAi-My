@@ -21,7 +21,8 @@ import { cn } from "@/lib/utils";
  *   Use for focused flows (editor/review) that still need app chrome.
  * - "bare": content only (no chrome). Use when a layout already provides chrome.
  *
- * `DashboardLayout` re-exports the legacy simple layout for rare non-shell cases.
+ * Canonical shell for the LegAI workspace. Use this instead of per-page
+ * sidebar/topbar composition.
  */
 export type DashboardShellVariant = "workspace" | "focus" | "bare";
 
@@ -58,12 +59,12 @@ export function DashboardShell({
               <AppBreadcrumbs />
             </div>
           )}
-          <main className="min-w-0 flex-1 overflow-x-hidden">
+          <main className="min-w-0 flex-1 overflow-x-hidden bg-muted/[0.18]">
             <div
               className={cn(
                 fullBleed
                   ? "min-w-0"
-                  : "mx-auto w-full max-w-[1600px] px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-8",
+                  : "mx-auto w-full max-w-[1680px] px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-8",
                 className,
               )}
             >
@@ -88,12 +89,12 @@ export function DashboardShell({
               <AppBreadcrumbs />
             </div>
           )}
-          <main className="min-w-0 flex-1 overflow-x-hidden pb-20 md:pb-0">
+          <main className="min-w-0 flex-1 overflow-x-hidden bg-muted/[0.18] pb-20 md:pb-0">
             <div
               className={cn(
                 fullBleed
                   ? "min-w-0"
-                  : "mx-auto w-full max-w-[1600px] px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-8",
+                  : "mx-auto w-full max-w-[1680px] px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-8",
                 className,
               )}
             >

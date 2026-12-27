@@ -36,6 +36,10 @@ interface AutomationContextValue {
   removeNode: (id: string) => void;
   duplicateNode: (id: string) => void;
   replaceWorkflow: (nodes: WorkflowNode[], edges: Edge[], meta?: Partial<WorkflowMeta>) => void;
+  undo: () => void;
+  redo: () => void;
+  canUndo: boolean;
+  canRedo: boolean;
   onNodesChange: ReturnType<typeof useNodesState<WorkflowNode>>[2];
   onEdgesChange: ReturnType<typeof useEdgesState<Edge>>[2];
   onConnect: (connection: Connection) => void;
@@ -83,6 +87,13 @@ export function AutomationProvider({
     { id: makeId(), timestamp: new Date().toISOString(), kind: "info", message: "Workflow loaded" },
   ]);
   const [isDirty, setIsDirty] = React.useState(false);
+  const [history, setHistory] = React.useState<Array<{nodes: WorkflowNode[]; edges: Edge[]} >>([]);
+  const [future, setFuture] = React.useState<Array<{nodes: WorkflowNode[]; edges: Edge[]} >>([]);
+
+  const pushHistory = React.useCallback(() => {
+    setHistory((h) => [...h.slice(-49), { nodes: nodes.map(n=>({...n, data:{...n.data}})), edges: edges.map(e=>({...e})) }]);
+    setFuture([]);
+  }, [nodes, edges]);
 
   // Reset when meta prop changes (e.g. navigating to a different workflow)
   React.useEffect(() => setMeta(initialMeta), [initialMeta]);
@@ -112,6 +123,7 @@ export function AutomationProvider({
 
   const onConnect = React.useCallback(
     (connection: Connection) => {
+      pushHistory();
       setEdges((current) =>
         addEdge(
           {
@@ -160,6 +172,7 @@ export function AutomationProvider({
 
   const addNode = React.useCallback(
     (node: WorkflowNode) => {
+      pushHistory();
       setNodes((current) => [...current, node]);
       setSelectedId(node.id);
       setIsDirty(true);
@@ -170,6 +183,7 @@ export function AutomationProvider({
 
   const removeNode = React.useCallback(
     (id: string) => {
+      pushHistory();
       setNodes((current) => current.filter((n) => n.id !== id));
       setEdges((current) => current.filter((e) => e.source !== id && e.target !== id));
       setSelectedId((prev) => (prev === id ? null : prev));
@@ -181,6 +195,7 @@ export function AutomationProvider({
 
   const duplicateNode = React.useCallback(
     (id: string) => {
+      pushHistory();
       const original = nodes.find((n) => n.id === id);
       if (!original) return;
       const copy: WorkflowNode = {
@@ -199,6 +214,7 @@ export function AutomationProvider({
 
   const replaceWorkflow = React.useCallback(
     (newNodes: WorkflowNode[], newEdges: Edge[], metaPatch?: Partial<WorkflowMeta>) => {
+      pushHistory();
       setNodes(newNodes);
       setEdges(newEdges);
       setSelectedId(newNodes[0]?.id ?? null);
@@ -209,6 +225,26 @@ export function AutomationProvider({
     [setNodes, setEdges, record],
   );
 
+  const undo = React.useCallback(() => {
+    setHistory((h) => {
+      if (h.length === 0) return h;
+      const last = h[h.length - 1];
+      setFuture((f) => [{ nodes: nodes.map(n=>({...n,data:{...n.data}})), edges: edges.map(e=>({...e})) }, ...f].slice(0,50));
+      setNodes(last.nodes);
+      setEdges(last.edges);
+      return h.slice(0,-1);
+    });
+  }, [nodes, edges, setNodes, setEdges]);
+  const redo = React.useCallback(() => {
+    setFuture((f) => {
+      if (f.length === 0) return f;
+      const next = f[0];
+      setHistory((h) => [...h, { nodes: nodes.map(n=>({...n,data:{...n.data}})), edges: edges.map(e=>({...e})) }].slice(-50));
+      setNodes(next.nodes);
+      setEdges(next.edges);
+      return f.slice(1);
+    });
+  }, [nodes, edges, setNodes, setEdges]);
   const clearEvents = React.useCallback(() => setEvents([]), []);
   const markSaved = React.useCallback(() => {
     setIsDirty(false);
@@ -239,6 +275,10 @@ export function AutomationProvider({
       record,
       clearEvents,
       markSaved,
+      undo,
+      redo,
+      canUndo: history.length > 0,
+      canRedo: future.length > 0,
     }),
     [
       meta,
@@ -262,6 +302,8 @@ export function AutomationProvider({
       record,
       clearEvents,
       markSaved,
+      history,
+      future,
     ],
   );
 

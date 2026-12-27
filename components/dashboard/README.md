@@ -80,9 +80,8 @@ import {
 and workspace primitives.
 
 - **Shell (canonical):** `DashboardShell` (+ `DashboardShellVariant` = `workspace` |
-  `focus` | `bare`), `DashboardLayout`, `Sidebar`/`SidebarWithCollapse`. All
-  `/app/legai/(dashboard)/*` layouts import `DashboardShell` from
-  `@/components/dashboard`.
+  `focus` | `bare`), `Sidebar`/`SidebarWithCollapse`/`MobileSidebarDrawer`. `/app/legai/(dashboard)/*`
+  layouts import `DashboardShell` from `@/components/dashboard`.
 - **Legacy shim:** `@/components/lawmate/DashboardShell` re-exports the dashboard
   shell for backward compatibility; do not add logic there.
 - **Workspace primitives:** metrics/state/IRAC/sources/artifacts/usage/activity/

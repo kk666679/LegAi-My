@@ -10,7 +10,7 @@
     "preview": "npm run build && npm run start",
     "lint": "tsc --noEmit --pretty false",
     "type-check": "tsc --noEmit --pretty false",
-    "test": "node --test tests/autoclaw/citation-validator.test.js tests/autoclaw/irac-engine.test.js tests/autoclaw/legal-promotion.test.js tests/autoclaw/legal-retrieval.test.js tests/autoclaw/evaluation-framework.test.js tests/autoclaw/hitl-queue.test.js tests/autoclaw/error-recovery.test.js tests/autoclaw/orchestration-pipeline.test.js tests/autoclaw/hybrid-retriever.test.js tests/autoclaw/lom-dataset.test.js tests/autoclaw/lom-client.test.js tests/autoclaw/legal-knowledge.test.js",
+    "test": "node --test tests/autoclaw/citation-validator.test.js tests/autoclaw/irac-engine.test.js tests/autoclaw/legal-promotion.test.js tests/autoclaw/legal-retrieval.test.js tests/autoclaw/evaluation-framework.test.js tests/autoclaw/hitl-queue.test.js tests/autoclaw/error-recovery.test.js tests/autoclaw/orchestration-pipeline.test.js tests/autoclaw/hybrid-retriever.test.js tests/autoclaw/lom-dataset.test.js tests/autoclaw/lom-client.test.js tests/autoclaw/legal-knowledge.test.js tests/i18n-completeness.test.mjs",
     "lom:sync": "node scripts/lom-sync.mjs",
     "lom:sync:principal": "node scripts/lom-sync.mjs principal",
     "lom:sync:amendments": "node scripts/lom-sync.mjs amendments",

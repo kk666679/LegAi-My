@@ -18,6 +18,11 @@ export function PaletteItemRow({ item, onAdd }: PaletteItemRowProps) {
   return (
     <button
       type="button"
+      draggable
+      onDragStart={(e) => {
+        e.dataTransfer.setData("application/x-workflow-node", JSON.stringify(item));
+        e.dataTransfer.effectAllowed = "move";
+      }}
       onClick={() => onAdd?.(item)}
       className={cn(
         "group flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-accent/60",

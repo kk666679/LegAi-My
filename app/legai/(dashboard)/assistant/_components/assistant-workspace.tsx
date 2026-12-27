@@ -18,7 +18,7 @@ export function AIAssistantWorkspace(props: AIAssistantWorkspaceProps) {
   const [contextOpen, setContextOpen] = React.useState(true);
 
   return (
-    <div className="flex h-dvh w-full bg-background">
+    <div className="flex h-[calc(100dvh-7.5rem)] min-h-[560px] w-full bg-background">
       {sidebarOpen ? (
         <aside className="hidden w-64 shrink-0 border-r border-border/60 md:block">
           <AIAssistantSidebar

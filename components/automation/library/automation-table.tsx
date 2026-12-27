@@ -33,7 +33,7 @@ export function AutomationTable({ workflows, statsById, onOpen }: AutomationTabl
               <TableCell className="text-muted-foreground">{w.category ?? "—"}</TableCell>
               <TableCell className="tabular-nums text-muted-foreground">{stats?.totalRuns ?? 0}</TableCell>
               <TableCell className="tabular-nums text-muted-foreground">{stats ? `${stats.successRate.toFixed(0)}%` : "—"}</TableCell>
-              <TableCell className="text-muted-foreground">{new Date(w.updatedAt).toLocaleDateString()}</TableCell>
+              <TableCell className="text-muted-foreground">{new Date(w.updatedAt).toLocaleDateString("en-US", { timeZone: "Asia/Kuala_Lumpur" })}</TableCell>
             </TableRow>
           );
         })}

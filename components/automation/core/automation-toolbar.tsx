@@ -21,6 +21,11 @@ import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
 export interface AutomationToolbarProps {
+  onUndo?: () => void;
+  onRedo?: () => void;
+  onValidate?: () => void;
+  canUndo?: boolean;
+  canRedo?: boolean;
   onTest?: () => void;
   onReset?: () => void;
   onExport?: () => void;
@@ -40,6 +45,11 @@ export interface AutomationToolbarProps {
 }
 
 export function AutomationToolbar({
+  onUndo,
+  onRedo,
+  onValidate,
+  canUndo,
+  canRedo,
   onTest,
   onReset,
   onExport,
@@ -72,6 +82,15 @@ export function AutomationToolbar({
         </Button>
         <Button size="sm" variant="outline" className="gap-1.5" onClick={onReset}>
           <RefreshCw className="size-3.5" /> Reset
+        </Button>
+        <Button size="sm" variant="outline" className="gap-1.5" onClick={onUndo} disabled={!canUndo}>
+          Undo
+        </Button>
+        <Button size="sm" variant="outline" className="gap-1.5" onClick={onRedo} disabled={!canRedo}>
+          Redo
+        </Button>
+        <Button size="sm" variant="outline" className="gap-1.5" onClick={onValidate}>
+          Validate
         </Button>
       </div>
 

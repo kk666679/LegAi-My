@@ -14,6 +14,7 @@ import {
   LogOut,
   PanelLeftClose,
   PanelLeftOpen,
+  Plus,
   Settings,
   User as UserIcon,
   type LucideIcon,
@@ -339,7 +340,7 @@ export function SidebarHeader({
           </div>
         ) : null
       ) : (
-        <div className="mt-3">
+        <div className="mt-3 space-y-2">
           <button
             type="button"
             className="flex w-full items-center gap-2 rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-2 text-left transition-colors hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60"
@@ -353,7 +354,7 @@ export function SidebarHeader({
               <div className="truncate text-[11px] font-medium text-slate-200">
                 {workspaceName}
               </div>
-              <div className="truncate text-[10px] text-slate-400">Workspace</div>
+              <div className="truncate text-[10px] text-slate-400">Organisation workspace</div>
             </div>
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-medium text-emerald-300 ring-1 ring-emerald-400/20">
               <span className="size-1 rounded-full bg-emerald-400" aria-hidden />
@@ -361,6 +362,17 @@ export function SidebarHeader({
             </span>
             <ChevronsUpDown className="size-3.5 shrink-0 text-slate-500" aria-hidden />
           </button>
+          <Link
+            href="/legai/assistant"
+            onClick={onNavigate}
+            className="flex w-full items-center gap-2 rounded-md bg-sky-500/15 px-2.5 py-2 text-[13px] font-medium text-sky-100 ring-1 ring-sky-400/20 transition-colors hover:bg-sky-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60"
+          >
+            <span className="grid size-6 shrink-0 place-items-center rounded bg-sky-400/15 text-sky-200">
+              <Plus className="size-3.5" aria-hidden />
+            </span>
+            <span className="min-w-0 flex-1 truncate">Quick create</span>
+            <span className="text-[10px] text-sky-300/80">AI</span>
+          </Link>
         </div>
       )}
     </div>

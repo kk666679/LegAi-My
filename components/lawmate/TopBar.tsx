@@ -152,6 +152,7 @@ export function TopBar({ onMenu }: TopBarProps) {
         onClick={() => setPaletteOpen(true)}
         className="flex flex-1 items-center gap-2 rounded-md border bg-muted/30 px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
         aria-label={t("openCommandPalette")}
+        title="Command palette (Ctrl/Cmd+K)"
       >
         <Search className="size-4 shrink-0" />
         <span className="hidden sm:inline truncate">
@@ -167,7 +168,7 @@ export function TopBar({ onMenu }: TopBarProps) {
       <Button
         variant="default"
         size="sm"
-        className="hidden gap-1.5 lg:inline-flex"
+        className="hidden gap-1.5 md:inline-flex"
         onClick={() => router.push("/legai/assistant")}
       >
         <Sparkles className="size-4" />

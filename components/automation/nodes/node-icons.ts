@@ -1,27 +1,52 @@
-// components/automation/nodes/node-icons.ts
 import {
   Activity,
+  AlertTriangle,
+  ArrowDown,
+  Bell,
+  BookOpen,
   Bot,
+  Brain,
+  Building2,
+  Calendar,
+  CheckCircle2,
+  ChevronRight,
+  Clock,
+  Code,
+  Copy as CopyIcon,
   Database,
+  Download,
+  FileCheck,
   FileJson,
+  FileSearch,
   FileText,
   Filter,
+  Folder,
+  Globe,
+  Gavel,
   GitBranch,
   Inbox,
+  Link2,
+  Mail,
   MessageSquareText,
+  Pause,
+  Play,
+  Scale,
+  Search,
+  Settings,
   Shield,
+  Upload,
   UserRound,
   Webhook,
   Zap,
 } from "lucide-react";
 import type { NodeAccent, NodeIconKey } from "../types";
 
-export const NODE_ICONS: Record<NodeIconKey, React.ComponentType<{ className?: string; size?: number }>> = {
+export const NODE_ICONS: Partial<Record<NodeIconKey, React.ComponentType<{ className?: string; size?: number }>>> = {
   inbox: Inbox,
   bot: Bot,
   branch: GitBranch,
   message: MessageSquareText,
-  clock: Activity,
+  clock: Clock,
   file: FileText,
   filter: Filter,
   user: UserRound,
@@ -29,11 +54,37 @@ export const NODE_ICONS: Record<NodeIconKey, React.ComponentType<{ className?: s
   zap: Zap,
   webhook: Webhook,
   database: Database,
+  search: Search,
+  scale: Scale,
+  book: BookOpen,
+  globe: Globe,
+  upload: Upload,
+  download: Download,
+  play: Play,
+  pause: Pause,
+  check: CheckCircle2,
+  x: AlertTriangle,
+  settings: Settings,
+  code: Code,
+  transform: ArrowDown,
+  mail: Mail,
+  calendar: Calendar,
+  bell: Bell,
+  link: Link2,
+  folder: Folder,
+  scan: Search,
+  compare: CopyIcon,
+  template: FileCheck,
+  export: Download,
+  alert: AlertTriangle,
+  gavel: Gavel,
+  building: Building2,
+  tag: FileText,
 };
 
 export const FALLBACK_ICON = FileJson;
 
-export const ACCENT_BG: Record<NodeAccent, string> = {
+export const ACCENT_BG: Partial<Record<NodeAccent, string>> = {
   violet: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
   blue: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
   amber: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
@@ -42,15 +93,22 @@ export const ACCENT_BG: Record<NodeAccent, string> = {
   pink: "bg-pink-500/10 text-pink-600 dark:text-pink-400",
   red: "bg-red-500/10 text-red-600 dark:text-red-400",
   slate: "bg-slate-500/10 text-slate-600 dark:text-slate-400",
+  orange: "bg-orange-500/10 text-orange-600 dark:text-orange-400",
+  teal: "bg-teal-500/10 text-teal-600 dark:text-teal-400",
 };
 
-export const ACCENT_BORDER: Record<NodeAccent, string> = {
+export const ACCENT_BORDER: Partial<Record<NodeAccent, string>> = {
   violet: "border-violet-500/60",
   blue: "border-blue-500/60",
   amber: "border-amber-500/60",
   green: "border-emerald-500/60",
   cyan: "border-cyan-500/60",
   pink: "border-pink-500/60",
-  red: "border-red-500/60",
+  red: "border-red-500/70",
   slate: "border-slate-500/60",
+  orange: "border-orange-500/60",
+  teal: "border-teal-500/60",
 };
+
+// re-export lucide icons for node status
+export { Activity, Brain, ChevronRight };

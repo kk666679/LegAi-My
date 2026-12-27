@@ -149,6 +149,6 @@ export {
 
 // Shell / layout (single source of truth)
 export { DashboardShell } from "@/components/dashboard/DashboardShell";
+export { DashboardSectionLayout } from "@/components/dashboard/DashboardSectionLayout";
 export type { DashboardShellProps, DashboardShellVariant } from "@/components/dashboard/DashboardShell";
-export { DashboardLayout } from "@/components/dashboard/DashboardLayout";
-export { Sidebar, SidebarWithCollapse } from "@/components/dashboard/DashboardSidebar";
+export { Sidebar, SidebarWithCollapse, SmartSidebar, MobileSidebarDrawer } from "@/components/dashboard/DashboardSidebar";

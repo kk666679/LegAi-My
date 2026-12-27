@@ -104,9 +104,11 @@ export function NodeInspector({ onClose, className }: NodeInspectorProps) {
             key={f.key}
             field={f}
             value={f.value}
-            onChange={() => {
-              // Domain-specific behaviour: caller passes fields with value already set
-              // and handles persistence via onChange below.
+            onChange={(v) => {
+              const nextFields = (selectedNode.data.fields ?? []).map((x) =>
+                x.key === f.key ? { ...x, value: v } : x,
+              );
+              updateSelected({ fields: nextFields, [f.key]: v } as any);
             }}
           />
         ))}

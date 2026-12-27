@@ -15,7 +15,8 @@ import {
 import "@xyflow/react/dist/style.css";
 import { cn } from "@/lib/utils";
 import { useAutomation } from "../core/automation-context";
-import { nodeTypes } from "../nodes";
+import { nodeTypes, NODE_TYPE } from "../nodes";
+import { edgeTypes } from "../edges";
 import type { NodeAccent } from "../types";
 
 const MINIMAP_COLORS: Record<NodeAccent, string> = {
@@ -27,6 +28,8 @@ const MINIMAP_COLORS: Record<NodeAccent, string> = {
   pink: "#ec4899",
   red: "#ef4444",
   slate: "#64748b",
+  orange: "#f97316",
+  teal: "#14b8a6",
 };
 
 export interface WorkflowCanvasProps {
@@ -51,11 +54,14 @@ function CanvasInner({
     edges,
     selectedId,
     setSelectedId,
+    addNode,
+    duplicateNode,
     onNodesChange,
     onEdgesChange,
     onConnect,
     record,
   } = useAutomation();
+  const { screenToFlowPosition } = useReactFlow();
 
   return (
     <div className={cn("relative size-full", className)}>
@@ -70,7 +76,43 @@ function CanvasInner({
           record(`Selected “${node.data.title}”`, "info", node.id);
         }}
         onPaneClick={() => setSelectedId(null)}
+        onDragOver={(e) => { e.preventDefault(); e.dataTransfer.dropEffect = "move"; }}
+        onDrop={(e) => {
+          e.preventDefault();
+          const raw = e.dataTransfer.getData("application/x-workflow-node");
+          if (!raw) return;
+          let item: any;
+          try { item = JSON.parse(raw); } catch { return; }
+          const position = screenToFlowPosition({ x: e.clientX, y: e.clientY });
+          const id = `${item.kind}-${Date.now()}`;
+          const node = {
+            id,
+            type: NODE_TYPE,
+            position,
+            data: {
+              kind: item.kind,
+              subtype: item.subtype,
+              title: item.title,
+              description: item.description,
+              icon: item.icon,
+              accent: item.accent,
+              status: "idle" as const,
+              fields: item.defaultFields ? item.defaultFields.map((f: any) => ({ ...f })) : [],
+              inputs: item.defaultInputs ? item.defaultInputs.map((p: any) => ({ ...p })) : (item.kind === "trigger" ? [] : [{ id: "in", label: "Input" }]),
+              outputs: item.defaultOutputs ? item.defaultOutputs.map((p: any) => ({ ...p })) : (item.kind === "output" ? [] : [{ id: "out", label: "Output" }]),
+            },
+          };
+          addNode(node);
+          record(`Added “${item.title}”`, "action", id);
+        }}
+        onKeyDown={(e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "d") {
+            e.preventDefault();
+            if (selectedId) duplicateNode(selectedId);
+          }
+        }}
         nodeTypes={nodeTypes as NodeTypes}
+        edgeTypes={edgeTypes}
         defaultViewport={{ x: 30, y: 30, zoom: 0.65 }}
         proOptions={{ hideAttribution: true }}
         forceColorMode={dark ? 'dark' : 'light'}

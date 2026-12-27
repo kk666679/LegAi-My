@@ -24,12 +24,9 @@ import {
   FileSignature,
   Send,
   ShieldCheck,
-  Swords,
   BarChart3,
-  ClipboardList,
   Bell,
   History,
-  Bookmark,
   FileCheck,
   Loader2,
   RefreshCw,
@@ -39,7 +36,6 @@ import {
 import { DashboardShell } from "@/components/dashboard";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
 import { LegalDisclaimer } from "@/components/lawmate/LegalDisclaimer";
@@ -47,34 +43,27 @@ import { CreateMatterDialog } from "@/components/lawmate/CreateMatterDialog";
 import { UploadDialog } from "@/components/lawmate/UploadDialog";
 import { QuickPromptSheet } from "@/components/lawmate/QuickPromptSheet";
 import {
-  CreditUsageDashboard,
   DashboardStateBoundary,
   RecentActivityFeed,
+  CreditUsageDashboard,
   type ActivityItem,
-  type UsageSummary,
 } from "@/components/dashboard";
+import type { UsageSummary } from "@/components/dashboard/types";
 import { apiClient } from "@/clients";
 import { useAuth } from "@/components/auth-provider";
-import { PermissionGate } from "@/components/shared/PermissionGate";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { EmptyState } from "@/components/shared/EmptyState";
+import { PermissionGate } from "@/components/shared/PermissionGate";
 import { DashboardSkeleton, ListSkeleton } from "@/components/shared/PageSkeleton";
 import { StatusBadge } from "@/components/shared/StatusBadge";
-import { LawMateMark } from "@/components/navigation/Logo";
-import { PROMPT_SUGGESTIONS, DRAFT_TEMPLATES } from "@/lib/lawmate/data";
-import { CREDIT_VALUE_PER_UNIT } from "@/lib/pricing-client";
 import { greeting, relativeTime } from "@/lib/lawmate/utils";
+import { CREDIT_VALUE_PER_UNIT } from "@/lib/pricing-client";
 import { cn } from "@/lib/utils";
 import { DOC_TYPES } from "@/hooks/useDocuments";
 
-const DOC_TYPE_LABEL: Record<string, string> = Object.fromEntries(
-  DOC_TYPES.map((t) => [t.value, t.label]),
-);
-
 // ─────────────────────────────────────────────────────────────
-// Local types mirroring the REST output shapes. apiClient is
-// intentionally typed as `any` upstream (see clients.ts), so
-// we narrow the shapes we actually consume here.
+// Types — apiClient is intentionally typed as `any` upstream,
+// so narrow the shapes we actually consume here.
 // ─────────────────────────────────────────────────────────────
 
 interface MatterSummary {
@@ -109,7 +98,7 @@ interface PendingAction {
   matter?: { title: string; matterNumber: string } | null;
 }
 
-interface AuditEntry {
+interface AuditLogEntry {
   id: string;
   agentName: string;
   action: string;
@@ -161,28 +150,55 @@ interface AlertSummary {
   matter?: { title: string; matterNumber: string } | null;
 }
 
+interface AgentActivityRow {
+  name: string;
+  lastAction: string;
+  at?: string;
+  count: number;
+}
+
+// ─────────────────────────────────────────────────────────────
+// Constants & helpers
+// ─────────────────────────────────────────────────────────────
+
+const DOC_TYPE_LABEL: Record<string, string> = Object.fromEntries(
+  DOC_TYPES.map((t) => [t.value, t.label]),
+);
+
 const MODULES: { label: string; href: string; icon: LucideIcon }[] = [
   { label: "Legal Research", href: "/legai/research", icon: BookOpen },
   { label: "Documents", href: "/legai/documents", icon: FileText },
-  { label: "Document Analysis", href: "/legai/analysis", icon: ClipboardList },
+  { label: "Document Analysis", href: "/legai/analysis", icon: BarChart3 },
   { label: "Contracts", href: "/legai/contracts", icon: FileCheck },
   { label: "Automations", href: "/legai/automations", icon: Workflow },
   { label: "Risk Engine", href: "/legai/risk", icon: ShieldCheck },
-  { label: "Debate Simulation", href: "/legai/debate", icon: Swords },
+  { label: "Debate Simulation", href: "/legai/debate", icon: Scale },
   { label: "Change Monitor", href: "/legai/monitor", icon: Bell },
   { label: "Analytics", href: "/legai/analytics", icon: BarChart3 },
   { label: "Audit Trail", href: "/legai/audit", icon: Gavel },
   { label: "Activity History", href: "/legai/history", icon: History },
-  { label: "Saved Items", href: "/legai/saved", icon: Bookmark },
+  { label: "Saved Items", href: "/legai/saved", icon: FileText },
+];
+
+const QUICK_ACTIONS = [
+  { href: "/legai/research", icon: BookOpen, label: "Run legal research", desc: "Malaysian statutes & cases" },
+  { href: "/legai/documents/studio", icon: FileSignature, label: "Draft a document", desc: "AI drafting studio" },
+  { href: "/legai/contracts", icon: FileCheck, label: "Review a contract", desc: "Clause & risk analysis" },
+  { href: "/legai/monitor", icon: Bell, label: "Check regulatory updates", desc: "Monitoring & impact" },
+] as const;
+
+const KNOWN_AGENTS = [
+  "Research Agent",
+  "Drafting Agent",
+  "Regulatory Agent",
+  "Compliance Agent",
+  "Document Intelligence Agent",
 ];
 
 function formatDate(iso?: string | null) {
   if (!iso) return "—";
   try {
-    return new Date(iso).toLocaleDateString("en-MY", {
-      day: "numeric",
-      month: "short",
-    });
+    return new Date(iso).toLocaleDateString("en-MY", { day: "numeric", month: "short" });
   } catch {
     return "—";
   }
@@ -198,16 +214,30 @@ function daysUntil(iso?: string | null) {
 
 function deadlineTone(days: number | null) {
   if (days === null) return { text: "text-muted-foreground", label: "No date", width: "0%" };
-  if (days < 0)
-    return { text: "text-destructive", label: `${Math.abs(days)}d overdue`, width: "100%" };
+  if (days < 0) return { text: "text-destructive", label: `${Math.abs(days)}d overdue`, width: "100%" };
   if (days === 0) return { text: "text-destructive", label: "Due today", width: "100%" };
-  if (days <= 3)
-    return { text: "text-amber-500", label: `${days}d left`, width: "85%" };
+  if (days <= 3) return { text: "text-amber-500", label: `${days}d left`, width: "85%" };
   return { text: "text-foreground", label: `${days}d left`, width: "55%" };
 }
 
 function humaniseKey(value: string) {
   return value.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
+}
+
+function toActivityItems(logs: readonly AuditLogEntry[]): ActivityItem[] {
+  return logs.map((entry) => ({
+    id: entry.id,
+    kind: "artifact_generated" as const,
+    title: entry.action.replace(/_/g, " "),
+    detail: [
+      entry.agentName,
+      entry.durationMs != null ? `${entry.durationMs}ms` : null,
+      entry.confidence != null ? `${Math.round(entry.confidence * 100)}% confidence` : null,
+    ]
+      .filter(Boolean)
+      .join(" · "),
+    at: entry.createdAt ?? new Date().toISOString(),
+  }));
 }
 
 interface CreditUsageData {
@@ -233,8 +263,7 @@ function toUsageSummary(data: CreditUsageData | null | undefined): UsageSummary 
   const total = data.totalAllocated || data.planCredits;
   const remaining = data.remainingCredits;
   const percent = data.usagePercentage ?? 0;
-  const daily = data.recentTransactions
-    ?.slice(0, 7)
+  const daily = data.recentTransactions.slice(0, 7)
     .map((tx) => ({
       label: new Date(tx.createdAt).toLocaleDateString("en-MY", { weekday: "short" }),
       value: Math.abs(tx.amount),
@@ -251,24 +280,102 @@ function toUsageSummary(data: CreditUsageData | null | undefined): UsageSummary 
   };
 }
 
-interface AuditLogEntry {
-  id: string;
-  agentName: string;
-  action: string;
-  durationMs?: number | null;
-  confidence?: number | null;
-  createdAt?: string;
+function extractList<T extends Record<string, unknown>>(data: T | undefined, key: keyof T): unknown[] {
+  const value = data?.[key];
+  return Array.isArray(value) ? value : [];
 }
 
-function toActivityItems(logs: readonly AuditLogEntry[]): ActivityItem[] {
-  return logs.map((entry) => ({
-    id: entry.id,
-    kind: "artifact_generated" as const,
-    title: entry.action.replace(/_/g, " "),
-    detail: `${entry.agentName}${entry.durationMs != null ? ` · ${entry.durationMs}ms` : ""}${entry.confidence != null ? ` · ${Math.round(entry.confidence * 100)}% confidence` : ""}`,
-    at: entry.createdAt ?? new Date().toISOString(),
-  }));
+// ─────────────────────────────────────────────────────────────
+// Dashboard data hook — keeps the page component declarative.
+// ─────────────────────────────────────────────────────────────
+
+function useDashboardData() {
+  const mattersStats = apiClient.matters.stats.useQuery(undefined, { staleTime: 30_000 });
+  const mattersList = apiClient.matters.list.useQuery({ limit: 5 }, { staleTime: 30_000 });
+  const docsStats = apiClient.documents.stats.useQuery(undefined, { staleTime: 30_000 });
+  const docsList = apiClient.documents.list.useQuery({ limit: 5 }, { staleTime: 30_000 });
+  const attention = apiClient.matters.getAttentionRequired.useQuery(undefined, { staleTime: 30_000 });
+  const alerts = apiClient.matters.getAlerts.useQuery({ limit: 10 }, { staleTime: 30_000 });
+  const pendingActions = apiClient.hitl.listPending.useQuery({ limit: 5 }, { staleTime: 30_000 });
+  const queueHealth = apiClient.agents.queueHealth.useQuery(undefined, {
+    staleTime: 60_000,
+    refetchInterval: 120_000,
+  });
+  const creditUsage = apiClient.subscription.getCreditUsage.useQuery(undefined, {
+    staleTime: 60_000,
+    refetchInterval: 120_000,
+  });
+  const logs = apiClient.agents.getAuditLogs.useQuery({ limit: 8 }, { staleTime: 30_000 });
+
+  const queries = [
+    mattersStats,
+    mattersList,
+    docsStats,
+    docsList,
+    attention,
+    alerts,
+    pendingActions,
+    queueHealth,
+    creditUsage,
+    logs,
+  ];
+
+  const loading =
+    mattersStats.isLoading ||
+    mattersList.isLoading ||
+    docsStats.isLoading ||
+    docsList.isLoading ||
+    attention.isLoading ||
+    alerts.isLoading ||
+    pendingActions.isLoading ||
+    queueHealth.isLoading ||
+    creditUsage.isLoading ||
+    logs.isLoading;
+
+  const failed = [
+    mattersStats.error && "matters",
+    mattersList.error && "the matters list",
+    docsStats.error && "document statistics",
+    docsList.error && "the document list",
+    attention.error && "attention items",
+    alerts.error && "alerts",
+    pendingActions.error && "pending actions",
+    queueHealth.error && "queue health",
+    creditUsage.error && "credit usage",
+    logs.error && "audit logs",
+  ].filter(Boolean) as string[];
+
+  const isRefreshing =
+    mattersStats.isRefetching ||
+    docsStats.isRefetching ||
+    mattersList.isRefetching ||
+    docsList.isRefetching;
+
+  const refreshAll = () => {
+    for (const q of queries) void q.refetch();
+  };
+
+  return {
+    mattersStats,
+    mattersList,
+    docsStats,
+    docsList,
+    attention,
+    alerts,
+    pendingActions,
+    queueHealth,
+    creditUsage,
+    logs,
+    loading,
+    failed,
+    isRefreshing,
+    refreshAll,
+  };
 }
+
+// ─────────────────────────────────────────────────────────────
+// Page
+// ─────────────────────────────────────────────────────────────
 
 export default function DashboardHomePage() {
   const router = useRouter();
@@ -282,66 +389,45 @@ export default function DashboardHomePage() {
 
   useEffect(() => setNow(new Date()), []);
 
-  // Real workspace data — no fabricated metrics.
   const me = apiClient.auth.me.useQuery(undefined, { staleTime: 60_000 });
-  const mattersStats = apiClient.matters.stats.useQuery(undefined, {
-    staleTime: 30_000,
-  });
-  const mattersList = apiClient.matters.list.useQuery(
-    { limit: 5 },
-    { staleTime: 30_000 },
-  );
-  const docsStats = apiClient.documents.stats.useQuery(undefined, {
-    staleTime: 30_000,
-  });
-  const docsList = apiClient.documents.list.useQuery(
-    { limit: 5 },
-    { staleTime: 30_000 },
-  );
-  const attention = apiClient.matters.getAttentionRequired.useQuery(
-    undefined,
-    { staleTime: 30_000 },
-  );
-  const alerts = apiClient.matters.getAlerts.useQuery(
-    { limit: 10 },
-    { staleTime: 30_000 },
-  );
-  const pendingActions = apiClient.hitl.listPending.useQuery(
-    { limit: 5 },
-    { staleTime: 30_000 },
-  );
-  const queueHealth = apiClient.agents.queueHealth.useQuery(undefined, {
-    staleTime: 60_000,
-    refetchInterval: 120_000,
-  });
-  const creditUsage = apiClient.subscription.getCreditUsage.useQuery(undefined, {
-    staleTime: 60_000,
-    refetchInterval: 120_000,
-  });
-  const logs = apiClient.agents.getAuditLogs.useQuery(
-    { limit: 8 },
-    { staleTime: 30_000 },
-  );
+  const data = useDashboardData();
+  const {
+    mattersStats,
+    mattersList,
+    docsStats,
+    docsList,
+    attention,
+    alerts,
+    pendingActions,
+    queueHealth,
+    creditUsage,
+    logs,
+    loading,
+    failed,
+    isRefreshing,
+    refreshAll,
+  } = data;
 
-  const displayName =
-    user?.name ?? me.data?.name ?? user?.email?.split("@")[0] ?? "there";
+  const displayName = user?.name ?? me.data?.name ?? user?.email?.split("@")[0] ?? "there";
   const orgName = user?.org?.name ?? me.data?.org?.name;
 
   const mStats = (mattersStats.data ?? null) as MattersStats | null;
   const dStats = (docsStats.data ?? null) as DocumentsStats | null;
-  const recentMatters = ((mattersList.data as { matters?: MatterSummary[] } | undefined)?.matters ?? []) as MatterSummary[];
-  const recentDocs = ((docsList.data as { documents?: DocumentSummary[] } | undefined)?.documents ?? []) as DocumentSummary[];
+  const recentMatters = extractList(mattersList.data as Record<string, unknown>, "matters") as MatterSummary[];
+  const recentDocs = extractList(docsList.data as Record<string, unknown>, "documents") as DocumentSummary[];
   const attentionData = (attention.data ?? null) as AttentionRequired | null;
   const pending = ((pendingActions.data ?? []) as PendingAction[]).slice(0, 5);
   const openAlerts = ((alerts.data ?? []) as AlertSummary[]).slice(0, 4);
   const health = (queueHealth.data ?? null) as QueueHealth | null;
   const usageSummary = toUsageSummary(creditUsage.data ?? null);
-  const auditItems = useMemo(() => toActivityItems((logs.data ?? []) as AuditLogEntry[]), [logs.data]);
+  const auditItems = useMemo(
+    () => toActivityItems((logs.data ?? []) as AuditLogEntry[]),
+    [logs.data],
+  );
   const auditStatus = logs.isLoading ? "loading" : logs.isError ? "error" : "success";
   const logsError = logs.error ?? null;
 
-  const activeMatters =
-    (mStats?.byStatus.active ?? 0) + (mStats?.byStatus.open ?? 0);
+  const activeMatters = (mStats?.byStatus.active ?? 0) + (mStats?.byStatus.open ?? 0);
   const urgentMatters = mStats?.byPriority.urgent ?? mStats?.byPriority.high ?? 0;
   const docsInReview = dStats?.byStatus.review ?? 0;
   const docsDraft = dStats?.byStatus.draft ?? 0;
@@ -355,40 +441,11 @@ export default function DashboardHomePage() {
       })
     : " ";
 
-  const attentionItems = useMemo(() => {
-    if (!attentionData) return [];
-    return [
-      ...attentionData.deadlineSoon.slice(0, 3).map((m) => ({
-        id: m.id,
-        kind: "deadline" as const,
-        title: m.title,
-        detail: `Deadline ${formatDate(m.deadlineAt)}${m.client ? ` · ${m.client.name}` : ""}`,
-        href: "/legai/matters",
-      })),
-      ...attentionData.criticalAlerts.slice(0, 2).map((a) => ({
-        id: a.id,
-        kind: "alert" as const,
-        title: a.title,
-        detail: `Critical alert${a.matter ? ` · ${a.matter.title}` : ""}`,
-        href: "/legai/notifications",
-      })),
-      ...attentionData.staleMatters.slice(0, 2).map((m) => ({
-        id: m.id,
-        kind: "stale" as const,
-        title: m.title,
-        detail: "No activity in 21+ days",
-        href: "/legai/matters",
-      })),
-    ].slice(0, 5);
-  }, [attentionData]);
-
-  /** Real deadline list with a countdown, then stale matters as a fallback. */
   const timeline = useMemo(() => {
     if (!attentionData) return [];
     const deadlines = attentionData.deadlineSoon
       .map((m) => ({
         id: m.id,
-        kind: "deadline" as const,
         title: m.title,
         subtitle: m.client?.name ?? m.matterNumber,
         when: m.deadlineAt ?? null,
@@ -396,7 +453,6 @@ export default function DashboardHomePage() {
       .sort((a, b) => (a.when ?? "").localeCompare(b.when ?? ""));
     const stale = attentionData.staleMatters.slice(0, 3).map((m) => ({
       id: m.id,
-      kind: "stale" as const,
       title: m.title,
       subtitle: m.matterNumber,
       when: null as string | null,
@@ -404,54 +460,39 @@ export default function DashboardHomePage() {
     return [...deadlines, ...stale];
   }, [attentionData]);
 
-  /** Distribution bars built from the real stats aggregates. */
-  const workload = useMemo(() => {
-    const norm = (record?: Record<string, number>) =>
-      Object.entries(record ?? {})
-        .map(([key, value]) => ({ key, value: value ?? 0 }))
-        .filter((row) => row.value > 0)
-        .sort((a, b) => b.value - a.value);
-    return {
-      mattersByStatus: norm(mStats?.byStatus),
-      mattersByPriority: norm(mStats?.byPriority),
-      docsByStatus: norm(dStats?.byStatus),
-    };
-  }, [mStats, dStats]);
+  const complianceScore = useMemo(() => {
+    if (!attentionData && !alerts.data) return null;
+    const critical =
+      (attentionData?.criticalAlerts?.length ?? 0) +
+      openAlerts.filter((a) => a.severity === "critical").length;
+    const overdue = (attentionData?.deadlineSoon ?? []).filter(
+      (m) => (daysUntil(m.deadlineAt) ?? 1) < 0,
+    ).length;
+    const stale = attentionData?.staleMatters?.length ?? 0;
+    const penalty = Math.min(60, critical * 12 + overdue * 8 + stale * 3);
+    return Math.max(0, 100 - penalty);
+  }, [attentionData, alerts.data, openAlerts]);
 
-  const loading =
-    mattersStats.isLoading ||
-    mattersList.isLoading ||
-    docsStats.isLoading ||
-    docsList.isLoading ||
-    attention.isLoading;
+  const agentActivity = useMemo<AgentActivityRow[]>(() => {
+    const byAgent = new Map<string, AgentActivityRow>();
+    for (const entry of (logs.data ?? []) as AuditLogEntry[]) {
+      const key = entry.agentName || "Agent";
+      const cur =
+        byAgent.get(key) ?? { name: key, lastAction: entry.action, at: entry.createdAt, count: 0 };
+      cur.count += 1;
+      if (!cur.at || (entry.createdAt && entry.createdAt > cur.at)) {
+        cur.at = entry.createdAt;
+        cur.lastAction = entry.action;
+      }
+      byAgent.set(key, cur);
+    }
+    for (const k of KNOWN_AGENTS) {
+      if (!byAgent.has(k)) byAgent.set(k, { name: k, lastAction: "No recent run", count: 0 });
+    }
+    return Array.from(byAgent.values()).slice(0, 6);
+  }, [logs.data]);
 
-  // Any core query failing should be surfaced rather than silently rendering
-  // an empty workspace — an empty dashboard is indistinguishable from a
-  // genuinely empty one otherwise.
-  const failed = [
-    mattersStats.error && "matters",
-    mattersList.error && "the matters list",
-    docsStats.error && "document statistics",
-    docsList.error && "the document list",
-    attention.error && "attention items",
-  ].filter(Boolean) as string[];
-
-  const isRefreshing =
-    mattersStats.isRefetching ||
-    docsStats.isRefetching ||
-    mattersList.isRefetching ||
-    docsList.isRefetching;
-
-  const refreshAll = () => {
-    void mattersStats.refetch();
-    void mattersList.refetch();
-    void docsStats.refetch();
-    void docsList.refetch();
-    void attention.refetch();
-    void alerts.refetch();
-    void pendingActions.refetch();
-    void queueHealth.refetch();
-  };
+  const hasQueueData = !!health?.queues && Object.keys(health.queues).length > 0;
 
   const submitAsk = (value: string) => {
     const text = value.trim();
@@ -465,7 +506,6 @@ export default function DashboardHomePage() {
         <DashboardSkeleton />
       ) : (
         <div className="space-y-6 sm:space-y-8">
-          {/* ── Welcome header ─────────────────────────────── */}
           <PageHeader
             title={`${greeting()}, ${displayName.split(" ")[0]}`}
             description={
@@ -480,6 +520,7 @@ export default function DashboardHomePage() {
                     </span>
                   </>
                 ) : null}
+                {" · "}Legal operations overview
               </>
             }
             actions={
@@ -499,24 +540,14 @@ export default function DashboardHomePage() {
                   )}
                   Refresh
                 </Button>
-                <Button onClick={() => setAskOpen(true)} size="sm" className="gap-2">
-                  <Bot className="size-4" /> Ask LawMate
-                </Button>
-                <Button
-                  onClick={() => setUploadOpen(true)}
-                  variant="outline"
-                  size="sm"
-                  className="gap-2"
-                >
+                <Button onClick={() => setUploadOpen(true)} variant="outline" size="sm" className="gap-2">
                   <Upload className="size-4" /> Upload
                 </Button>
-                <Button
-                  onClick={() => setMatterOpen(true)}
-                  variant="outline"
-                  size="sm"
-                  className="gap-2"
-                >
+                <Button onClick={() => setMatterOpen(true)} variant="outline" size="sm" className="gap-2">
                   <Plus className="size-4" /> New matter
+                </Button>
+                <Button onClick={() => setAskOpen(true)} size="sm" className="gap-2">
+                  <Bot className="size-4" /> Ask LawMate
                 </Button>
               </>
             }
@@ -530,9 +561,7 @@ export default function DashboardHomePage() {
               <div className="min-w-0 flex-1">
                 <AlertTitle>Some workspace data could not be loaded</AlertTitle>
                 <AlertDescription className="flex flex-wrap items-center gap-3">
-                  <span>
-                    Failed: {failed.join(", ")}. Figures below may be incomplete.
-                  </span>
+                  <span>Failed: {failed.join(", ")}. Figures below may be incomplete.</span>
                   <Button size="sm" variant="outline" onClick={refreshAll}>
                     Retry
                   </Button>
@@ -541,678 +570,81 @@ export default function DashboardHomePage() {
             </Alert>
           )}
 
-          {/* ── Ask bar + module shortcuts ─────────────────── */}
-          <Card>
-            <CardContent className="p-4 sm:p-5">
-              <form
-                className="flex flex-col gap-2 sm:flex-row"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  submitAsk(ask);
-                }}
-              >
-                <div className="relative min-w-0 flex-1">
-                  <Bot
-                    className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-                    aria-hidden
-                  />
-                  <input
-                    ref={askRef}
-                    value={ask}
-                    onChange={(e) => setAsk(e.target.value)}
-                    placeholder="Ask about your matters, deadlines, documents or Malaysian law…"
-                    aria-label="Ask LawMate"
-                    className="h-11 w-full rounded-lg border bg-background pl-9 pr-3 text-sm focus:outline-none focus:ring-1 focus:ring-primary"
-                  />
-                </div>
-                <Button type="submit" className="h-11 gap-2" disabled={!ask.trim()}>
-                  <Send className="size-4" /> Ask
-                </Button>
-              </form>
+          <AskBar ask={ask} setAsk={setAsk} askRef={askRef} onSubmit={submitAsk} />
 
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {MODULES.map((m) => {
-                  const Icon = m.icon;
-                  return (
-                    <Link
-                      key={m.href}
-                      href={m.href}
-                      className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:border-primary/30 hover:text-foreground"
-                    >
-                      <Icon className="size-3" aria-hidden />
-                      {m.label}
-                    </Link>
-                  );
-                })}
-              </div>
-            </CardContent>
-          </Card>
+          <KpiGrid
+            activeMatters={activeMatters}
+            urgentMatters={urgentMatters}
+            totalMatters={mStats?.total ?? 0}
+            pendingCount={pendingActions.data?.length ?? 0}
+            pendingLoading={pendingActions.isLoading}
+            docsTotal={dStats?.total ?? 0}
+            docsDraft={docsDraft}
+            docsInReview={docsInReview}
+            docsLoading={docsStats.isLoading}
+            deadlineCount={attentionData?.deadlineSoon.length ?? 0}
+            attentionLoading={attention.isLoading}
+            alertCount={alerts.data?.length ?? 0}
+            alertsLoading={alerts.isLoading}
+            complianceScore={complianceScore}
+            activeAgents={
+              hasQueueData
+                ? Object.values(health?.queues ?? {}).reduce((n, q) => n + (q.active ?? 0), 0)
+                : agentActivity.filter((a) => a.count > 0).length
+            }
+            agentSub={
+              hasQueueData
+                ? health?.status === "healthy"
+                  ? "Queues healthy"
+                  : "Queue attention needed"
+                : "Based on recent activity"
+            }
+            agentsLoading={queueHealth.isLoading || logs.isLoading}
+            mattersLoading={mattersStats.isLoading}
+          />
 
-          {/* ── Attention required (real deadlines & alerts) ── */}
-          {attentionItems.length > 0 && (
-            <Alert variant="destructive" className="border-destructive/30">
-              <AlertTriangle className="size-4" />
-              <div className="min-w-0 flex-1">
-                <AlertTitle>Needs attention</AlertTitle>
-                <AlertDescription>
-                  <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1">
-                    {attentionItems.map((item) => (
-                      <Link
-                        key={item.id}
-                        href={item.href}
-                        className="inline-flex items-center gap-1.5 text-sm underline-offset-4 hover:underline"
-                      >
-                        <span
-                          className={cn(
-                            "size-1.5 shrink-0 rounded-full",
-                            item.kind === "deadline" && "bg-amber-500",
-                            item.kind === "alert" && "bg-destructive",
-                            item.kind === "stale" && "bg-muted-foreground",
-                          )}
-                          aria-hidden
-                        />
-                        <span className="truncate">{item.title}</span>
-                        <span className="text-xs opacity-70">{item.detail}</span>
-                      </Link>
-                    ))}
-                  </div>
-                </AlertDescription>
-              </div>
-            </Alert>
-          )}
-
-          {/* ── Workspace metrics (real counts) ─────────────── */}
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <MetricCard
-              label="Active matters"
-              value={activeMatters}
-              icon={Briefcase}
-              sub={
-                urgentMatters > 0
-                  ? `${urgentMatters} high priority`
-                  : `${mStats?.total ?? 0} total`
-              }
-              href="/legai/matters"
-              loading={mattersStats.isLoading}
+          <div className="grid gap-4 xl:grid-cols-3">
+            <MattersOverviewCard
+              matters={recentMatters}
+              loading={mattersList.isLoading}
             />
-            <MetricCard
-              label="Documents"
-              value={dStats?.total ?? 0}
-              icon={FileText}
-              sub={
-                docsDraft > 0 || docsInReview > 0
-                  ? `${docsDraft} draft · ${docsInReview} in review`
-                  : `${dStats?.recentActivity ?? 0} updated this month`
-              }
-              href="/legai/documents"
-              loading={docsStats.isLoading}
+            <DeadlineCalendarCard timeline={timeline} loading={attention.isLoading} />
+          </div>
+
+          <div className="grid gap-4 xl:grid-cols-3">
+            <AgentActivityCard agents={agentActivity} loading={logs.isLoading} hasAudit={auditItems.length > 0} />
+            <RegulatoryAlertsCard alerts={openAlerts} loading={alerts.isLoading} />
+          </div>
+
+          <div className="grid gap-4 xl:grid-cols-3">
+            <PermissionGate permission="view_audit_log">
+              <RecentActivityCard
+                status={auditStatus}
+                items={auditItems}
+                error={logsError}
+                onRetry={() => void logs.refetch()}
+              />
+            </PermissionGate>
+            <PendingApprovalsCard pending={pending} loading={pendingActions.isLoading} />
+          </div>
+
+          <div className="grid gap-4 lg:grid-cols-2">
+            <SystemStatusCard health={health} loading={queueHealth.isLoading} hasQueueData={hasQueueData} />
+            <CreditUsageCard
+              summary={usageSummary}
+              status={creditUsage.isLoading ? "loading" : creditUsage.isError ? "error" : "success"}
+              error={creditUsage.error ?? null}
+              onRetry={() => void creditUsage.refetch()}
+              upgradeHref="/pricing"
             />
-            <MetricCard
-              label="Pending AI approvals"
-              value={pendingActions.data?.length ?? 0}
-              icon={CircleDashed}
-              sub="Awaiting human review"
-              href="/legai/hitl"
-              loading={pendingActions.isLoading}
-            />
-            <MetricCard
-              label="Open alerts"
-              value={alerts.data?.length ?? 0}
-              icon={AlertTriangle}
-              sub={
-                attentionData
-                  ? `${attentionData.deadlineSoon.length} deadlines in 8 days`
-                  : "Unacknowledged"
-              }
-              href="/legai/notifications"
-              loading={alerts.isLoading}
-            />
+            <RecentDocumentsCard docs={recentDocs} loading={docsList.isLoading} />
+            <QuickActionsCard />
           </div>
 
-          {/* ── Matters + Pending approvals ─────────────────── */}
-          <div className="grid gap-4 lg:grid-cols-3">
-            <Card className="lg:col-span-2">
-              <CardHeader>
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <CardTitle className="flex items-center gap-2">
-                      <Briefcase className="size-4 text-primary" /> Matters
-                    </CardTitle>
-                    <CardDescription>
-                      Recently updated legal matters in your workspace.
-                    </CardDescription>
-                  </div>
-                  <Button asChild variant="ghost" size="sm" className="gap-1 shrink-0">
-                    <Link href="/legai/matters">
-                      View all <ArrowRight className="size-3" />
-                    </Link>
-                  </Button>
-                </div>
-              </CardHeader>
-              <CardContent>
-                {mattersList.isLoading ? (
-                  <ListSkeleton rows={4} />
-                ) : recentMatters.length === 0 ? (
-                  <EmptyState
-                    icon={Briefcase}
-                    title="No matters yet"
-                    description="Create your first matter to start tracking cases, documents and AI activity."
-                    action="Create matter"
-                    actionHref="/legai/matters"
-                  />
-                ) : (
-                  <div className="space-y-2">
-                    {recentMatters.map((m) => (
-                      <Link
-                        key={m.id}
-                        href="/legai/matters"
-                        className="flex items-center gap-3 rounded-md border p-3 transition-colors hover:bg-accent/40"
-                      >
-                        <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-muted">
-                          <Gavel className="size-4 text-muted-foreground" aria-hidden />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-medium">
-                            {m.title}
-                          </p>
-                          <p className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground">
-                            <span className="truncate">{m.matterNumber}</span>
-                            {m.client?.name && (
-                              <>
-                                <span aria-hidden>·</span>
-                                <span className="truncate">{m.client.name}</span>
-                              </>
-                            )}
-                            {m._count && (
-                              <>
-                                <span aria-hidden>·</span>
-                                <span>
-                                  {m._count.agentActions} AI actions
-                                </span>
-                              </>
-                            )}
-                          </p>
-                        </div>
-                        <StatusBadge value={m.priority} className="hidden sm:inline-flex" />
-                        <StatusBadge value={m.status} className="hidden sm:inline-flex" />
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <CardTitle className="flex items-center gap-2 text-base">
-                      <CircleDashed className="size-4 text-primary" /> Pending approvals
-                    </CardTitle>
-                    <CardDescription>
-                      AI actions awaiting human authorisation.
-                    </CardDescription>
-                  </div>
-                  <Button asChild variant="ghost" size="sm" className="gap-1 shrink-0">
-                    <Link href="/legai/hitl">
-                      <ArrowUpRight className="size-3" />
-                      <span className="sr-only">Open agent control</span>
-                    </Link>
-                  </Button>
-                </div>
-              </CardHeader>
-              <CardContent>
-                {pendingActions.isLoading ? (
-                  <ListSkeleton rows={4} />
-                ) : pending.length === 0 ? (
-                  <EmptyState
-                    icon={CheckCircle2}
-                    title="All caught up"
-                    description="No AI actions are waiting for approval."
-                  />
-                ) : (
-                  <div className="space-y-2">
-                    {pending.map((a) => (
-                      <Link
-                        key={a.id}
-                        href="/legai/hitl"
-                        className="flex items-start gap-3 rounded-md border p-3 transition-colors hover:bg-accent/40"
-                      >
-                        <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-muted">
-                          <Bot className="size-3.5 text-muted-foreground" aria-hidden />
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-medium">{a.title}</p>
-                          <p className="mt-0.5 truncate text-xs text-muted-foreground">
-                            {a.matter?.title
-                              ? `${a.matter.title} · `
-                              : ""}
-                            {a.agentName} · L{a.authLevel}
-                            {a.createdAt ? ` · ${relativeTime(a.createdAt)}` : ""}
-                          </p>
-                        </div>
-                        <StatusBadge
-                          value={a.authLevel >= 3 ? "urgent" : "pending"}
-                          label={`L${a.authLevel}`}
-                          className="hidden sm:inline-flex"
-                        />
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* ── Documents + AI activity ─────────────────────── */}
-          <div className="grid gap-4 lg:grid-cols-3">
-            <Card className="lg:col-span-2">
-              <CardHeader>
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <CardTitle className="flex items-center gap-2">
-                      <FileText className="size-4 text-primary" /> Recent documents
-                    </CardTitle>
-                    <CardDescription>
-                      Latest documents across the workspace.
-                    </CardDescription>
-                  </div>
-                  <Button asChild variant="ghost" size="sm" className="gap-1 shrink-0">
-                    <Link href="/legai/documents">
-                      View all <ArrowRight className="size-3" />
-                    </Link>
-                  </Button>
-                </div>
-              </CardHeader>
-              <CardContent>
-                {docsList.isLoading ? (
-                  <ListSkeleton rows={4} />
-                ) : recentDocs.length === 0 ? (
-                  <EmptyState
-                    icon={FileText}
-                    title="No documents yet"
-                    description="Upload a contract, brief or memorandum to analyse it with AI."
-                    action="Upload document"
-                    actionHref="/legai/documents"
-                  />
-                ) : (
-                  <div className="space-y-2">
-                    {recentDocs.map((d) => (
-                      <div
-                        key={d.id}
-                        className="flex items-center gap-3 rounded-md border p-3 transition-colors hover:bg-accent/40"
-                      >
-                        <Link
-                          href={`/legai/documents/${d.id}`}
-                          className="flex min-w-0 flex-1 items-center gap-3"
-                        >
-                          <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-muted">
-                            <FileText className="size-4 text-muted-foreground" aria-hidden />
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <p className="truncate text-sm font-medium">{d.title}</p>
-                            <p className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground">
-                              <span>{DOC_TYPE_LABEL[d.docType] ?? d.docType.toLowerCase()}</span>
-                              <span aria-hidden>·</span>
-                              <span>v{d.version}</span>
-                              {d.updatedAt && (
-                                <>
-                                  <span aria-hidden>·</span>
-                                  <span>{relativeTime(d.updatedAt)}</span>
-                                </>
-                              )}
-                            </p>
-                          </div>
-                        </Link>
-                        <StatusBadge value={d.status} className="hidden sm:inline-flex" />
-                        <Button
-                          asChild
-                          variant="ghost"
-                          size="icon"
-                          className="size-8 shrink-0"
-                          aria-label={`Analyse ${d.title}`}
-                        >
-                          <Link href={`/legai/analysis?documentId=${d.id}`}>
-                            <Sparkles className="size-4" />
-                          </Link>
-                        </Button>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-
-             <PermissionGate permission="view_audit_log">
-               <RecentActivityFeed
-                 heading="AI activity"
-                 items={auditItems}
-                 status={auditStatus}
-                 error={logsError}
-                 onRetry={logs.refetch}
-               />
-             </PermissionGate>
-          </div>
-
-          {/* ── Deadlines · workload · analysis · drafting ──── */}
-          <div className="grid gap-4 lg:grid-cols-4">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base">
-                  <CalendarClock className="size-4 text-primary" /> Deadlines
-                </CardTitle>
-                <CardDescription>
-                  {attentionData?.deadlineSoon.length
-                    ? `${attentionData.deadlineSoon.length} within 8 days, plus stale matters.`
-                    : "No imminent deadlines detected."}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                {attention.isLoading ? (
-                  <ListSkeleton rows={4} />
-                ) : timeline.length === 0 ? (
-                  <EmptyState
-                    icon={CalendarClock}
-                    title="Nothing due"
-                    description="Deadlines inside the next 8 days appear here automatically."
-                  />
-                ) : (
-                  <div className="space-y-2.5">
-                    {timeline.slice(0, 6).map((item) => {
-                      const days = item.kind === "deadline" ? daysUntil(item.when) : null;
-                      const tone = item.kind === "stale"
-                        ? { text: "text-muted-foreground", label: "Stale 21d+", width: "20%" }
-                        : deadlineTone(days);
-                      return (
-                        <Link
-                          key={`${item.kind}-${item.id}`}
-                          href="/legai/matters"
-                          className="block rounded-md border p-3 transition-colors hover:bg-accent/40"
-                        >
-                          <div className="flex items-start justify-between gap-2">
-                            <p className="min-w-0 truncate text-sm font-medium">{item.title}</p>
-                            <span className={cn("shrink-0 text-[11px] font-medium tabular-nums", tone.text)}>
-                              {item.kind === "deadline" ? (item.when ? formatDate(item.when) : "—") : "No activity"}
-                            </span>
-                          </div>
-                          <p className="mt-0.5 truncate text-xs text-muted-foreground">
-                            {item.subtitle}
-                          </p>
-                          <div className="mt-2 flex items-center gap-2">
-                            <span className="h-1 flex-1 overflow-hidden rounded-full bg-muted">
-                              <span
-                                className={cn(
-                                  "block h-full rounded-full",
-                                  tone.text.includes("destructive")
-                                    ? "bg-destructive"
-                                    : tone.text.includes("amber")
-                                      ? "bg-amber-500"
-                                      : "bg-primary",
-                                )}
-                                style={{ width: tone.width }}
-                                aria-hidden
-                              />
-                            </span>
-                            <span className={cn("shrink-0 text-[10px] font-medium", tone.text)}>
-                              {tone.label}
-                            </span>
-                          </div>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base">
-                  <BarChart3 className="size-4 text-primary" /> Workload
-                </CardTitle>
-                <CardDescription>
-                  Matter and document distribution across your workspace.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {mattersStats.isLoading || docsStats.isLoading ? (
-                  <ListSkeleton rows={5} />
-                ) : (
-                  <>
-                    <Distribution
-                      title="Matters by status"
-                      rows={workload.mattersByStatus}
-                      total={mStats?.total ?? 0}
-                    />
-                    <Distribution
-                      title="Matters by priority"
-                      rows={workload.mattersByPriority}
-                      total={mStats?.total ?? 0}
-                    />
-                    <Distribution
-                      title="Documents by status"
-                      rows={workload.docsByStatus}
-                      total={dStats?.total ?? 0}
-                    />
-                  </>
-                )}
-              </CardContent>
-            </Card>
-
-            <DraftingLauncher />
-
-            <DocumentAnalysisCard total={dStats?.total ?? 0} latest={recentDocs[0] ?? null} />
-          </div>
-
-          {/* ── Quick prompts + system status ───────────────── */}
-          <div className="grid gap-4 lg:grid-cols-3">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base">
-                  <Sparkles className="size-4 text-primary" /> Quick prompts
-                </CardTitle>
-                <CardDescription>Tap to start an AI conversation.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="flex flex-col gap-2">
-                  {PROMPT_SUGGESTIONS.slice(0, 5).map((p) => (
-                    <button
-                      key={p.id}
-                      onClick={() => submitAsk(p.prompt)}
-                      className="rounded-md border bg-card/50 p-3 text-left text-sm transition-colors hover:bg-accent"
-                    >
-                      <div className="flex items-center gap-2">
-                        <Sparkles className="size-3 text-primary" aria-hidden />
-                        <span className="font-medium">{p.label}</span>
-                      </div>
-                      <p className="mt-0.5 line-clamp-1 text-[11px] text-muted-foreground">
-                        {p.prompt}
-                      </p>
-                    </button>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base">
-                  <BookOpen className="size-4 text-primary" /> Research shortcuts
-                </CardTitle>
-                <CardDescription>Start from verified Malaysian sources.</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                {[
-                  { label: "Employment Act 1955", href: "/legai/research" },
-                  { label: "Contracts Act 1950", href: "/legai/research" },
-                  { label: "PDPA 2010", href: "/legai/research" },
-                  { label: "Industrial Relations Act 1967", href: "/legai/research" },
-                ].map((s) => (
-                  <Link
-                    key={s.label}
-                    href={s.href}
-                    className="flex items-center gap-3 rounded-md border p-3 text-sm transition-colors hover:bg-accent/40"
-                  >
-                    <BookOpen className="size-4 text-muted-foreground" aria-hidden />
-                    <span className="flex-1 truncate">{s.label}</span>
-                    <ArrowRight className="size-3.5 text-muted-foreground" aria-hidden />
-                  </Link>
-                ))}
-              </CardContent>
-            </Card>
-
-            <DashboardStateBoundary
-              status={creditUsage.isError ? "error" : creditUsage.data ? "success" : "loading"}
-              isEmpty={false}
-            >
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-base">
-                    <Server className="size-4 text-primary" /> System status
-                  </CardTitle>
-                  <CardDescription>Agent queue health and credit balance.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    <CreditUsageDashboard
-                      summary={usageSummary ?? { totalAllocated: 0, used: 0, remaining: 0, percentConsumed: 0, daily: [], period: "day", valuePerCredit: CREDIT_VALUE_PER_UNIT, currency: "MYR" }}
-                      status={creditUsage.isError ? "error" : creditUsage.data ? "success" : "loading"}
-                      onRetry={() => creditUsage.refetch()}
-                      error={creditUsage.error ?? null}
-                    />
-                    {health && (
-                      <div className="space-y-3">
-                        <div className="flex items-center gap-2">
-                          <span
-                            className={cn(
-                              "size-2 rounded-full",
-                              health.status === "healthy"
-                                ? "bg-emerald-500"
-                                : "bg-amber-500",
-                            )}
-                            aria-hidden
-                          />
-                          <p className="text-sm font-medium capitalize">
-                            {health.status === "healthy" ? "All systems operational" : "Degraded performance"}
-                          </p>
-                        </div>
-                        <div className="space-y-1.5">
-                          {Object.entries(health.queues).map(([name, counts]) => (
-                            <div
-                              key={name}
-                              className="flex items-center justify-between rounded-md border bg-card/40 px-2.5 py-1.5 text-xs"
-                            >
-                              <span className="font-medium text-muted-foreground">
-                                {name}
-                              </span>
-                              <span className="flex items-center gap-2 tabular-nums">
-                                {counts.waiting ? (
-                                  <span className="text-amber-500">{counts.waiting} waiting</span>
-                                ) : (
-                                  <span className="text-muted-foreground">idle</span>
-                                )}
-                                {counts.failed ? (
-                                  <span className="text-destructive">{counts.failed} failed</span>
-                                ) : null}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </CardContent>
-              </Card>
-            </DashboardStateBoundary>
-          </div>
-
-          {/* ── Open alerts (real, unacknowledged) ──────────── */}
-          {openAlerts.length > 0 && (
-            <Card>
-              <CardHeader>
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <CardTitle className="flex items-center gap-2 text-base">
-                      <Activity className="size-4 text-primary" /> Open alerts
-                    </CardTitle>
-                    <CardDescription>
-                      Unacknowledged alerts across your matters.
-                    </CardDescription>
-                  </div>
-                  <Button asChild variant="ghost" size="sm" className="gap-1 shrink-0">
-                    <Link href="/legai/notifications">
-                      View all <ArrowRight className="size-3" />
-                    </Link>
-                  </Button>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-2">
-                  {openAlerts.map((a) => (
-                    <Link
-                      key={a.id}
-                      href="/legai/notifications"
-                      className="flex items-start gap-3 rounded-md border p-3 transition-colors hover:bg-accent/40"
-                    >
-                      <AlertTriangle
-                        className={cn(
-                          "mt-0.5 size-4 shrink-0",
-                          a.severity === "critical" || a.severity === "high"
-                            ? "text-destructive"
-                            : "text-amber-500",
-                        )}
-                        aria-hidden
-                      />
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-medium">{a.title}</p>
-                        <p className="mt-0.5 truncate text-xs text-muted-foreground">
-                          {a.matter ? `${a.matter.title} · ` : ""}
-                          {a.createdAt ? relativeTime(a.createdAt) : ""}
-                        </p>
-                      </div>
-                      <StatusBadge value={a.severity === "critical" ? "critical" : a.severity} />
-                    </Link>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          )}
-
-          {/* ── Onboarding when the workspace is empty ──────── */}
-          {recentMatters.length === 0 &&
-            recentDocs.length === 0 &&
-            (pendingActions.data?.length ?? 0) === 0 && (
-              <Card>
-                <CardContent className="flex flex-col items-center justify-center py-12 text-center gap-4">
-                  <LawMateMark size="lg" className="text-muted-foreground/40" aria-hidden="true" />
-                  <div>
-                    <h3 className="text-lg font-semibold">Welcome to your workspace</h3>
-                    <p className="mt-1 max-w-md text-sm text-muted-foreground">
-                      Ask a question, upload a document or research Malaysian law
-                      to get started. Everything stays inside your organisation.
-                    </p>
-                  </div>
-                  <div className="mt-2 flex flex-wrap gap-2 justify-center">
-                    <Button onClick={() => setAskOpen(true)} className="gap-2">
-                      <Bot className="size-4" /> Ask a legal question
-                    </Button>
-                    <Button onClick={() => setUploadOpen(true)} variant="outline" className="gap-2">
-                      <Upload className="size-4" /> Analyse a document
-                    </Button>
-                    <Button asChild variant="outline" className="gap-2">
-                      <Link href="/legai/documents/new">
-                        <FileSignature className="size-4" /> Open Drafting Studio
-                      </Link>
-                    </Button>
-                    <Button asChild variant="outline" className="gap-2">
-                      <Link href="/legai/research">
-                        <BookOpen className="size-4" /> Research Malaysian law
-                      </Link>
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            )}
+          <p className="pb-2 text-center text-[11px] text-muted-foreground">
+            LawMate AI provides assistance, not legal advice. Verify authorities and review outputs
+            before relying on them.
+          </p>
         </div>
       )}
 
@@ -1223,7 +655,838 @@ export default function DashboardHomePage() {
   );
 }
 
-function MetricCard({
+// ─────────────────────────────────────────────────────────────
+// Section components
+// ─────────────────────────────────────────────────────────────
+
+function AskBar({
+  ask,
+  setAsk,
+  askRef,
+  onSubmit,
+}: {
+  ask: string;
+  setAsk: (v: string) => void;
+  askRef: React.RefObject<HTMLInputElement | null>;
+  onSubmit: (v: string) => void;
+}) {
+  return (
+    <Card className="border-primary/10 bg-gradient-to-r from-primary/[0.03] to-transparent">
+      <CardContent className="p-4 sm:p-5">
+        <form
+          className="flex flex-col gap-2 sm:flex-row"
+          onSubmit={(e) => {
+            e.preventDefault();
+            onSubmit(ask);
+          }}
+        >
+          <div className="relative min-w-0 flex-1">
+            <Bot
+              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+              aria-hidden
+            />
+            <input
+              ref={askRef}
+              value={ask}
+              onChange={(e) => setAsk(e.target.value)}
+              placeholder="Search matters, documents, or ask Malaysian legal questions…"
+              aria-label="Ask LawMate"
+              className="h-11 w-full rounded-lg border bg-background pl-9 pr-3 text-sm focus:outline-none focus:ring-1 focus:ring-primary"
+            />
+          </div>
+          <Button type="submit" className="h-11 gap-2" disabled={!ask.trim()}>
+            <Send className="size-4" /> Ask
+          </Button>
+        </form>
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {MODULES.map((m) => {
+            const Icon = m.icon;
+            return (
+              <Link
+                key={m.href}
+                href={m.href}
+                className="inline-flex items-center gap-1.5 rounded-full border bg-background/70 px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:border-primary/30 hover:text-foreground"
+              >
+                <Icon className="size-3" aria-hidden />
+                {m.label}
+              </Link>
+            );
+          })}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function KpiGrid(props: {
+  activeMatters: number;
+  urgentMatters: number;
+  totalMatters: number;
+  pendingCount: number;
+  pendingLoading: boolean;
+  docsTotal: number;
+  docsDraft: number;
+  docsInReview: number;
+  docsLoading: boolean;
+  deadlineCount: number;
+  attentionLoading: boolean;
+  alertCount: number;
+  alertsLoading: boolean;
+  complianceScore: number | null;
+  activeAgents: number;
+  agentSub: string;
+  agentsLoading: boolean;
+  mattersLoading: boolean;
+}) {
+  const {
+    activeMatters,
+    urgentMatters,
+    totalMatters,
+    pendingCount,
+    pendingLoading,
+    docsTotal,
+    docsDraft,
+    docsInReview,
+    docsLoading,
+    deadlineCount,
+    attentionLoading,
+    alertCount,
+    alertsLoading,
+    complianceScore,
+    activeAgents,
+    agentSub,
+    agentsLoading,
+    mattersLoading,
+  } = props;
+
+  return (
+    <div className="grid grid-cols-2 gap-3 xl:grid-cols-4 2xl:grid-cols-7">
+      <DashboardMetricCard
+        label="Active Legal Matters"
+        value={activeMatters}
+        icon={Briefcase}
+        sub={urgentMatters > 0 ? `${urgentMatters} high priority` : `${totalMatters} total`}
+        href="/legai/matters"
+        loading={mattersLoading}
+      />
+      <DashboardMetricCard
+        label="Pending Approvals"
+        value={pendingCount}
+        icon={CircleDashed}
+        sub="Awaiting human review"
+        href="/legai/hitl"
+        loading={pendingLoading}
+      />
+      <DashboardMetricCard
+        label="Documents Managed"
+        value={docsTotal}
+        icon={FileText}
+        sub={`${docsDraft} draft · ${docsInReview} review`}
+        href="/legai/documents"
+        loading={docsLoading}
+      />
+      <DashboardMetricCard
+        label="Upcoming Deadlines"
+        value={deadlineCount}
+        icon={CalendarClock}
+        sub="Next 8 days"
+        href="/legai/matters/deadlines"
+        loading={attentionLoading}
+      />
+      <DashboardMetricCard
+        label="Open Regulatory Alerts"
+        value={alertCount}
+        icon={Bell}
+        sub="Unacknowledged"
+        href="/legai/monitor"
+        loading={alertsLoading}
+      />
+      <DashboardMetricCard
+        label="Compliance Score"
+        value={complianceScore === null ? "—" : `${complianceScore}%`}
+        icon={ShieldCheck}
+        sub={complianceScore === null ? "Insufficient data" : "Derived from alerts/deadlines"}
+        href="/legai/risk"
+        loading={attentionLoading}
+      />
+      <DashboardMetricCard
+        label="AI Agents Running"
+        value={activeAgents}
+        icon={Activity}
+        sub={agentSub}
+        href="/legai/agents"
+        loading={agentsLoading}
+      />
+    </div>
+  );
+}
+
+function MattersOverviewCard({
+  matters,
+  loading,
+}: {
+  matters: MatterSummary[];
+  loading: boolean;
+}) {
+  return (
+    <Card className="xl:col-span-2">
+      <CardHeader>
+        <CardHeaderRow
+          title="Matters Overview"
+          titleIcon={Briefcase}
+          description="Active matters, status, priority and recent movement."
+          action={
+            <Button asChild variant="ghost" size="sm" className="gap-1 shrink-0">
+              <Link href="/legai/matters">
+                View all <ArrowRight className="size-3" />
+              </Link>
+            </Button>
+          }
+        />
+      </CardHeader>
+      <CardContent>
+        {loading ? (
+          <ListSkeleton rows={5} />
+        ) : matters.length === 0 ? (
+          <EmptyState
+            icon={Briefcase}
+            title="No matters yet"
+            description="Create your first matter to track cases, deadlines, documents and AI work."
+            action="Create matter"
+            actionHref="/legai/matters"
+          />
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b text-left text-xs text-muted-foreground">
+                  <th className="pb-2 pr-3 font-medium">Matter</th>
+                  <th className="pb-2 pr-3 font-medium">Client</th>
+                  <th className="pb-2 pr-3 font-medium">Status</th>
+                  <th className="pb-2 pr-3 font-medium">Priority</th>
+                  <th className="pb-2 font-medium">Updated</th>
+                </tr>
+              </thead>
+              <tbody>
+                {matters.map((m) => (
+                  <tr key={m.id} className="border-b last:border-0 hover:bg-accent/30">
+                    <td className="py-3 pr-3">
+                      <Link href="/legai/matters" className="block min-w-0">
+                        <p className="truncate font-medium text-foreground">{m.title}</p>
+                        <p className="truncate text-xs text-muted-foreground">
+                          {m.matterNumber}
+                          {m._count ? ` · ${m._count.agentActions} AI actions` : ""}
+                        </p>
+                      </Link>
+                    </td>
+                    <td className="py-3 pr-3 text-muted-foreground">
+                      <span className="block max-w-[180px] truncate">{m.client?.name ?? "—"}</span>
+                    </td>
+                    <td className="py-3 pr-3">
+                      <StatusBadge value={m.status} />
+                    </td>
+                    <td className="py-3 pr-3">
+                      <StatusBadge value={m.priority} />
+                    </td>
+                    <td className="py-3 whitespace-nowrap text-muted-foreground">
+                      {formatDate(m.updatedAt)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+function DeadlineCalendarCard({
+  timeline,
+  loading,
+}: {
+  timeline: Array<{ id: string; title: string; subtitle: string; when: string | null }>;
+  loading: boolean;
+}) {
+  return (
+    <Card>
+      <CardHeader>
+        <CardHeaderRow
+          title="Deadline Calendar"
+          titleIcon={CalendarClock}
+          titleClassName="text-base"
+          description="Upcoming court, contract and internal deadlines."
+          action={
+            <Button asChild variant="ghost" size="sm" className="gap-1 shrink-0">
+              <Link href="/legai/matters/deadlines">
+                <ArrowUpRight className="size-3" />
+                <span className="sr-only">Deadlines</span>
+              </Link>
+            </Button>
+          }
+        />
+      </CardHeader>
+      <CardContent>
+        {loading ? (
+          <ListSkeleton rows={4} />
+        ) : timeline.length === 0 ? (
+          <EmptyState
+            icon={CalendarClock}
+            title="No upcoming deadlines"
+            description="Matter deadlines will appear here when available."
+            className="py-8"
+          />
+        ) : (
+          <div className="space-y-3">
+            {timeline.slice(0, 6).map((item) => {
+              const d = daysUntil(item.when);
+              const tone = deadlineTone(d);
+              return (
+                <div key={item.id} className="flex items-start gap-3">
+                  <div className="mt-0.5 flex size-9 shrink-0 flex-col items-center justify-center rounded-md border bg-muted/30 text-center">
+                    <span className="text-[10px] leading-none text-muted-foreground">
+                      {item.when
+                        ? new Date(item.when).toLocaleDateString("en-MY", { month: "short" })
+                        : "—"}
+                    </span>
+                    <span className="text-sm font-semibold leading-tight">
+                      {item.when ? new Date(item.when).getDate() : "•"}
+                    </span>
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium">{item.title}</p>
+                    <p className="truncate text-xs text-muted-foreground">{item.subtitle}</p>
+                    <div className="mt-1 flex items-center gap-2">
+                      <div className="h-1.5 flex-1 rounded-full bg-muted">
+                        <div
+                          className={cn(
+                            "h-1.5 rounded-full",
+                            d !== null && d <= 3 ? "bg-amber-500" : "bg-primary/50",
+                          )}
+                          style={{ width: tone.width }}
+                        />
+                      </div>
+                      <span className={cn("text-[11px] font-medium", tone.text)}>{tone.label}</span>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+function AgentActivityCard({
+  agents,
+  loading,
+  hasAudit,
+}: {
+  agents: AgentActivityRow[];
+  loading: boolean;
+  hasAudit: boolean;
+}) {
+  return (
+    <Card className="xl:col-span-2">
+      <CardHeader>
+        <CardHeaderRow
+          title="AI Agent Activity"
+          titleIcon={Activity}
+          description="Execution status and recent runs from real audit records. Sensitive actions remain subject to human approval."
+          action={
+            <Button asChild variant="ghost" size="sm" className="gap-1 shrink-0">
+              <Link href="/legai/agents">
+                Agent center <ArrowRight className="size-3" />
+              </Link>
+            </Button>
+          }
+        />
+      </CardHeader>
+      <CardContent>
+        {loading ? (
+          <ListSkeleton rows={5} />
+        ) : (
+          <div className="space-y-2">
+            {agents.map((agent) => (
+              <div key={agent.name} className="flex items-center gap-3 rounded-md border p-3">
+                <div
+                  className={cn(
+                    "flex size-9 shrink-0 items-center justify-center rounded-md",
+                    agent.count > 0 ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground",
+                  )}
+                >
+                  <Bot className="size-4" aria-hidden />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <p className="truncate text-sm font-medium">{agent.name}</p>
+                    <span
+                      className={cn(
+                        "inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium",
+                        agent.count > 0
+                          ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                          : "bg-muted text-muted-foreground",
+                      )}
+                    >
+                      {agent.count > 0 ? "Active" : "Idle"}
+                    </span>
+                  </div>
+                  <p className="truncate text-xs text-muted-foreground">
+                    {humaniseKey(agent.lastAction)}
+                    {agent.count > 0
+                      ? ` · ${agent.count} recent action${agent.count === 1 ? "" : "s"}`
+                      : ""}
+                  </p>
+                </div>
+                <div className="hidden text-right sm:block">
+                  <p className="text-xs text-muted-foreground">
+                    {agent.at ? relativeTime(agent.at) : "No runs"}
+                  </p>
+                  <p className="text-[11px] text-muted-foreground">Human review when required</p>
+                </div>
+              </div>
+            ))}
+            {!hasAudit && (
+              <p className="pt-1 text-xs text-muted-foreground">
+                No agent audit records yet. Activity appears here when agents run.
+              </p>
+            )}
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+function RegulatoryAlertsCard({
+  alerts,
+  loading,
+}: {
+  alerts: AlertSummary[];
+  loading: boolean;
+}) {
+  return (
+    <Card>
+      <CardHeader>
+        <CardHeaderRow
+          title="Regulatory Alerts"
+          titleIcon={Bell}
+          titleClassName="text-base"
+          description="Live alerts and attention signals."
+          action={
+            <Button asChild variant="ghost" size="sm" className="gap-1 shrink-0">
+              <Link href="/legai/monitor">
+                <ArrowUpRight className="size-3" />
+                <span className="sr-only">Monitor</span>
+              </Link>
+            </Button>
+          }
+        />
+      </CardHeader>
+      <CardContent>
+        {loading ? (
+          <ListSkeleton rows={4} />
+        ) : alerts.length === 0 ? (
+          <EmptyState
+            icon={Bell}
+            title="No open alerts"
+            description="Regulatory and operational alerts will appear here."
+            className="py-8"
+          />
+        ) : (
+          <div className="space-y-2">
+            {alerts.map((a) => (
+              <div key={a.id} className="rounded-md border p-3">
+                <div className="flex items-start justify-between gap-2">
+                  <p className="min-w-0 truncate text-sm font-medium">{a.title}</p>
+                  <StatusBadge value={a.severity} />
+                </div>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {a.matter ? `${a.matter.matterNumber} · ${a.matter.title}` : "Workspace alert"}
+                  {a.createdAt ? ` · ${relativeTime(a.createdAt)}` : ""}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+function RecentActivityCard({
+  status,
+  items,
+  error,
+  onRetry,
+}: {
+  status: string;
+  items: ActivityItem[];
+  error: unknown;
+  onRetry: () => void;
+}) {
+  return (
+    <Card className="xl:col-span-2">
+      <CardHeader>
+        <CardHeaderRow
+          title="Recent Activity"
+          titleIcon={History}
+          description="Document, agent and workspace activity from audit records."
+          action={
+            <Button asChild variant="ghost" size="sm" className="gap-1 shrink-0">
+              <Link href="/legai/history">
+                View history <ArrowRight className="size-3" />
+              </Link>
+            </Button>
+          }
+        />
+      </CardHeader>
+      <CardContent>
+        <DashboardStateBoundary
+          status={status as never}
+          data={items}
+          isEmpty={(list) => list.length === 0}
+          loading={<ListSkeleton rows={5} />}
+          error={error as never}
+          errorFallback={
+            <div className="space-y-2 py-4 text-sm text-muted-foreground">
+              <p>Could not load activity.</p>
+              <Button size="sm" variant="outline" onClick={onRetry}>
+                Retry
+              </Button>
+            </div>
+          }
+          empty={
+            <EmptyState
+              icon={History}
+              title="No recent activity"
+              description="Agent and workspace actions will be listed here as they happen."
+              className="py-8"
+            />
+          }
+        >
+          {(list) => <RecentActivityFeed items={list} limit={8} />}
+        </DashboardStateBoundary>
+      </CardContent>
+    </Card>
+  );
+}
+
+function PendingApprovalsCard({
+  pending,
+  loading,
+}: {
+  pending: PendingAction[];
+  loading: boolean;
+}) {
+  return (
+    <Card>
+      <CardHeader>
+        <CardHeaderRow
+          title="Pending Approvals"
+          titleIcon={CircleDashed}
+          titleClassName="text-base"
+          description="AI actions awaiting human authorisation."
+          action={
+            <Button asChild variant="ghost" size="sm" className="gap-1 shrink-0">
+              <Link href="/legai/hitl">
+                <ArrowUpRight className="size-3" />
+                <span className="sr-only">Open approvals</span>
+              </Link>
+            </Button>
+          }
+        />
+      </CardHeader>
+      <CardContent>
+        {loading ? (
+          <ListSkeleton rows={4} />
+        ) : pending.length === 0 ? (
+          <div className="flex flex-col items-center gap-2 py-8 text-center">
+            <div className="flex size-10 items-center justify-center rounded-full bg-muted">
+              <CheckCircle2 className="size-5 text-green-600" aria-hidden />
+            </div>
+            <p className="text-sm font-medium">No pending approvals</p>
+            <p className="text-xs text-muted-foreground">
+              AI actions requiring review will appear here.
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-2">
+            {pending.map((a) => (
+              <Link
+                key={a.id}
+                href="/legai/hitl"
+                className="block rounded-md border p-3 transition-colors hover:bg-accent/40"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <p className="min-w-0 truncate text-sm font-medium">{a.title}</p>
+                  <span className="shrink-0 rounded-full border px-1.5 py-0.5 text-[10px] text-muted-foreground">
+                    L{a.authLevel}
+                  </span>
+                </div>
+                <p className="mt-1 truncate text-xs text-muted-foreground">
+                  {a.agentName} · {a.actionType.replace(/_/g, " ")}
+                  {a.matter ? ` · ${a.matter.matterNumber}` : ""}
+                </p>
+              </Link>
+            ))}
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+function SystemStatusCard({
+  health,
+  loading,
+  hasQueueData,
+}: {
+  health: QueueHealth | null;
+  loading: boolean;
+  hasQueueData: boolean;
+}) {
+  return (
+    <Card>
+      <CardHeader className="pb-2">
+        <CardTitle className="flex items-center gap-2 text-base">
+          <Server className="size-4 text-primary" /> System status
+        </CardTitle>
+        <CardDescription>Live queue health from the backend.</CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-3">
+        {loading ? (
+          <ListSkeleton rows={3} />
+        ) : !health ? (
+          <p className="text-sm text-muted-foreground">
+            Queue health unavailable. Check backend connectivity.
+          </p>
+        ) : (
+          <>
+            <div className="flex items-center gap-2 text-sm">
+              <span
+                className={cn(
+                  "size-2 rounded-full",
+                  health.status === "healthy" ? "bg-green-500" : "bg-amber-500",
+                )}
+                aria-hidden
+              />
+              <span className="font-medium">
+                {health.status === "healthy" ? "Operational" : "Degraded"}
+              </span>
+              {health.timestamp && (
+                <span className="text-xs text-muted-foreground">
+                  · {formatDate(health.timestamp)}
+                </span>
+              )}
+            </div>
+            {hasQueueData ? (
+              <div className="space-y-1.5">
+                {Object.entries(health.queues)
+                  .slice(0, 5)
+                  .map(([name, q]) => (
+                    <div
+                      key={name}
+                      className="flex items-center justify-between gap-2 text-xs"
+                    >
+                      <span className="truncate text-muted-foreground">{name}</span>
+                      <span className="shrink-0 tabular-nums text-foreground">
+                        {q.active ?? 0} active · {q.waiting ?? 0} waiting
+                        {(q.failed ?? 0) > 0 ? (
+                          <span className="text-destructive"> · {q.failed} failed</span>
+                        ) : null}
+                      </span>
+                    </div>
+                  ))}
+              </div>
+            ) : (
+              <p className="text-xs text-muted-foreground">No queue metrics reported.</p>
+            )}
+          </>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+function CreditUsageCard({
+  summary,
+  status,
+  error,
+  onRetry,
+  upgradeHref,
+  onNavigateToUpgrade,
+}: {
+  summary: UsageSummary | null;
+  status: "loading" | "error" | "success";
+  error: { message?: string } | string | null;
+  onRetry: () => void;
+  upgradeHref?: string;
+  onNavigateToUpgrade?: () => void;
+}) {
+  if (!summary) {
+    return (
+      <Card>
+        <CardHeader className="pb-2">
+          <CardTitle className="flex items-center gap-2 text-base">
+            <BarChart3 className="size-4 text-primary" /> Credit usage
+          </CardTitle>
+          <CardDescription>Allocation, consumption and trend.</CardDescription>
+        </CardHeader>
+        <CardContent className="py-6">
+          <EmptyState
+            icon={BarChart3}
+            title="No credit usage data"
+            description="Credit usage will appear here once your subscription is active."
+            action="View pricing"
+            actionHref={upgradeHref ?? "/pricing"}
+            className="py-6"
+          />
+        </CardContent>
+      </Card>
+    );
+  }
+  return (
+    <Card>
+      <CardHeader className="pb-2">
+        <CardTitle className="flex items-center gap-2 text-base">
+          <BarChart3 className="size-4 text-primary" /> Credit usage
+        </CardTitle>
+        <CardDescription>Allocation, consumption and trend.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <CreditUsageDashboard
+          summary={summary}
+          status={status}
+          onRetry={onRetry}
+          error={error}
+          upgradeHref={upgradeHref}
+          onNavigateToUpgrade={onNavigateToUpgrade}
+        />
+      </CardContent>
+    </Card>
+  );
+}
+
+function RecentDocumentsCard({
+  docs,
+  loading,
+}: {
+  docs: DocumentSummary[];
+  loading: boolean;
+}) {
+  return (
+    <Card>
+      <CardHeader className="pb-2">
+        <CardTitle className="flex items-center gap-2 text-base">
+          <FileText className="size-4 text-primary" /> Recent documents
+        </CardTitle>
+        <CardDescription>Latest document activity in this workspace.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        {loading ? (
+          <ListSkeleton rows={4} />
+        ) : docs.length === 0 ? (
+          <EmptyState
+            icon={FileText}
+            title="No documents"
+            description="Upload or generate a document to see it here."
+            className="py-6"
+          />
+        ) : (
+          <div className="space-y-2">
+            {docs.slice(0, 5).map((d) => (
+              <Link
+                key={d.id}
+                href="/legai/documents"
+                className="flex items-center gap-3 rounded-md px-1 py-1.5 hover:bg-accent/40"
+              >
+                <FileText className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium">{d.title}</p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    {DOC_TYPE_LABEL[d.docType] ?? d.docType} · v{d.version}
+                  </p>
+                </div>
+                <StatusBadge value={d.status} />
+              </Link>
+            ))}
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+function QuickActionsCard() {
+  return (
+    <Card>
+      <CardHeader className="pb-2">
+        <CardTitle className="flex items-center gap-2 text-base">
+          <Sparkles className="size-4 text-primary" /> Quick actions
+        </CardTitle>
+        <CardDescription>Common legal workflows.</CardDescription>
+      </CardHeader>
+      <CardContent className="grid gap-2">
+        {QUICK_ACTIONS.map((a) => {
+          const Icon = a.icon;
+          return (
+            <Link
+              key={a.href}
+              href={a.href}
+              className="flex items-center gap-3 rounded-md border p-3 transition-colors hover:bg-accent/40"
+            >
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-muted">
+                <Icon className="size-4 text-muted-foreground" aria-hidden />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-medium">{a.label}</p>
+                <p className="text-xs text-muted-foreground">{a.desc}</p>
+              </div>
+              <ArrowRight className="size-4 text-muted-foreground" aria-hidden />
+            </Link>
+          );
+        })}
+      </CardContent>
+    </Card>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Shared small components
+// ─────────────────────────────────────────────────────────────
+
+function CardHeaderRow({
+  title,
+  titleIcon: Icon,
+  titleClassName,
+  description,
+  action,
+}: {
+  title: string;
+  titleIcon: LucideIcon;
+  titleClassName?: string;
+  description: string;
+  action?: React.ReactNode;
+}) {
+  return (
+    <div className="flex items-start justify-between gap-2">
+      <div className="min-w-0">
+        <CardTitle className={cn("flex items-center gap-2", titleClassName)}>
+          <Icon className="size-4 text-primary" />
+          {title}
+        </CardTitle>
+        <CardDescription>{description}</CardDescription>
+      </div>
+      {action}
+    </div>
+  );
+}
+
+function DashboardMetricCard({
   label,
   value,
   icon: Icon,
@@ -1250,158 +1513,12 @@ function MetricCard({
             {loading ? (
               <Skeleton className="mt-1 h-6 w-16" />
             ) : (
-              <p className="text-2xl font-semibold tracking-tight tabular-nums">
-                {value}
-              </p>
+              <p className="text-2xl font-semibold tracking-tight tabular-nums">{value}</p>
             )}
-            {sub && (
-              <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
-                {sub}
-              </p>
-            )}
+            {sub && <p className="mt-0.5 truncate text-[11px] text-muted-foreground">{sub}</p>}
           </div>
         </CardContent>
       </Card>
     </Link>
-  );
-}
-
-/** Horizontal bar list built from a real aggregate record. */
-function Distribution({
-  title,
-  rows,
-  total,
-}: {
-  title: string;
-  rows: { key: string; value: number }[];
-  total: number;
-}) {
-  return (
-    <div>
-      <div className="flex items-baseline justify-between">
-        <p className="text-xs font-medium text-muted-foreground">{title}</p>
-        <span className="text-[11px] tabular-nums text-muted-foreground">{total}</span>
-      </div>
-      {rows.length === 0 ? (
-        <p className="mt-1.5 text-[11px] text-muted-foreground">No data yet.</p>
-      ) : (
-        <ul className="mt-2 space-y-1.5">
-          {rows.map((row) => {
-            const pct = total > 0 ? Math.round((row.value / total) * 100) : 0;
-            return (
-              <li key={row.key} className="space-y-1">
-                <div className="flex items-center justify-between text-[11px]">
-                  <span className="text-foreground">{humaniseKey(row.key)}</span>
-                  <span className="tabular-nums text-muted-foreground">
-                    {row.value} · {pct}%
-                  </span>
-                </div>
-                <span className="block h-1.5 overflow-hidden rounded-full bg-muted">
-                  <span
-                    className="block h-full rounded-full bg-primary/70"
-                    style={{ width: `${Math.max(pct, 2)}%` }}
-                    aria-hidden
-                  />
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </div>
-  );
-}
-
-/** Quick-start bridge into the real Document Analysis module. */
-function DocumentAnalysisCard({
-  total,
-  latest,
-}: {
-  total: number;
-  latest: DocumentSummary | null;
-}) {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-base">
-          <ClipboardList className="size-4 text-primary" /> Document Analysis
-        </CardTitle>
-        <CardDescription>
-          Extract clauses, risks and a quality score. Every finding quotes its source.
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-3">
-        <p className="text-xs text-muted-foreground">
-          {total > 0
-            ? `${total} document${total === 1 ? "" : "s"} ready to analyse in your library.`
-            : "Upload a document to run clause and risk extraction."}
-        </p>
-        {latest && (
-          <Link
-            href={`/legai/analysis?documentId=${latest.id}`}
-            className="flex items-center gap-3 rounded-md border bg-card/40 p-3 text-sm transition-colors hover:bg-accent/40"
-          >
-            <FileText className="size-4 text-muted-foreground" aria-hidden />
-            <span className="min-w-0 flex-1 truncate">{latest.title}</span>
-            <span className="flex shrink-0 items-center gap-1 text-xs font-medium text-primary">
-              Analyse <ArrowRight className="size-3.5" aria-hidden />
-            </span>
-          </Link>
-        )}
-        <Button asChild variant="outline" size="sm" className="w-full gap-2">
-          <Link href="/legai/analysis">
-            <Sparkles className="size-4" /> Open Document Analysis
-          </Link>
-        </Button>
-        <p className="text-[11px] leading-relaxed text-muted-foreground">
-          Rule-based extraction at HITL level 1 — a lawyer reviews the result before
-          it is relied on.
-        </p>
-      </CardContent>
-    </Card>
-  );
-}
-
-/** Bridge card from the workspace into the Drafting Studio. */
-function DraftingLauncher() {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-base">
-          <FileSignature className="size-4 text-primary" /> Drafting Studio
-        </CardTitle>
-        <CardDescription>
-          Start from a Malaysian template. Citations and a quality score come with it.
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-3">
-        <div className="flex flex-wrap gap-1.5">
-          {DRAFT_TEMPLATES.slice(0, 6).map((t) => (
-            <Link
-              key={t.id}
-              href={`/legai/draft?template=${t.id}`}
-              title={t.description}
-              className="rounded-full border px-2.5 py-1 text-[11px] text-muted-foreground transition-colors hover:border-primary/30 hover:text-foreground"
-            >
-              {t.label}
-            </Link>
-          ))}
-        </div>
-        <Link
-          href="/legai/draft"
-          className="flex items-center justify-between rounded-md border bg-card/40 p-3 text-sm transition-colors hover:bg-accent/40"
-        >
-          <span className="flex items-center gap-2">
-            <Sparkles className="size-4 text-primary" aria-hidden />
-            Open the full studio
-          </span>
-          <ArrowRight className="size-3.5 text-muted-foreground" aria-hidden />
-        </Link>
-        <p className="text-[11px] leading-relaxed text-muted-foreground">
-          Drafts are generated at HITL level 2 — a lawyer must review before the work product is
-          used.
-        </p>
-      </CardContent>
-    </Card>
   );
 }
