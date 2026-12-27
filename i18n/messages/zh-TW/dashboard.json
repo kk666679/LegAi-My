@@ -55,5 +55,136 @@
   "askLawMate": "Ask LawMate",
   "upload": "Upload",
   "newMatter": "New matter",
-  "confidence": "{{n}}% confidence"
+  "confidence": "{{n}}% confidence",
+  "overview": "Legal operations overview",
+  "actions": {
+    "refresh": "Refresh",
+    "upload": "Upload",
+    "newMatter": "New matter",
+    "askLawMate": "Ask LawMate",
+    "retry": "Retry"
+  },
+  "aria": {
+    "refresh": "Refresh workspace data"
+  },
+  "alert": {
+    "loadErrorTitle": "Some workspace data could not be loaded",
+    "loadErrorBody": "Failed: {{failed}}. Figures below may be incomplete."
+  },
+  "disclaimer": "LawMate AI provides assistance, not legal advice. Verify authorities and review outputs before relying on them.",
+  "kpi": {
+    "queuesHealthy": "Queues healthy",
+    "queueAttention": "Queue attention needed",
+    "basedOnActivity": "Based on recent activity"
+  },
+  "askBar": {
+    "placeholder": "Search matters, documents, or ask Malaysian legal questions…",
+    "ariaLabel": "Ask LawMate",
+    "button": "Ask"
+  },
+  "modules": {
+    "legalResearch": "Legal Research",
+    "documents": "Documents",
+    "documentAnalysis": "Document Analysis",
+    "contracts": "Contracts",
+    "automations": "Automations",
+    "riskEngine": "Risk Engine",
+    "debateSimulation": "Debate Simulation",
+    "changeMonitor": "Change Monitor",
+    "analytics": "Analytics",
+    "auditTrail": "Audit Trail",
+    "activityHistory": "Activity History",
+    "savedItems": "Saved Items"
+  },
+  "quickActions": {
+    "legalResearch": "Run legal research",
+    "legalResearchDesc": "Malaysian statutes & cases",
+    "draftDocument": "Draft a document",
+    "draftDocumentDesc": "AI drafting studio",
+    "reviewContract": "Review a contract",
+    "reviewContractDesc": "Clause & risk analysis",
+    "regulatoryUpdates": "Check regulatory updates",
+    "regulatoryUpdatesDesc": "Monitoring & impact"
+  },
+  "analytics": {
+    "title": "Workspace analytics",
+    "description": "Aggregate metrics for matters, documents and analytics across your workspace.",
+    "loadErrorTitle": "Could not load analytics",
+    "actions": {
+      "retry": "Try again"
+    },
+    "empty": {
+      "title": "No workspace data yet",
+      "description": "Create a matter or upload a document to see analytics here.",
+      "action": "Create matter"
+    },
+    "metric": {
+      "totalMatters": "Total matters",
+      "activeMatters": "Active matters",
+      "documents": "Documents",
+      "deadlinesThisWeek": "Deadlines this week"
+    },
+    "card": {
+      "matterStatusDistribution": "Matter status distribution",
+      "statusBreakdown": "Status breakdown",
+      "recentActivity": "Recent activity"
+    },
+    "status": {
+      "open": "Open",
+      "on-hold": "On hold",
+      "pending": "Pending",
+      "closed": "Closed"
+    },
+    "domains": {
+      "agentsanalytics": "Agents analytics",
+      "agentsanalyticsDesc": "Agent runs, success rates and HITL escalations.",
+      "researchanalytics": "Research analytics",
+      "researchanalyticsDesc": "Legal research volumes, citations and authority coverage.",
+      "contractsanalytics": "Contracts analytics",
+      "contractsanalyticsDesc": "Contract lifecycle, renewals and review status.",
+      "hitlanalytics": "HITL analytics",
+      "hitlanalyticsDesc": "Pending approvals, escalations and review turnaround."
+    },
+    "matterSingular": "matter",
+    "matterPlural": "matters",
+    "documentSingular": "document",
+    "documentPlural": "documents",
+    "trackedInWorkspace": "are tracked in this workspace."
+  },
+  "monitor": {
+    "title": "Monitoring & alerts",
+    "description": "Track high-severity alerts across your matters.",
+    "descriptionFull": "Track high-severity alerts across your matters and act on items needing review.",
+    "loadErrorTitle": "Could not load monitoring data",
+    "actions": {
+      "retry": "Try again"
+    },
+    "unknownError": "An unknown error occurred.",
+    "selectMatter": "Select a matter",
+    "selectMatterDesc": "Choose a matter to view its alerts, severity and status.",
+    "selectPlaceholder": "Select a matter",
+    "noMatters": {
+      "title": "No matters yet",
+      "description": "Create a matter to begin monitoring alerts.",
+      "action": "Create matter"
+    },
+    "alerts": {
+      "title": "Alerts",
+      "empty": {
+        "title": "No alerts",
+        "description": "No alerts have been recorded for this matter.",
+        "action": "Open matter"
+      },
+      "openSingular": "open alert",
+      "openPlural": "open alerts",
+      "matterLabel": "Matter:",
+      "openMatter": "Open matter"
+    },
+    "relatedViews": {
+      "title": "Related views",
+      "allMatters": "All matters",
+      "riskCompliance": "Risk & compliance",
+      "approvalsInbox": "Approvals inbox"
+    }
+  }
 }

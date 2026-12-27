@@ -34,6 +34,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { DashboardShell } from "@/components/dashboard";
+import { useTranslation } from "@/i18n/hooks/use-translation";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -180,12 +181,34 @@ const MODULES: { label: string; href: string; icon: LucideIcon }[] = [
   { label: "Saved Items", href: "/legai/saved", icon: FileText },
 ];
 
+const MODULE_I18N: Record<string, string> = {
+  "Legal Research": "modules.legalResearch",
+  Documents: "modules.documents",
+  "Document Analysis": "modules.documentAnalysis",
+  Contracts: "modules.contracts",
+  Automations: "modules.automations",
+  "Risk Engine": "modules.riskEngine",
+  "Debate Simulation": "modules.debateSimulation",
+  "Change Monitor": "modules.changeMonitor",
+  Analytics: "modules.analytics",
+  "Audit Trail": "modules.auditTrail",
+  "Activity History": "modules.activityHistory",
+  "Saved Items": "modules.savedItems",
+};
+
 const QUICK_ACTIONS = [
   { href: "/legai/research", icon: BookOpen, label: "Run legal research", desc: "Malaysian statutes & cases" },
   { href: "/legai/documents/studio", icon: FileSignature, label: "Draft a document", desc: "AI drafting studio" },
   { href: "/legai/contracts", icon: FileCheck, label: "Review a contract", desc: "Clause & risk analysis" },
   { href: "/legai/monitor", icon: Bell, label: "Check regulatory updates", desc: "Monitoring & impact" },
 ] as const;
+
+const QUICK_ACTION_I18N: Record<string, { label: string; desc: string }> = {
+  "Run legal research": { label: "quickActions.legalResearch", desc: "quickActions.legalResearchDesc" },
+  "Draft a document": { label: "quickActions.draftDocument", desc: "quickActions.draftDocumentDesc" },
+  "Review a contract": { label: "quickActions.reviewContract", desc: "quickActions.reviewContractDesc" },
+  "Check regulatory updates": { label: "quickActions.regulatoryUpdates", desc: "quickActions.regulatoryUpdatesDesc" },
+};
 
 const KNOWN_AGENTS = [
   "Research Agent",
@@ -379,6 +402,7 @@ function useDashboardData() {
 
 export default function DashboardHomePage() {
   const router = useRouter();
+  const { t } = useTranslation("dashboard");
   const { user } = useAuth();
   const [askOpen, setAskOpen] = useState(false);
   const [uploadOpen, setUploadOpen] = useState(false);
@@ -520,7 +544,7 @@ export default function DashboardHomePage() {
                     </span>
                   </>
                 ) : null}
-                {" · "}Legal operations overview
+                {" · "}<span>{t("overview")}</span>
               </>
             }
             actions={
@@ -531,23 +555,23 @@ export default function DashboardHomePage() {
                   size="sm"
                   className="gap-2"
                   disabled={isRefreshing}
-                  aria-label="Refresh workspace data"
+                  aria-label={t("aria.refresh")}
                 >
                   {isRefreshing ? (
                     <Loader2 className="size-4 animate-spin" />
                   ) : (
                     <RefreshCw className="size-4" />
                   )}
-                  Refresh
+                  {t("actions.refresh")}
                 </Button>
                 <Button onClick={() => setUploadOpen(true)} variant="outline" size="sm" className="gap-2">
-                  <Upload className="size-4" /> Upload
+                  <Upload className="size-4" /> {t("actions.upload")}
                 </Button>
                 <Button onClick={() => setMatterOpen(true)} variant="outline" size="sm" className="gap-2">
-                  <Plus className="size-4" /> New matter
+                  <Plus className="size-4" /> {t("actions.newMatter")}
                 </Button>
                 <Button onClick={() => setAskOpen(true)} size="sm" className="gap-2">
-                  <Bot className="size-4" /> Ask LawMate
+                  <Bot className="size-4" /> {t("actions.askLawMate")}
                 </Button>
               </>
             }
@@ -556,21 +580,31 @@ export default function DashboardHomePage() {
           <LegalDisclaimer compact />
 
           {failed.length > 0 && (
-            <Alert variant="destructive" className="border-destructive/30">
-              <AlertTriangle className="size-4" />
-              <div className="min-w-0 flex-1">
-                <AlertTitle>Some workspace data could not be loaded</AlertTitle>
-                <AlertDescription className="flex flex-wrap items-center gap-3">
-                  <span>Failed: {failed.join(", ")}. Figures below may be incomplete.</span>
-                  <Button size="sm" variant="outline" onClick={refreshAll}>
-                    Retry
-                  </Button>
-                </AlertDescription>
-              </div>
-            </Alert>
+              <Alert variant="destructive" className="border-destructive/30">
+                <AlertTriangle className="size-4" />
+                <div className="min-w-0 flex-1">
+                  <AlertTitle>{t("alert.loadErrorTitle")}</AlertTitle>
+                  <AlertDescription className="flex flex-wrap items-center gap-3">
+                    <span>
+                      {t("alert.loadErrorBody", {
+                        failed: failed.join(", "),
+                      })}
+                    </span>
+                    <Button size="sm" variant="outline" onClick={refreshAll}>
+                      {t("actions.retry")}
+                    </Button>
+                  </AlertDescription>
+                </div>
+              </Alert>
           )}
 
-          <AskBar ask={ask} setAsk={setAsk} askRef={askRef} onSubmit={submitAsk} />
+          <AskBar
+            ask={ask}
+            setAsk={setAsk}
+            askRef={askRef}
+            onSubmit={submitAsk}
+            t={t}
+          />
 
           <KpiGrid
             activeMatters={activeMatters}
@@ -595,9 +629,9 @@ export default function DashboardHomePage() {
             agentSub={
               hasQueueData
                 ? health?.status === "healthy"
-                  ? "Queues healthy"
-                  : "Queue attention needed"
-                : "Based on recent activity"
+                  ? t("kpi.queuesHealthy")
+                  : t("kpi.queueAttention")
+                : t("kpi.basedOnActivity")
             }
             agentsLoading={queueHealth.isLoading || logs.isLoading}
             mattersLoading={mattersStats.isLoading}
@@ -638,12 +672,11 @@ export default function DashboardHomePage() {
               upgradeHref="/pricing"
             />
             <RecentDocumentsCard docs={recentDocs} loading={docsList.isLoading} />
-            <QuickActionsCard />
+            <QuickActionsCard t={t} />
           </div>
 
           <p className="pb-2 text-center text-[11px] text-muted-foreground">
-            LawMate AI provides assistance, not legal advice. Verify authorities and review outputs
-            before relying on them.
+            {t("disclaimer")}
           </p>
         </div>
       )}
@@ -664,11 +697,13 @@ function AskBar({
   setAsk,
   askRef,
   onSubmit,
+  t,
 }: {
   ask: string;
   setAsk: (v: string) => void;
   askRef: React.RefObject<HTMLInputElement | null>;
   onSubmit: (v: string) => void;
+  t: (k: string, vars?: Record<string, unknown>, d?: string) => string;
 }) {
   return (
     <Card className="border-primary/10 bg-gradient-to-r from-primary/[0.03] to-transparent">
@@ -689,13 +724,13 @@ function AskBar({
               ref={askRef}
               value={ask}
               onChange={(e) => setAsk(e.target.value)}
-              placeholder="Search matters, documents, or ask Malaysian legal questions…"
-              aria-label="Ask LawMate"
+              placeholder={t("askBar.placeholder")}
+              aria-label={t("askBar.ariaLabel")}
               className="h-11 w-full rounded-lg border bg-background pl-9 pr-3 text-sm focus:outline-none focus:ring-1 focus:ring-primary"
             />
           </div>
           <Button type="submit" className="h-11 gap-2" disabled={!ask.trim()}>
-            <Send className="size-4" /> Ask
+            <Send className="size-4" /> {t("askBar.button")}
           </Button>
         </form>
         <div className="mt-3 flex flex-wrap gap-1.5">
@@ -708,7 +743,7 @@ function AskBar({
                 className="inline-flex items-center gap-1.5 rounded-full border bg-background/70 px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:border-primary/30 hover:text-foreground"
               >
                 <Icon className="size-3" aria-hidden />
-                {m.label}
+                {t(MODULE_I18N[m.label], undefined, m.label)}
               </Link>
             );
           })}
@@ -1421,7 +1456,11 @@ function RecentDocumentsCard({
   );
 }
 
-function QuickActionsCard() {
+function QuickActionsCard({
+  t,
+}: {
+  t: (k: string, vars?: Record<string, unknown>, d?: string) => string;
+}) {
   return (
     <Card>
       <CardHeader className="pb-2">
@@ -1443,8 +1482,8 @@ function QuickActionsCard() {
                 <Icon className="size-4 text-muted-foreground" aria-hidden />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-medium">{a.label}</p>
-                <p className="text-xs text-muted-foreground">{a.desc}</p>
+                <p className="text-sm font-medium">{t(QUICK_ACTION_I18N[a.label].label, undefined, a.label)}</p>
+                <p className="text-xs text-muted-foreground">{t(QUICK_ACTION_I18N[a.label].desc, undefined, a.desc)}</p>
               </div>
               <ArrowRight className="size-4 text-muted-foreground" aria-hidden />
             </Link>

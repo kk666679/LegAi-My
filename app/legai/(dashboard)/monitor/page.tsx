@@ -8,6 +8,7 @@ import {
   EmptyState,
   ListSkeleton,
 } from "@/components/shared";
+import { useTranslation } from "@/i18n/hooks/use-translation";
 import {
   Card,
   CardContent,
@@ -64,6 +65,7 @@ function formatDate(value: string | undefined | null) {
 
 export default function MonitorPage() {
   const { matters, loading, error, reload } = useMattersList({});
+  const { t } = useTranslation("dashboard");
 
   const [matterId, setMatterId] = React.useState<string | null>(null);
 
@@ -81,23 +83,23 @@ export default function MonitorPage() {
     return (
       <div className="p-4 sm:p-6 lg:p-8 max-w-3xl">
         <PageHeader
-          title="Monitoring & alerts"
-          description="Track high-severity alerts across your matters."
+          title={t("monitor.title", undefined, "Monitoring & alerts")}
+          description={t("monitor.description", undefined, "Track high-severity alerts across your matters.")}
         />
         <Card>
           <CardContent className="p-4 space-y-3">
             <CardHeader>
               <CardTitle className="text-sm text-destructive">
-                Could not load monitoring data
+                {t("monitor.loadErrorTitle", undefined, "Could not load monitoring data")}
               </CardTitle>
             </CardHeader>
             <p className="text-sm text-muted-foreground">
               {typeof error === "string"
                 ? error
-                : "An unknown error occurred."}
+                : t("monitor.unknownError", undefined, "An unknown error occurred.")}
             </p>
             <button className="underline text-sm text-primary" onClick={reload}>
-              Try again
+              {t("monitor.actions.retry", undefined, "Try again")}
             </button>
           </CardContent>
         </Card>
@@ -108,24 +110,24 @@ export default function MonitorPage() {
   return (
     <div className="space-y-6 p-4 sm:p-6 lg:p-8 max-w-4xl">
       <PageHeader
-        title="Monitoring & alerts"
-        description="Track high-severity alerts across your matters and act on items needing review."
+        title={t("monitor.title", undefined, "Monitoring & alerts")}
+        description={t("monitor.descriptionFull", undefined, "Track high-severity alerts across your matters and act on items needing review.")}
       />
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-sm">Select a matter</CardTitle>
+          <CardTitle className="text-sm">{t("monitor.selectMatter", undefined, "Select a matter")}</CardTitle>
           <CardDescription>
-            Choose a matter to view its alerts, severity and status.
+            {t("monitor.selectMatterDesc", undefined, "Choose a matter to view its alerts, severity and status.")}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           {!matters?.length ? (
             <EmptyState
               icon={Activity}
-              title="No matters yet"
-              description="Create a matter to begin monitoring alerts."
-              action="Create matter"
+              title={t("monitor.noMatters.title", undefined, "No matters yet")}
+              description={t("monitor.noMatters.description", undefined, "Create a matter to begin monitoring alerts.")}
+              action={t("monitor.noMatters.action", undefined, "Create matter")}
               actionHref="/legai/matters/new"
             />
           ) : (
@@ -134,7 +136,7 @@ export default function MonitorPage() {
               onValueChange={(v) => setMatterId(v ?? null)}
             >
               <SelectTrigger className="w-full sm:w-64">
-                <SelectValue placeholder="Select a matter" />
+                <SelectValue placeholder={t("monitor.selectPlaceholder", undefined, "Select a matter")} />
               </SelectTrigger>
               <SelectContent>
                 {matters.map((m) => (
@@ -152,23 +154,23 @@ export default function MonitorPage() {
         <>
           <Card>
             <CardHeader>
-              <CardTitle className="text-sm">Alerts</CardTitle>
+              <CardTitle className="text-sm">{t("monitor.alerts.title", undefined, "Alerts")}</CardTitle>
             </CardHeader>
             <CardContent>
               {alertsQuery.isFetching && !alerts.length && <ListSkeleton rows={4} />}
               {!alertsQuery.isFetching && alerts.length === 0 && (
                 <EmptyState
                   icon={Bell}
-                  title="No alerts"
-                  description="No alerts have been recorded for this matter."
-                  action="Open matter"
+                  title={t("monitor.alerts.empty.title", undefined, "No alerts")}
+                  description={t("monitor.alerts.empty.description", undefined, "No alerts have been recorded for this matter.")}
+                  action={t("monitor.alerts.empty.action", undefined, "Open matter")}
                   actionHref={`/legai/matters/${matterId}`}
                 />
               )}
               <div className="space-y-2">
                 {openAlerts.length > 0 && (
                   <div className="flex items-center gap-2 mb-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                    {openAlerts.length} open alert{(openAlerts.length === 1 ? "" : "s")}
+                    {openAlerts.length} {openAlerts.length === 1 ? t("monitor.alerts.openSingular", undefined, "open alert") : t("monitor.alerts.openPlural", undefined, "open alerts")}
                   </div>
                 )}
                 {alerts.map((a) => (
@@ -190,7 +192,7 @@ export default function MonitorPage() {
                           </p>
                         ) : null}
                         <div className="mt-2 flex items-center gap-3 text-xs text-muted-foreground">
-                          <span>Matter: {a.matter_id}</span>
+                          <span>{t("monitor.alerts.matterLabel", undefined, "Matter:")} {a.matter_id}</span>
                           <span>{formatDate(a.created_at)}</span>
                         </div>
                       </div>
@@ -198,7 +200,7 @@ export default function MonitorPage() {
                         href={`/legai/matters/${a.matter_id}`}
                         className="text-sm text-primary hover:underline"
                       >
-                        Open matter
+                        {t("monitor.alerts.openMatter", undefined, "Open matter")}
                       </Link>
                     </div>
                   </Card>
@@ -210,26 +212,26 @@ export default function MonitorPage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <Card>
               <CardHeader>
-                <CardTitle className="text-sm">Related views</CardTitle>
+                <CardTitle className="text-sm">{t("monitor.relatedViews.title", undefined, "Related views")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
                 <Link
                   href="/legai/matters"
                   className="flex items-center gap-2 text-sm hover:underline"
                 >
-                  <Activity className="size-4" /> All matters
+                  <Activity className="size-4" /> {t("monitor.relatedViews.allMatters", undefined, "All matters")}
                 </Link>
                 <Link
                   href="/legai/risk"
                   className="flex items-center gap-2 text-sm hover:underline"
                 >
-                  <Clock className="size-4" /> Risk & compliance
+                  <Clock className="size-4" /> {t("monitor.relatedViews.riskCompliance", undefined, "Risk & compliance")}
                 </Link>
                 <Link
                   href="/legai/hitl/inbox"
                   className="flex items-center gap-2 text-sm hover:underline"
                 >
-                  <Clock className="size-4" /> Approvals inbox
+                  <Clock className="size-4" /> {t("monitor.relatedViews.approvalsInbox", undefined, "Approvals inbox")}
                 </Link>
               </CardContent>
             </Card>

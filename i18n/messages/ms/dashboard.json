@@ -55,5 +55,136 @@
   "askLawMate": "Tanya LawMate",
   "upload": "Muat naik",
   "newMatter": "Perkara baru",
-  "confidence": "{{n}}% keyakinan"
+  "confidence": "{{n}}% keyakinan",
+  "overview": "Gambaran operasi undang-undang",
+  "actions": {
+    "refresh": "Segarkan",
+    "upload": "Muat naik",
+    "newMatter": "Perkara baru",
+    "askLawMate": "Tanya LawMate",
+    "retry": "Cuba lagi"
+  },
+  "aria": {
+    "refresh": "Segarkan data ruang kerja"
+  },
+  "alert": {
+    "loadErrorTitle": "Beberapa data ruang kerja tidak boleh dimuatkan",
+    "loadErrorBody": "Gagal: {{failed}}. Angka di bawah mungkin tidak lengkap."
+  },
+  "disclaimer": "LawMate menyediakan bantuan, bukan nasihat undang-undang. Sahkan pihak berkuasa dan tinjau outputs sebelum bergantung padanya.",
+  "kpi": {
+    "queuesHealthy": "Baris gilir sihat",
+    "queueAttention": "Perlu perhatian baris gilir",
+    "basedOnActivity": "Berdasarkan aktiviti terkini"
+  },
+  "askBar": {
+    "placeholder": "Cari perkara, dokumen, atau tanya soalan undang-undang Malaysia…",
+    "ariaLabel": "Tanya LawMate",
+    "button": "Tanya"
+  },
+  "modules": {
+    "legalResearch": "Penyelidikan Undang-undang",
+    "documents": "Dokumen",
+    "documentAnalysis": "Analisis Dokumen",
+    "contracts": "Kontrak",
+    "automations": "Automasi",
+    "riskEngine": "Enjin Risiko",
+    "debateSimulation": "Simulasi Debat",
+    "changeMonitor": "Pantau Perubahan",
+    "analytics": "Analitik",
+    "auditTrail": "Jejak Audit",
+    "activityHistory": "Sejarah Aktiviti",
+    "savedItems": "Item Tersimpan"
+  },
+  "quickActions": {
+    "legalResearch": "Jalankan penyelidikan undang-undang",
+    "legalResearchDesc": "Undang-undang & kes Malaysia",
+    "draftDocument": "Buat draf dokumen",
+    "draftDocumentDesc": "Studio draf AI",
+    "reviewContract": "Semak kontrak",
+    "reviewContractDesc": "Analisis klausa & risiko",
+    "regulatoryUpdates": "Periksa kemasukan peraturan",
+    "regulatoryUpdatesDesc": "Pantauan & impak"
+  },
+  "analytics": {
+    "title": "Analitik ruang kerja",
+    "description": "Metrik gabungan untuk perkara, dokumen dan analitik merentas ruang kerja anda.",
+    "loadErrorTitle": "Tidak dapat memuatkan analitik",
+    "actions": {
+      "retry": "Cuba lagi"
+    },
+    "empty": {
+      "title": "Tiada data ruang kerja lagi",
+      "description": "Cipta perkara atau muat naik dokumen untuk melihat analitik di sini.",
+      "action": "Cipta perkara"
+    },
+    "metric": {
+      "totalMatters": "Jumlah perkara",
+      "activeMatters": "Perkara aktif",
+      "documents": "Dokumen",
+      "deadlinesThisWeek": "Tarikh akhir minggu ini"
+    },
+    "card": {
+      "matterStatusDistribution": "Persebaran status perkara",
+      "statusBreakdown": "Ringkasan status",
+      "recentActivity": "Aktiviti terkini"
+    },
+    "status": {
+      "open": "Terbuka",
+      "on-hold": "Tangguhkan",
+      "pending": "Tertunda",
+      "closed": "Tutup"
+    },
+    "domains": {
+      "agentsanalytics": "Analitik ejen",
+      "agentsanalyticsDesc": "Larian ejen, kadar kejayaan dan pengescalan HITL.",
+      "researchanalytics": "Analitik penyelidikan",
+      "researchanalyticsDesc": "Isipadu penyelidikan undang-undang, sitasi dan cakupan kewenangan.",
+      "contractsanalytics": "Analitik kontrak",
+      "contractsanalyticsDesc": "Kitar hidup kontrak, pembaharuan dan status semakan.",
+      "hitlanalytics": "Analitik HITL",
+      "hitlanalyticsDesc": "Kelulusan tertunda, pengescalan dan masa putaran ulasan."
+    },
+    "matterSingular": "perkara",
+    "matterPlural": "perkara",
+    "documentSingular": "dokumen",
+    "documentPlural": "dokumen",
+    "trackedInWorkspace": "dilacak dalam ruang kerja ini."
+  },
+  "monitor": {
+    "title": "Pantauan & amaran",
+    "description": "Jelajam amaran tahap tinggi merentas perkara anda.",
+    "descriptionFull": "Jelajam amaran tahap tinggi merentas perkara anda dan bertindak pada item yang perlu tinjauan.",
+    "loadErrorTitle": "Tidak dapat memuatkan data pantauan",
+    "actions": {
+      "retry": "Cuba lagi"
+    },
+    "unknownError": "Seperti ralat yang tidak diketahui.",
+    "selectMatter": "Pilih perkara",
+    "selectMatterDesc": "Pilih perkara untuk melihat amaran, tahap dan statusnya.",
+    "selectPlaceholder": "Pilih perkara",
+    "noMatters": {
+      "title": "Tiada perkara lagi",
+      "description": "Cipta perkara untuk memulakan pemantauan amaran.",
+      "action": "Cipta perkara"
+    },
+    "alerts": {
+      "title": "Amaran",
+      "empty": {
+        "title": "Tiada amaran",
+        "description": "Tiada amaran telah direkodkan untuk perkara ini.",
+        "action": "Buka perkara"
+      },
+      "openSingular": "amaran terbuka",
+      "openPlural": "amaran terbuka",
+      "matterLabel": "Perkara:",
+      "openMatter": "Buka perkara"
+    },
+    "relatedViews": {
+      "title": "Tampilan berkaitan",
+      "allMatters": "Semua perkara",
+      "riskCompliance": "Risiko & patuhan",
+      "approvalsInbox": "Kotak masuk kelulusan"
+    }
+  }
 }

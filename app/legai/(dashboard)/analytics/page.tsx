@@ -11,6 +11,7 @@ import {
   EmptyState,
   DashboardSkeleton,
 } from "@/components/shared";
+import { useTranslation } from "@/i18n/hooks/use-translation";
 import {
   Card,
   CardContent,
@@ -65,13 +66,13 @@ function errorMessage(error: unknown): string {
   return "An unknown error occurred.";
 }
 
-function ErrorBlock({ error, onRetry }: { error: unknown; onRetry: () => void }) {
+function ErrorBlock({ error, onRetry, t }: { error: unknown; onRetry: () => void; t: (k: string, vars?: Record<string, unknown>, d?: string) => string }) {
   return (
     <Card>
       <CardContent className="p-4 space-y-3">
         <CardHeader>
           <CardTitle className="text-sm text-destructive">
-            Could not load analytics
+            {t("analytics.loadErrorTitle", undefined, "Could not load analytics")}
           </CardTitle>
         </CardHeader>
         <p className="text-sm text-muted-foreground">{errorMessage(error)}</p>
@@ -79,7 +80,7 @@ function ErrorBlock({ error, onRetry }: { error: unknown; onRetry: () => void })
           className="underline text-sm text-primary"
           onClick={onRetry}
         >
-          Try again
+          {t("analytics.actions.retry", undefined, "Try again")}
         </button>
       </CardContent>
     </Card>
@@ -96,6 +97,7 @@ export default function AnalyticsPage() {
     error,
     reload,
   } = useMattersList({});
+  const { t } = useTranslation("dashboard");
   const { total: docsTotal, isLoading: docsLoading, error: docsError } =
     useDocumentLibrary(DEFAULT_DOCUMENT_FILTERS);
 
@@ -125,7 +127,7 @@ export default function AnalyticsPage() {
     return <div className="p-4 sm:p-6 lg:p-8"><DashboardSkeleton /></div>;
   }
   if (queryError) {
-    return <ErrorBlock error={queryError} onRetry={reload} />;
+    return <ErrorBlock error={queryError} onRetry={reload} t={t} />;
   }
 
   const isEmpty = !matters?.length && docsTotal === 0;
@@ -133,14 +135,14 @@ export default function AnalyticsPage() {
     return (
       <div className="space-y-6 p-4 sm:p-6 lg:p-8 max-w-3xl">
         <PageHeader
-          title="Workspace analytics"
-          description="Aggregate metrics for matters, documents and analytics across your workspace."
+          title={t("analytics.title", undefined, "Workspace analytics")}
+          description={t("analytics.description", undefined, "Aggregate metrics for matters, documents and analytics across your workspace.")}
         />
         <EmptyState
           icon={Scale}
-          title="No workspace data yet"
-          description="Create a matter or upload a document to see analytics here."
-          action="Create matter"
+          title={t("analytics.empty.title", undefined, "No workspace data yet")}
+          description={t("analytics.empty.description", undefined, "Create a matter or upload a document to see analytics here.")}
+          action={t("analytics.empty.action", undefined, "Create matter")}
           actionHref="/legai/matters/new"
         />
       </div>
@@ -150,24 +152,24 @@ export default function AnalyticsPage() {
   return (
     <div className="space-y-6 p-4 sm:p-6 lg:p-8 max-w-7xl">
       <PageHeader
-        title="Workspace analytics"
-        description="Aggregate metrics for matters, documents and analytics across your workspace."
+        title={t("analytics.title", undefined, "Workspace analytics")}
+        description={t("analytics.description", undefined, "Aggregate metrics for matters, documents and analytics across your workspace.")}
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <MetricCard
-          label="Total matters"
+          label={t("analytics.metric.totalMatters", undefined, "Total matters")}
           value={defaultStats.total}
           icon={Scale}
         />
-        <MetricCard label="Active matters" value={defaultStats.open} icon={Scale} />
+        <MetricCard label={t("analytics.metric.activeMatters", undefined, "Active matters")} value={defaultStats.open} icon={Scale} />
         <MetricCard
-          label="Documents"
+          label={t("analytics.metric.documents", undefined, "Documents")}
           value={docsTotal}
           icon={FileText}
         />
         <MetricCard
-          label="Deadlines this week"
+          label={t("analytics.metric.deadlinesThisWeek", undefined, "Deadlines this week")}
           value={defaultStats.deadlinesThisWeek}
           icon={Clock}
         />
@@ -176,7 +178,7 @@ export default function AnalyticsPage() {
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm">Matter status distribution</CardTitle>
+            <CardTitle className="text-sm">{t("analytics.card.matterStatusDistribution", undefined, "Matter status distribution")}</CardTitle>
           </CardHeader>
           <CardContent>
             <MatterStatusChart data={chartData} />
@@ -184,12 +186,12 @@ export default function AnalyticsPage() {
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm">Status breakdown</CardTitle>
+            <CardTitle className="text-sm">{t("analytics.card.statusBreakdown", undefined, "Status breakdown")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3 text-sm">
             {MATTER_STATUSES.map((s) => (
               <div key={s.key} className="flex items-center justify-between py-2">
-                <span className="text-muted-foreground">{s.label}</span>
+                <span className="text-muted-foreground">{t(`analytics.status.${s.key}`, undefined, s.label)}</span>
                 <Badge variant="outline">{counts[s.field] ?? 0}</Badge>
               </div>
             ))}
@@ -203,17 +205,17 @@ export default function AnalyticsPage() {
             <CardContent className="p-4">
               <div className="flex items-start gap-3">
                 <d.icon className="size-5 text-muted-foreground shrink-0" />
-                <div>
-                  <Link
-                    href={d.href}
-                    className="text-sm font-medium hover:underline"
-                  >
-                    {d.label}
-                  </Link>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {d.description}
-                  </p>
-                </div>
+                  <div>
+                    <Link
+                      href={d.href}
+                      className="text-sm font-medium hover:underline"
+                    >
+                      {t(`analytics.domains.${d.label.toLowerCase().replace(/\s+/g, "")}`, undefined, d.label)}
+                    </Link>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {t(`analytics.domains.${d.label.toLowerCase().replace(/\s+/g, "")}Desc`, undefined, d.description)}
+                    </p>
+                  </div>
               </div>
             </CardContent>
           </Card>
@@ -223,13 +225,12 @@ export default function AnalyticsPage() {
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm">Recent activity</CardTitle>
+            <CardTitle className="text-sm">{t("analytics.card.recentActivity", undefined, "Recent activity")}</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground">
-              {matters.length} matter{(matters.length === 1 ? "" : "s")} and
-              {docsTotal} document{(docsTotal === 1 ? "" : "s")} are tracked
-              in this workspace.
+              {matters.length} {matters.length === 1 ? t("analytics.matterSingular", undefined, "matter") : t("analytics.matterPlural", undefined, "matters")} and
+              {docsTotal} {docsTotal === 1 ? t("analytics.documentSingular", undefined, "document") : t("analytics.documentPlural", undefined, "documents")} {t("analytics.trackedInWorkspace", undefined, "are tracked in this workspace.")}
             </p>
           </CardContent>
         </Card>
