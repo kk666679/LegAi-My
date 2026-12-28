@@ -8,12 +8,16 @@ export interface StudioTemplate {
   label: string;
 }
 
+export type Jurisdiction = "MY" | "FEDERAL" | "STATE";
+
 export function StudioToolbar({
   title,
   status,
   templates = [],
   templateId,
   onTemplateChange,
+  jurisdiction = "MY",
+  onJurisdictionChange,
   onSave,
   onExport,
   onShare,
@@ -27,6 +31,8 @@ export function StudioToolbar({
   templates?: StudioTemplate[];
   templateId?: string;
   onTemplateChange?: (id: string) => void;
+  jurisdiction?: Jurisdiction;
+  onJurisdictionChange?: (j: Jurisdiction) => void;
   onSave?: () => void;
   onExport?: (format: "PDF" | "DOCX" | "TXT" | "MD") => void;
   onShare?: () => void;
@@ -38,6 +44,16 @@ export function StudioToolbar({
   return (
     <div className="flex flex-wrap items-center gap-2">
       <span className="mr-auto text-sm font-medium">{title}{status ? ` · ${status}` : ""}</span>
+      <Select value={jurisdiction} onValueChange={(v) => onJurisdictionChange?.(v as Jurisdiction)}>
+        <SelectTrigger className="w-36" aria-label="Jurisdiction">
+          <SelectValue placeholder="Jurisdiction" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="MY">Malaysia (MY)</SelectItem>
+          <SelectItem value="FEDERAL">Federal</SelectItem>
+          <SelectItem value="STATE">State</SelectItem>
+        </SelectContent>
+      </Select>
       {templates.length > 0 && (
         <Select value={templateId} onValueChange={onTemplateChange}>
           <SelectTrigger className="w-44" aria-label="Document template">

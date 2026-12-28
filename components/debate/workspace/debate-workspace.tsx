@@ -15,7 +15,6 @@ import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
 import {
   Tabs,
-  TabsContent,
   TabsList,
   TabsTrigger,
 } from "@/components/ui/tabs";
@@ -429,11 +428,9 @@ export function DebateWorkspace({ debate, className }: DebateWorkspaceProps) {
                   </Tabs>
                 </div>
               </CardHeader>
-              <CardContent>
-                <TabsContent value={sideFilter} className="mt-0">
-                  <ArgumentList arguments={arguments_} side={sideFilter} />
-                </TabsContent>
-              </CardContent>
+               <CardContent>
+                 <ArgumentList arguments={arguments_} side={sideFilter} />
+               </CardContent>
             </Card>
           ) : null}
 

@@ -13,6 +13,8 @@ export interface StudioLayoutProps {
   templates?: StudioTemplate[];
   templateId?: string;
   onTemplateChange?: (id: string) => void;
+  jurisdiction?: "MY" | "FEDERAL" | "STATE";
+  onJurisdictionChange?: (j: "MY" | "FEDERAL" | "STATE") => void;
   sections: OutlineSection[];
   activeSectionId?: string;
   onSectionSelect?: (id: string) => void;
@@ -26,6 +28,7 @@ export interface StudioLayoutProps {
   onAIAction?: (id: string, label: string) => void;
   classification?: AIClassification;
   onClassificationChange?: (classification: AIClassification) => void;
+  quality?: import("./studio-ai-panel").StudioQualityScore;
   composerSlot?: React.ReactNode;
   onSave?: () => void;
   onExport?: (format: "PDF" | "DOCX" | "TXT" | "MD") => void;
@@ -41,7 +44,8 @@ export function StudioLayout(props: StudioLayoutProps) {
     <DraftingStudio
       toolbar={
         <StudioToolbar title={props.title} status={props.status} templates={props.templates} templateId={props.templateId}
-          onTemplateChange={props.onTemplateChange} onSave={props.onSave} onExport={props.onExport} onShare={props.onShare}
+          onTemplateChange={props.onTemplateChange} jurisdiction={props.jurisdiction} onJurisdictionChange={props.onJurisdictionChange}
+          onSave={props.onSave} onExport={props.onExport} onShare={props.onShare}
           onUndo={props.onUndo} onRedo={props.onRedo} canUndo={props.canUndo} canRedo={props.canRedo} />
       }
       outline={<StudioOutline sections={props.sections} activeId={props.activeSectionId} onSelect={props.onSectionSelect} onAdd={props.onSectionAdd} onReorder={props.onSectionReorder} />}
@@ -55,6 +59,7 @@ export function StudioLayout(props: StudioLayoutProps) {
           composerSlot={props.composerSlot}
           classification={props.classification}
           onClassificationChange={props.onClassificationChange}
+          quality={props.quality}
           documentTitle={props.title}
           documentBody={props.body}
         />

@@ -16,7 +16,11 @@
     "archived": "Diarkibkan",
     "trash": "Tong sampah"
   },
-  "views": { "grid": "Paparan grid", "list": "Paparan senarai", "table": "Paparan jadual" },
+  "views": {
+    "grid": "Paparan grid",
+    "list": "Paparan senarai",
+    "table": "Paparan jadual"
+  },
   "status": {
     "draft": "Draf",
     "uploading": "Memuat naik",
@@ -46,7 +50,8 @@
     "archive": "Arkib",
     "delete": "Padam",
     "star": "Tanda",
-    "unstar": "Nyah tanda"
+    "unstar": "Nyah tanda",
+    "openStudio": "Buka Studio"
   },
   "tabs": {
     "preview": "Pratonton",
@@ -56,7 +61,11 @@
     "comments": "Komen",
     "activity": "Aktiviti",
     "permissions": "Kebenaran",
-    "studio": "Studio"
+    "studio": "Studio",
+    "chooseType": "Pilih jenis",
+    "useTemplate": "Gunakan templat",
+    "upload": "Muat naik",
+    "documentContent": "Kandungan dokumen"
   },
   "upload": {
     "dropzone": "Lepaskan fail di sini atau klik untuk memilih",
@@ -80,7 +89,19 @@
     "dates": "Tarikh penting",
     "compliance": "Pematuhan",
     "evidence": "Bukti",
-    "confidence": "Keyakinan"
+    "confidence": "Keyakinan",
+    "title": "Analisis Kualiti AI",
+    "qualityScore": "Skor Kualiti",
+    "citations": "Sitasi",
+    "evidenceSources": "Sumber Bukti",
+    "unsupportedAssertions": "Pernyataan Tidak Disokong",
+    "runQualityAnalysis": "Jalankan analisis kualiti untuk melihat keputusan",
+    "citationsTab": "Sitasi",
+    "citationStatus": "Status: {{status}} · Keyakinan: {{confidence}}%",
+    "noCitations": "Tiada sitasi dijumpai",
+    "evidenceSourcesTab": "Sumber Bukti",
+    "evidenceRelevance": "{{citation}} · Relevansi: {{relevance}}%",
+    "noEvidenceSources": "Tiada sumber bukti"
   },
   "drafting": {
     "title": "Studio Penggubalan",
@@ -113,5 +134,81 @@
     "sharedWith": "Dikongsi dengan {{name}}",
     "favourited": "Ditambah ke kegemaran",
     "unfavourited": "Dibuang dari kegemaran"
+  },
+  "badge": {
+    "new": "Baharu"
+  },
+  "heading": {
+    "createDocument": "Cipta dokumen"
+  },
+  "toasts": {
+    "nameRequired": "Nama diperlukan",
+    "documentCreated": "Dokumen dicipta",
+    "failedToCreateDocument": "Gagal mencipta dokumen",
+    "chooseAtLeastOneFile": "Pilih sekurang-kurangnya satu fail untuk dimuat naik",
+    "selectMatterBeforeUploading": "Pilih perkara sebelum memuat naik (M2 memerlukan pengambilan mencakup perkara).",
+    "uploaded": "Muat naik {{name}}",
+    "failedToUpload": "Gagal memuat naik {{name}}"
+  },
+  "button": {
+    "saving": "Menyimpan…",
+    "uploadFiles": "Muat naik fail",
+    "createDocument": "Cipta dokumen",
+    "cancel": "Batal"
+  },
+  "templates": {
+    "employment": "Perjanjian Kerja",
+    "nda": "NDA Bersama",
+    "services": "Perkhidmatan Perjanjian",
+    "warning": "Surat Amaran",
+    "subtitle": "Mula daripada fondasi dokumen guaman yang diuji."
+  },
+  "outline": {
+    "parties": "Pihak",
+    "recitals": "Pendahuluan",
+    "terms": "Terma",
+    "term": "Tempoh",
+    "payment": "Bayaran",
+    "termination": "Penamatan",
+    "signatures": "Tandatangan"
+  },
+  "studio": {
+    "untitledDocument": "Dokumen tak bertajuk",
+    "title": "Studio Penggubalan",
+    "description": "Studio penggubalan menyediakan persekitaran pemapanan berkuasa AI untuk dokumen ini.",
+    "openStudio": "Buka Studio"
+  },
+  "errors": {
+    "notFoundTitle": "Dokumen tidak dijumpai",
+    "notFoundDescription": "Dokumen yang anda cari tidak wujud atau anda tidak mempunyai akses.",
+    "backToDocuments": "Kembali ke dokumen",
+    "selectMatterBeforeUploading": "Pilih perkara sebelum memuat naik (M2 memerlukan pengambilan mencakup perkara).",
+    "uploadFailed": "Muat naik gagal ({{status}})"
+  },
+  "labels": {
+    "status": "Status",
+    "type": "Jenis",
+    "version": "Versi",
+    "updated": "Dikemas kini",
+    "tags": "Tag",
+    "parties": "Pihak"
+  },
+  "placeholders": {
+    "noContent": "Tiada kandungan"
+  },
+  "documents": {
+    "title": "Dokumen",
+    "subtitle": "Cipta, muat naik, analisa, dan urus dokumen guaman anda.",
+    "newDocument": "Dokumen baharu"
+  },
+  "buttons": {
+    "upload": "Muat naik",
+    "newDocument": "Dokumen baharu"
+  },
+  "versions": {
+    "title": "Versi",
+    "description": "Menunjukkan sejarah versi. Versi semasa: {{version}}.",
+    "currentVersion": "Versi semasa: {{version}}",
+    "updated": "Dikemas kini"
   }
 }

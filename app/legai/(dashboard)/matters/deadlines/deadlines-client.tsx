@@ -4,6 +4,7 @@ import * as React from "react";
 import { Plus } from "lucide-react";
 import { toast } from "sonner";
 import { apiClient, type RouterOutputs } from "@/clients";
+import { useTranslation } from "@/i18n/hooks/use-translation";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -22,6 +23,7 @@ export function AllDeadlinesPage() {
   const [title, setTitle] = React.useState("");
   const [description, setDescription] = React.useState("");
   const [dueDate, setDueDate] = React.useState("");
+  const { t } = useTranslation("matters");
   const mattersQuery = apiClient.matters.list.useInfiniteQuery(
     { limit: 100 },
     { getNextPageParam: (lastPage: MatterListPage) => lastPage.nextCursor },
@@ -43,7 +45,7 @@ export function AllDeadlinesPage() {
     return [{
       id: matter.id,
       matterId: matter.id,
-      title: `Deadline · ${matter.matterNumber} · ${matter.title}`,
+      title: `${t("deadlines.titlePrefix", { number: matter.matterNumber, title: matter.title })}`,
       kind: "deadline",
       dueAt: new Date(matter.deadlineAt).toISOString(),
       completed: false,
@@ -73,8 +75,8 @@ export function AllDeadlinesPage() {
         event_date: eventDate,
       });
     } catch (error) {
-      toast.error("Could not add deadline", {
-        description: error instanceof Error ? error.message : "Please try again.",
+      toast.error(t("toasts.couldNotAddDeadline"), {
+        description: error instanceof Error ? error.message : t("toasts.pleaseTryAgain"),
       });
       return;
     }
@@ -82,8 +84,8 @@ export function AllDeadlinesPage() {
     try {
       await updateMatter.mutateAsync({ id: matterId, deadline_at: eventDate });
     } catch (error) {
-      toast.error("Deadline event created, but the matter deadline date could not be updated", {
-        description: error instanceof Error ? error.message : "Refresh the matter and try again.",
+      toast.error(t("toasts.deadlineEventCreatedButDateFailed"), {
+        description: error instanceof Error ? error.message : t("toasts.refreshAndTryAgain"),
       });
       setDialogOpen(false);
       resetForm();
@@ -91,8 +93,8 @@ export function AllDeadlinesPage() {
         utils.matters.list.invalidate(),
         utils.matters.getTimeline.invalidate({ matterId }),
       ]).catch((refreshError: unknown) => {
-        toast.error("Matter deadline data could not refresh", {
-          description: refreshError instanceof Error ? refreshError.message : "Refresh the page to see the latest data.",
+        toast.error(t("toasts.deadlineDataCouldNotRefresh"), {
+          description: refreshError instanceof Error ? refreshError.message : t("toasts.refreshToSeeLatestData"),
         });
       });
       return;
@@ -100,15 +102,15 @@ export function AllDeadlinesPage() {
 
     setDialogOpen(false);
     resetForm();
-    toast.success("Deadline added");
+    toast.success(t("toasts.deadlineAdded"));
     try {
       await Promise.all([
         utils.matters.list.invalidate(),
         utils.matters.getTimeline.invalidate({ matterId }),
       ]);
     } catch (error) {
-      toast.error("Deadline added, but matter deadline data could not refresh", {
-        description: error instanceof Error ? error.message : "Refresh the page to see it.",
+      toast.error(t("toasts.deadlineAddedButDataCouldNotRefresh"), {
+        description: error instanceof Error ? error.message : t("toasts.refreshToSeeIt"),
       });
     }
   };
@@ -118,28 +120,28 @@ export function AllDeadlinesPage() {
       <header className="border-b border-border/60 px-4 py-3">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <h1 className="text-lg font-semibold">Deadlines</h1>
+            <h1 className="text-lg font-semibold">{t("deadlines.title")}</h1>
             <p className="text-xs text-muted-foreground">
-              Current matter deadline dates. Event history and completion status are not available in this view.
+              {t("deadlines.description")}
             </p>
           </div>
           <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
             <Button size="sm" className="gap-1.5" onClick={() => setDialogOpen(true)}>
-              <Plus className="size-3.5" /> Add deadline
+              <Plus className="size-3.5" /> {t("deadlines.addDeadline")}
             </Button>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Add a matter deadline</DialogTitle>
+                <DialogTitle>{t("deadlines.dialogTitle")}</DialogTitle>
                 <DialogDescription>
-                  Add a deadline event and set the matter&apos;s current deadline date.
+                  {t("deadlines.dialogDescription")}
                 </DialogDescription>
               </DialogHeader>
               <form onSubmit={submitDeadline} className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="deadline-matter">Matter</Label>
+                  <Label htmlFor="deadline-matter">{t("label.matter")}</Label>
                   <Select value={matterId} onValueChange={setMatterId}>
                     <SelectTrigger id="deadline-matter">
-                      <SelectValue placeholder={mattersQuery.isLoading ? "Loading matters…" : "Select a matter"} />
+                      <SelectValue placeholder={mattersQuery.isLoading ? t("deadlines.loadingMatters") : t("deadlines.selectMatter")} />
                     </SelectTrigger>
                     <SelectContent>
                       {matters.map((matter: MatterRecord) => (
@@ -151,17 +153,17 @@ export function AllDeadlinesPage() {
                   </Select>
                   {mattersQuery.isError ? (
                     <p role="alert" className="text-sm text-destructive">
-                      Could not load matters: {mattersQuery.error.message}
+                      {t("deadlines.couldNotLoadMatters")}: {mattersQuery.error.message}
                     </p>
                   ) : null}
                   {selectedMatter?.deadlineAt ? (
                     <p className="text-xs text-muted-foreground">
-                      Current deadline: {new Date(selectedMatter.deadlineAt).toLocaleDateString()}
+                      {t("deadlines.currentDeadline")}: {new Date(selectedMatter.deadlineAt).toLocaleDateString()}
                     </p>
                   ) : null}
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="deadline-title">Deadline title</Label>
+                  <Label htmlFor="deadline-title">{t("label.deadlineTitle")}</Label>
                   <Input
                     id="deadline-title"
                     value={title}
@@ -171,7 +173,7 @@ export function AllDeadlinesPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="deadline-date">Due date</Label>
+                  <Label htmlFor="deadline-date">{t("label.dueDate")}</Label>
                   <Input
                     id="deadline-date"
                     type="date"
@@ -181,7 +183,7 @@ export function AllDeadlinesPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="deadline-description">Notes (optional)</Label>
+                  <Label htmlFor="deadline-description">{t("label.notesOptional")}</Label>
                   <Textarea
                     id="deadline-description"
                     value={description}
@@ -191,10 +193,10 @@ export function AllDeadlinesPage() {
                 </div>
                 <DialogFooter>
                   <Button type="button" variant="outline" onClick={() => setDialogOpen(false)} disabled={isSaving}>
-                    Cancel
+                    {t("button.cancel")}
                   </Button>
                   <Button type="submit" disabled={isSaving || !matterId || !title.trim() || !dueDate || mattersQuery.isError}>
-                    {isSaving ? "Saving…" : "Add deadline"}
+                    {isSaving ? t("button.saving") : t("deadlines.addDeadline")}
                   </Button>
                 </DialogFooter>
               </form>
@@ -203,25 +205,25 @@ export function AllDeadlinesPage() {
         </div>
         {mattersQuery.isError ? (
           <p role="alert" className="mt-2 text-sm text-destructive">
-            Could not load matter deadline dates: {mattersQuery.error.message}
+            {t("deadlines.couldNotLoadDeadlineDates")}: {mattersQuery.error.message}
           </p>
         ) : null}
       </header>
       <Tabs defaultValue="upcoming" className="p-4">
         <TabsList>
-          <TabsTrigger value="upcoming">Open ({deadlines.length})</TabsTrigger>
-          <TabsTrigger value="completed">Completed (unavailable)</TabsTrigger>
+          <TabsTrigger value="upcoming">{t("deadlines.tabOpen", { count: deadlines.length })}</TabsTrigger>
+          <TabsTrigger value="completed">{t("deadlines.tabCompleted")}</TabsTrigger>
         </TabsList>
         <TabsContent value="upcoming" className="mt-3">
           {mattersQuery.isLoading || mattersQuery.isFetchingNextPage ? (
-            <p className="text-sm text-muted-foreground">Loading matter deadline dates…</p>
+            <p className="text-sm text-muted-foreground">{t("deadlines.loading")}</p>
           ) : (
             <MatterDeadlines deadlines={deadlines} />
           )}
         </TabsContent>
         <TabsContent value="completed" className="mt-3">
           <p className="text-sm text-muted-foreground">
-            Completion status is not stored on matter deadline dates, so completed deadlines cannot be listed here.
+            {t("deadlines.completedUnavailable")}
           </p>
         </TabsContent>
       </Tabs>

@@ -40,6 +40,7 @@ import {
   Plug,
   Palette,
   Building2,
+  Database,
   LifeBuoy,
   User as UserIcon,
   type LucideIcon,
@@ -175,6 +176,7 @@ export const NAVIGATION_GROUPS: NavGroup[] = [
         ],
       },
       { href: "/legai/debate", label: "Debate Simulation", icon: Swords, matchPrefix: "/legai/debate" },
+      { href: "/legai/train", label: "Dataset Training", icon: Database, matchPrefix: "/legai/train" },
     ],
   },
   {

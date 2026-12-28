@@ -50,7 +50,8 @@
     "archive": "Archive",
     "delete": "Delete",
     "star": "Star",
-    "unstar": "Unstar"
+    "unstar": "Unstar",
+    "openStudio": "Open Studio"
   },
   "tabs": {
     "preview": "Preview",
@@ -60,7 +61,11 @@
     "comments": "Comments",
     "activity": "Activity",
     "permissions": "Permissions",
-    "studio": "Studio"
+    "studio": "Studio",
+    "chooseType": "Choose type",
+    "useTemplate": "Use template",
+    "upload": "Upload",
+    "documentContent": "Document Content"
   },
   "upload": {
     "dropzone": "Drop files here or click to browse",
@@ -84,7 +89,19 @@
     "dates": "Important dates",
     "compliance": "Compliance",
     "evidence": "Evidence",
-    "confidence": "Confidence"
+    "confidence": "Confidence",
+    "title": "AI Quality Analysis",
+    "qualityScore": "Quality Score",
+    "citations": "Citations",
+    "evidenceSources": "Evidence Sources",
+    "unsupportedAssertions": "Unsupported Assertions",
+    "runQualityAnalysis": "Run quality analysis to see results",
+    "citationsTab": "Citations",
+    "citationStatus": "Status: {{status}} · Confidence: {{confidence}}%",
+    "noCitations": "No citations found",
+    "evidenceSourcesTab": "Evidence Sources",
+    "evidenceRelevance": "{{citation}} · Relevance: {{relevance}}%",
+    "noEvidenceSources": "No evidence sources"
   },
   "drafting": {
     "title": "Drafting Studio",
@@ -117,5 +134,81 @@
     "sharedWith": "Shared with {{name}}",
     "favourited": "Added to favorites",
     "unfavourited": "Removed from favorites"
+  },
+  "badge": {
+    "new": "New"
+  },
+  "heading": {
+    "createDocument": "Create document"
+  },
+  "toasts": {
+    "nameRequired": "Name is required",
+    "documentCreated": "Document created",
+    "failedToCreateDocument": "Failed to create document",
+    "chooseAtLeastOneFile": "Choose at least one file to upload",
+    "selectMatterBeforeUploading": "Select a matter before uploading (M2 requires matter-scoped ingestion).",
+    "uploaded": "Uploaded {{name}}",
+    "failedToUpload": "Failed to upload {{name}}"
+  },
+  "button": {
+    "saving": "Saving…",
+    "uploadFiles": "Upload files",
+    "createDocument": "Create document",
+    "cancel": "Cancel"
+  },
+  "templates": {
+    "employment": "Employment Agreement",
+    "nda": "Mutual NDA",
+    "services": "Services Agreement",
+    "warning": "Warning Letter",
+    "subtitle": "Start from a tested legal document foundation."
+  },
+  "outline": {
+    "parties": "Parties",
+    "recitals": "Recitals",
+    "terms": "Terms",
+    "term": "Term",
+    "payment": "Payment",
+    "termination": "Termination",
+    "signatures": "Signatures"
+  },
+  "studio": {
+    "untitledDocument": "Untitled document",
+    "title": "Drafting Studio",
+    "description": "The drafting studio provides an AI-powered editing environment for this document.",
+    "openStudio": "Open Studio"
+  },
+  "errors": {
+    "notFoundTitle": "Document not found",
+    "notFoundDescription": "The document you're looking for doesn't exist or you don't have access.",
+    "backToDocuments": "Back to documents",
+    "selectMatterBeforeUploading": "Select a matter before uploading (M2 requires matter-scoped ingestion).",
+    "uploadFailed": "Upload failed ({{status}})"
+  },
+  "labels": {
+    "status": "Status",
+    "type": "Type",
+    "version": "Version",
+    "updated": "Updated",
+    "tags": "Tags",
+    "parties": "Parties"
+  },
+  "placeholders": {
+    "noContent": "No content"
+  },
+  "documents": {
+    "title": "Documents",
+    "subtitle": "Create, upload, analyse, and manage your legal documents.",
+    "newDocument": "New document"
+  },
+  "buttons": {
+    "upload": "Upload",
+    "newDocument": "New document"
+  },
+  "versions": {
+    "title": "Versions",
+    "description": "Showing version history. Current version: {{version}}.",
+    "currentVersion": "Current version: {{version}}",
+    "updated": "Updated"
   }
 }

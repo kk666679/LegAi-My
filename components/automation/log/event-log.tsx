@@ -52,7 +52,7 @@ export function EventLog({ className, maxHeight = 180 }: EventLogProps) {
               <span className="mt-0.5">{ICON[e.kind]}</span>
               <span className="flex-1 truncate">{e.message}</span>
               <span className="shrink-0 tabular-nums text-muted-foreground">
-                {new Date(e.timestamp).toLocaleTimeString()}
+                {new Date(e.timestamp).toLocaleTimeString("en-US", { timeZone: "Asia/Kuala_Lumpur" })}
               </span>
             </li>
           ))

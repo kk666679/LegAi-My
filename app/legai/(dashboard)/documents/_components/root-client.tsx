@@ -20,9 +20,11 @@ import {
 import { useDocumentMutations } from "@/hooks/useDocuments";
 import { DocumentUploadDialog } from "@/components/documents/upload/document-upload-dialog";
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "@/i18n/hooks/use-translation";
 
 export function DocumentsRootPage() {
   const router = useRouter();
+  const { t } = useTranslation("documents");
   const [view, setView] = React.useState<DocumentViewMode>("grid");
   const [filters, setFilters] = React.useState<DocumentFilters>({});
   const [sort, setSort] = React.useState<DocumentSort>({ key: "updatedAt", direction: "desc" });
@@ -40,7 +42,7 @@ export function DocumentsRootPage() {
   });
 
   const handleCreateDocument = async (v: DocumentCreationFormValues & { templateId?: string; typeId?: string }) => {
-    const content = v.description?.trim() ?? "New document";
+    const content = v.description?.trim() ?? t("documents.newDocument");
     const docType = (v.typeId?.toUpperCase() ?? "MEMORANDUM") as Parameters<typeof docMutations.create>[0]["docType"];
     try {
       const created = await docMutations.create({
@@ -49,10 +51,10 @@ export function DocumentsRootPage() {
         docType,
         ...(v.jurisdiction ? { jurisdiction: v.jurisdiction } : {}),
       });
-      toast.success("Document created");
+      toast.success(t("toasts.documentCreated"));
       setNewOpen(false);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to create document");
+      toast.error(err instanceof Error ? err.message : t("toasts.failedToCreateDocument"));
     }
   };
 
@@ -60,7 +62,7 @@ export function DocumentsRootPage() {
     for (const file of files) {
       try {
         const matterId = (filters as any)?.matterId ?? (filters as any)?.matter_id;
-        if (!matterId) throw new Error("Select a matter before uploading (M2 requires matter-scoped ingestion).");
+        if (!matterId) throw new Error(t("errors.selectMatterBeforeUploading"));
         const fd = new FormData();
         fd.append("file", file);
         const res = await fetch(`/api/v1/matters/${matterId}/documents`, {
@@ -69,10 +71,10 @@ export function DocumentsRootPage() {
           headers: { ...(typeof window !== "undefined" && localStorage.getItem("legai_token") ? { authorization: `Bearer ${localStorage.getItem("legai_token")}` } : {}) },
         });
         const payload = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error((payload as any)?.detail || (payload as any)?.error?.message || `Upload failed (${res.status})`);
-        toast.success(`Uploaded ${file.name}`);
+        if (!res.ok) throw new Error(t("errors.uploadFailed", { status: res.status }));
+        toast.success(t("toasts.uploaded", { name: file.name }));
       } catch (err) {
-        toast.error(err instanceof Error ? err.message : `Failed to upload ${file.name}`);
+        toast.error(err instanceof Error ? err.message : t("toasts.failedToUpload", { name: file.name }));
       }
     }
     setUploadOpen(false);
@@ -91,17 +93,17 @@ export function DocumentsRootPage() {
       <DocumentsShell
         header={
           <DocumentsHeader
-            title="Documents"
-            description="Create, upload, analyse, and manage your legal documents."
+            title={t("documents.title")}
+            description={t("documents.subtitle")}
             actions={
               <>
                 <Button variant="outline" size="sm" className="gap-1.5" onClick={() => setUploadOpen(true)}>
                   <Upload className="size-3.5" />
-                  Upload
+                  {t("buttons.upload")}
                 </Button>
                 <Button size="sm" className="gap-1.5" onClick={() => setNewOpen(true)}>
                   <Plus className="size-3.5" />
-                  New document
+                  {t("buttons.newDocument")}
                 </Button>
               </>
             }
@@ -144,8 +146,8 @@ export function DocumentsRootPage() {
               onFavoriteChange={(d, fav) => {
                 // Persist favourite
               }}
-              emptyAction={{ label: "New document", onClick: () => setNewOpen(true) }}
-              emptySecondaryAction={{ label: "Upload", onClick: () => setUploadOpen(true) }}
+              emptyAction={{ label: t("buttons.newDocument"), onClick: () => setNewOpen(true) }}
+              emptySecondaryAction={{ label: t("buttons.upload"), onClick: () => setUploadOpen(true) }}
             />
           </div>
         </div>

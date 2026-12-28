@@ -69,5 +69,6 @@
     "actionAnalyse": "Run legal analysis",
     "actionReview": "AI review",
     "actionRisk": "View risk dashboard"
-  }
+  },
+  "moreLanguages": "More languages"
 }

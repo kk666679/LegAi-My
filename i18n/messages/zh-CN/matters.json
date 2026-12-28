@@ -41,7 +41,8 @@
     "permissions": "Permissions",
     "ai": "AI",
     "activity": "Activity",
-    "analytics": "Analytics"
+    "analytics": "Analytics",
+    "matters": "Matters"
   },
   "tasks": {
     "title": "Tasks",
@@ -64,7 +65,20 @@
     "addDeadline": "Add deadline",
     "upcoming": "Upcoming",
     "completed": "Completed",
-    "overdue": "Overdue"
+    "overdue": "Overdue",
+    "titlePrefix": "Deadline · {{number}} · {{title}}",
+    "description": "Current matter deadline dates. Event history and completion status are not available in this view.",
+    "dialogTitle": "Add a matter deadline",
+    "dialogDescription": "Add a deadline event and set the matter's current deadline date.",
+    "loadingMatters": "Loading matters…",
+    "selectMatter": "Select a matter",
+    "couldNotLoadMatters": "Could not load matters",
+    "currentDeadline": "Current deadline",
+    "tabOpen": "Open ({{count}})",
+    "tabCompleted": "Completed (unavailable)",
+    "loading": "Loading matter deadline dates…",
+    "completedUnavailable": "Completion status is not stored on matter deadline dates, so completed deadlines cannot be listed here.",
+    "couldNotLoadDeadlineDates": "Could not load matter deadline dates"
   },
   "time": {
     "title": "Time tracking",
@@ -88,10 +102,13 @@
     "addMember": "Add member"
   },
   "conflicts": {
-    "title": "Conflicts",
+    "title": "Conflict checks",
     "runCheck": "Run conflict check",
     "noConflicts": "No conflicts detected",
-    "flagged": "Conflict flagged"
+    "flagged": "Conflict flagged",
+    "description": "Search existing matters, clients, and counterparties.",
+    "clearsAgainst": "Clears against matters, clients, and counterparties",
+    "noChecksYet": "No conflict checks run yet."
   },
   "empty": {
     "noMatters": "No matters yet",
@@ -102,7 +119,8 @@
     "closed": "Matter closed",
     "reopened": "Matter reopened",
     "taskCreated": "Task created",
-    "timeLogged": "Time logged"
+    "timeLogged": "Time logged",
+    "retry": "Retry"
   },
   "description": "Manage legal matters with AI-powered insights.",
   "activeMatters": "Active matters",
@@ -128,5 +146,94 @@
   "prioritySuffix": "{{p}} priority",
   "docs": "{{n}} docs",
   "chats": "{{n}} chats",
-  "taskCount": "{{n}} tasks"
+  "taskCount": "{{n}} tasks",
+  "badge": {
+    "new": "New",
+    "noConflicts": "No conflicts detected — safe to proceed"
+  },
+  "heading": {
+    "openAMatter": "Open a matter",
+    "conflictCheck": "Conflict check"
+  },
+  "label": {
+    "matterName": "Matter name *",
+    "clientOptional": "Client (optional; linking not connected in M1)",
+    "description": "Description",
+    "practiceArea": "Practice area",
+    "billingArrangement": "Billing arrangement",
+    "matter": "Matter",
+    "deadlineTitle": "Deadline title",
+    "dueDate": "Due date",
+    "notesOptional": "Notes (optional)"
+  },
+  "placeholder": {
+    "matterNameExample": "e.g. Acme v Bolt — commercial dispute",
+    "clientExample": "e.g. Acme Sdn Bhd"
+  },
+  "button": {
+    "checking": "Checking…",
+    "runConflictCheck": "Run conflict check",
+    "openMatter": "Open matter",
+    "cancel": "Cancel",
+    "saving": "Saving…",
+    "runCheck": "Run check"
+  },
+  "toasts": {
+    "enterClientName": "Enter a client name first",
+    "conflictCheckNotConnected": "Conflict check is not connected yet; matter creation remains available.",
+    "nameRequired": "Name is required",
+    "resolveConflicts": "Resolve conflicts before opening matter",
+    "matterCreated": "Matter created",
+    "failedToCreateMatter": "Failed to create matter",
+    "enterNameToCheck": "Enter a name to check",
+    "couldNotAddDeadline": "Could not add deadline",
+    "pleaseTryAgain": "Please try again",
+    "deadlineEventCreatedButDateFailed": "Deadline event created, but date failed",
+    "refreshAndTryAgain": "Refresh and try again",
+    "deadlineDataCouldNotRefresh": "Deadline data could not refresh",
+    "refreshToSeeLatestData": "Refresh to see latest data",
+    "deadlineAdded": "Deadline added",
+    "deadlineAddedButDataCouldNotRefresh": "Deadline added, but data could not refresh",
+    "refreshToSeeIt": "Refresh to see it"
+  },
+  "matters": {
+    "clientUnlinked": "Client (unlinked, M1): {{client}}",
+    "billingLabel": "Billing: {{billing}}",
+    "newMatter": "New matter"
+  },
+  "practiceAreas": {
+    "Corporate": "Corporate",
+    "Commercial": "Commercial",
+    "Employment": "Employment",
+    "Litigation": "Litigation",
+    "Property": "Property",
+    "Family": "Family",
+    "Criminal": "Criminal",
+    "IP": "IP",
+    "Tax": "Tax"
+  },
+  "billingArrangements": {
+    "hourly": "hourly",
+    "fixed": "fixed",
+    "contingency": "contingency",
+    "retainer": "retainer",
+    "pro-bono": "pro-bono"
+  },
+  "analytics": {
+    "title": "Matters analytics",
+    "description": "Pipeline, workload, and revenue intelligence."
+  },
+  "placeholders": {
+    "searchByName": "Search by name…"
+  },
+  "aria": {
+    "searchConflicts": "Search for conflicts"
+  },
+  "quickActions": "Quick actions",
+  "timeline": "Timeline",
+  "documents": "Documents",
+  "buttons": {
+    "clearFilters": "Clear filters",
+    "import": "Import"
+  }
 }

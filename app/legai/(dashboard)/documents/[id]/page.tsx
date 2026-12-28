@@ -14,14 +14,15 @@ import { EmptyState } from "@/components/shared/EmptyState";
 import Link from "next/link";
 import { formatDate } from "@/lib/lawmate/utils";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "@/i18n/hooks/use-translation";
 import { FileText, FileText as FileTextIcon, History, Search, Sparkles, FileSignature } from "lucide-react";
 
 const DOC_STATUS = ["draft", "review", "approved", "archived"] as const;
 const STATUS_LABELS: Record<string, string> = {
-  draft: "Draft",
-  review: "Review",
-  approved: "Approved",
-  archived: "Archived",
+  draft: "draft",
+  review: "review",
+  approved: "approved",
+  archived: "archived",
 };
 const STATUS_COLORS: Record<string, string> = {
   draft: "bg-gray-100 text-gray-700",
@@ -31,10 +32,10 @@ const STATUS_COLORS: Record<string, string> = {
 };
 
 const TABS = [
-  { id: "preview", label: "Preview", icon: FileTextIcon },
-  { id: "analysis", label: "Analysis", icon: Sparkles },
-  { id: "versions", label: "Versions", icon: History },
-  { id: "studio", label: "Studio", icon: FileSignature },
+  { id: "preview", label: "tabs.preview", icon: FileTextIcon },
+  { id: "analysis", label: "tabs.analysis", icon: Sparkles },
+  { id: "versions", label: "tabs.versions", icon: History },
+  { id: "studio", label: "tabs.studio", icon: FileSignature },
 ] as const;
 
 export default function DocumentDetailPage() {
@@ -42,6 +43,7 @@ export default function DocumentDetailPage() {
   const router = useRouter();
   const id = params.id as string;
   const [activeTab, setActiveTab] = React.useState("preview");
+  const { t } = useTranslation("documents");
 
   const document = apiClient.documents.getById.useQuery(id, { staleTime: 30_000 });
   const quality = apiClient.drafting.quality.useQuery({ draftId: id }, { enabled: !!id, staleTime: 30_000 });
@@ -61,7 +63,7 @@ export default function DocumentDetailPage() {
           </div>
           <Tabs defaultValue="preview" className="w-full">
             <TabsList className="grid w-full grid-cols-4">
-              {TABS.map(t => <TabsTrigger key={t.id} value={t.id}>{t.label}</TabsTrigger>)}
+              {TABS.map(tab => <TabsTrigger key={tab.id} value={tab.id}>{t(tab.label)}</TabsTrigger>)}
             </TabsList>
             <TabsContent value="preview"><div className="p-4 space-y-4">{Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-20 w-full" />)}</div></TabsContent>
           </Tabs>
@@ -76,9 +78,9 @@ export default function DocumentDetailPage() {
         <div className="space-y-6 p-4 lg:p-6">
           <div className="text-center py-12">
             <FileText className="size-12 mx-auto text-destructive" />
-            <h2 className="mt-4 text-xl font-semibold">Document not found</h2>
-            <p className="mt-2 text-muted-foreground">The document you're looking for doesn't exist or you don't have access.</p>
-            <Button asChild className="mt-4"><Link href="/legai/documents">Back to documents</Link></Button>
+            <h2 className="mt-4 text-xl font-semibold">{t("errors.notFoundTitle")}</h2>
+            <p className="mt-2 text-muted-foreground">{t("errors.notFoundDescription")}</p>
+            <Button asChild className="mt-4"><Link href="/legai/documents">{t("errors.backToDocuments")}</Link></Button>
           </div>
         </div>
       </>
@@ -95,14 +97,14 @@ export default function DocumentDetailPage() {
           description={
             <>
               <Badge variant="secondary" className="mr-2">{doc.docType}</Badge>
-              <Badge variant="outline" className={cn(STATUS_COLORS[doc.status])}>{STATUS_LABELS[doc.status] ?? doc.status}</Badge>
+              <Badge variant="outline" className={cn(STATUS_COLORS[doc.status])}>{t(`status.${STATUS_LABELS[doc.status] ?? doc.status}`)}</Badge>
               <span className="mx-2">·</span>
               <span className="text-sm text-muted-foreground">v{doc.version}</span>
             </>
           }
           actions={
             <>
-              <Button asChild variant="outline" size="sm"><Link href={`/legai/documents/${id}/studio`}>Open Studio</Link></Button>
+              <Button asChild variant="outline" size="sm"><Link href={`/legai/documents/${id}/studio`}>{t("actions.openStudio")}</Link></Button>
             </>
           }
         />
@@ -110,15 +112,15 @@ export default function DocumentDetailPage() {
         <div className="grid gap-4 lg:grid-cols-4">
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Status</CardTitle>
+              <CardTitle className="text-sm font-medium text-muted-foreground">{t("labels.status")}</CardTitle>
             </CardHeader>
             <CardContent>
-              <Badge variant="outline" className={cn(STATUS_COLORS[doc.status])}>{STATUS_LABELS[doc.status] ?? doc.status}</Badge>
+              <Badge variant="outline" className={cn(STATUS_COLORS[doc.status])}>{t(`status.${STATUS_LABELS[doc.status] ?? doc.status}`)}</Badge>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Type</CardTitle>
+              <CardTitle className="text-sm font-medium text-muted-foreground">{t("labels.type")}</CardTitle>
             </CardHeader>
             <CardContent>
               <Badge variant="secondary">{doc.docType}</Badge>
@@ -126,7 +128,7 @@ export default function DocumentDetailPage() {
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Version</CardTitle>
+              <CardTitle className="text-sm font-medium text-muted-foreground">{t("labels.version")}</CardTitle>
             </CardHeader>
             <CardContent>
               <span className="text-sm font-medium">v{doc.version}</span>
@@ -134,7 +136,7 @@ export default function DocumentDetailPage() {
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Updated</CardTitle>
+              <CardTitle className="text-sm font-medium text-muted-foreground">{t("labels.updated")}</CardTitle>
             </CardHeader>
             <CardContent>
               <span className="text-sm text-muted-foreground">{formatDate(doc.updatedAt)}</span>
@@ -144,9 +146,9 @@ export default function DocumentDetailPage() {
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="grid w-full grid-cols-4">
-            {TABS.map(t => (
-              <TabsTrigger key={t.id} value={t.id} className="gap-2">
-                <t.icon className="size-3.5" /> {t.label}
+            {TABS.map(tab => (
+              <TabsTrigger key={tab.id} value={tab.id} className="gap-2">
+                <tab.icon className="size-3.5" /> {t(tab.label)}
               </TabsTrigger>
             ))}
           </TabsList>
@@ -155,11 +157,11 @@ export default function DocumentDetailPage() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <FileText className="size-4" /> Document Content
+                  <FileText className="size-4" /> {t("tabs.documentContent")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="prose max-w-none">
-                <pre className="whitespace-pre-wrap text-sm bg-muted/50 p-4 rounded-md">{doc.content || "No content"}</pre>
+                <pre className="whitespace-pre-wrap text-sm bg-muted/50 p-4 rounded-md">{doc.content || t("placeholders.noContent")}</pre>
               </CardContent>
             </Card>
 
@@ -167,7 +169,7 @@ export default function DocumentDetailPage() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Search className="size-4" /> Tags
+                    <Search className="size-4" /> {t("labels.tags")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -184,7 +186,7 @@ export default function DocumentDetailPage() {
                 <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Users className="size-4" /> Parties
+                    <Users className="size-4" /> {t("labels.parties")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -202,7 +204,7 @@ export default function DocumentDetailPage() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Sparkles className="size-4" /> AI Quality Analysis
+                  <Sparkles className="size-4" /> {t("analysis.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -211,13 +213,13 @@ export default function DocumentDetailPage() {
                 ) : quality.data ? (
                   <div className="space-y-4">
                     <div className="grid gap-4 sm:grid-cols-3">
-                      <StatCard label="Quality Score" value={`${quality.data.qualityScore}%`} icon={Star} />
-                      <StatCard label="Citations" value={`${quality.data.citations.verified}/${quality.data.citations.total} verified`} icon={FileText} />
-                      <StatCard label="Evidence Sources" value={quality.data.evidence.count.toString()} icon={Search} />
+                      <StatCard label={t("analysis.qualityScore")} value={`${quality.data.qualityScore}%`} icon={Star} />
+                      <StatCard label={t("analysis.citations")} value={`${quality.data.citations.verified}/${quality.data.citations.total} verified`} icon={FileText} />
+                      <StatCard label={t("analysis.evidenceSources")} value={quality.data.evidence.count.toString()} icon={Search} />
                     </div>
                     {quality.data.unsupported.length > 0 && (
                       <div>
-                        <h4 className="text-sm font-medium text-destructive mb-2">Unsupported Assertions</h4>
+                        <h4 className="text-sm font-medium text-destructive mb-2">{t("analysis.unsupportedAssertions")}</h4>
                         <ul className="space-y-2">
                           {quality.data.unsupported.map((u: { sentence: string; rationale: string }, i: number) => (
                             <li key={i} className="text-sm text-destructive/80 p-2 rounded bg-destructive/5">
@@ -230,7 +232,7 @@ export default function DocumentDetailPage() {
                     <p className="text-xs text-muted-foreground">{quality.data.disclaimer}</p>
                   </div>
                 ) : (
-                  <p className="text-sm text-muted-foreground">Run quality analysis to see results</p>
+                  <p className="text-sm text-muted-foreground">{t("analysis.runQualityAnalysis")}</p>
                 )}
               </CardContent>
             </Card>
@@ -238,7 +240,7 @@ export default function DocumentDetailPage() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <FileText className="size-4" /> Citations
+                  <FileText className="size-4" /> {t("analysis.citationsTab")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -250,13 +252,13 @@ export default function DocumentDetailPage() {
                       <div key={c.id} className="p-3 rounded-md border bg-card/40">
                         <p className="font-medium text-sm">{c.displayText}</p>
                         <p className="text-xs text-muted-foreground">
-                          Status: {c.status} · Confidence: {Math.round((c.confidence ?? 0) * 100)}%
+                          {t("analysis.citationStatus", { status: c.status, confidence: Math.round((c.confidence ?? 0) * 100) })}
                         </p>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <p className="text-sm text-muted-foreground">No citations found</p>
+                  <p className="text-sm text-muted-foreground">{t("analysis.noCitations")}</p>
                 )}
               </CardContent>
             </Card>
@@ -264,7 +266,7 @@ export default function DocumentDetailPage() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Search className="size-4" /> Evidence Sources
+                  <Search className="size-4" /> {t("analysis.evidenceSourcesTab")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -276,13 +278,13 @@ export default function DocumentDetailPage() {
                       <div key={e.id} className="p-3 rounded-md border bg-card/40">
                         <p className="font-medium text-sm">{e.title}</p>
                         <p className="text-xs text-muted-foreground">
-                          {e.citation} · Relevance: {Math.round((e.relevance ?? 0) * 100)}%
+                          {t("analysis.evidenceRelevance", { citation: e.citation, relevance: Math.round((e.relevance ?? 0) * 100) })}
                         </p>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <p className="text-sm text-muted-foreground">No evidence sources</p>
+                  <p className="text-sm text-muted-foreground">{t("analysis.noEvidenceSources")}</p>
                 )}
               </CardContent>
             </Card>
@@ -292,15 +294,15 @@ export default function DocumentDetailPage() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <History className="size-4" /> Version History
+                  <History className="size-4" /> {t("versions.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-muted-foreground">Version history for this document (v{doc.version})</p>
+                <p className="text-sm text-muted-foreground">{t("versions.description", { version: doc.version })}</p>
                 <div className="mt-4 space-y-2">
                   <div className="p-3 rounded-md border bg-card/40">
-                    <p className="font-medium text-sm">Current version (v{doc.version})</p>
-                    <p className="text-xs text-muted-foreground">Updated {formatDate(doc.updatedAt)}</p>
+                    <p className="font-medium text-sm">{t("versions.currentVersion", { version: doc.version })}</p>
+                    <p className="text-xs text-muted-foreground">{t("versions.updated")} {formatDate(doc.updatedAt)}</p>
                   </div>
                 </div>
               </CardContent>
@@ -311,12 +313,12 @@ export default function DocumentDetailPage() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <FileSignature className="size-4" /> Drafting Studio
+                  <FileSignature className="size-4" /> {t("studio.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-muted-foreground">The drafting studio provides an AI-powered editing environment for this document.</p>
-                <Button asChild className="mt-4 gap-2"><Link href={`/legai/documents/${id}/studio`}><FileSignature className="size-4" /> Open Studio</Link></Button>
+                <p className="text-sm text-muted-foreground">{t("studio.description")}</p>
+                <Button asChild className="mt-4 gap-2"><Link href={`/legai/documents/${id}/studio`}><FileSignature className="size-4" /> {t("studio.openStudio")}</Link></Button>
               </CardContent>
             </Card>
           </TabsContent>

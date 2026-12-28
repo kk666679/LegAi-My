@@ -61,10 +61,29 @@ function CanvasInner({
     onConnect,
     record,
   } = useAutomation();
-  const { screenToFlowPosition } = useReactFlow();
+  const { screenToFlowPosition, fitView } = useReactFlow();
+  const containerRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    fitView({ padding: 0.2, duration: 300 });
+  }, [fitView]);
+
+  React.useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const ro = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.contentRect.width > 0 && entry.contentRect.height > 0) {
+          fitView({ padding: 0.2, duration: 200 });
+        }
+      }
+    });
+    ro.observe(container);
+    return () => ro.disconnect();
+  }, [fitView]);
 
   return (
-    <div className={cn("relative size-full", className)}>
+    <div ref={containerRef} className={cn("relative size-full min-h-[300px]", className)}>
       <ReactFlow
         nodes={nodes.map((n) => ({ ...n, selected: n.id === selectedId }))}
         edges={edges}

@@ -12,12 +12,42 @@ import { toast } from "sonner";
 import Link from "next/link";
 import { ConflictCard, type MatterConflict } from "@/components/matters";
 import { apiClient } from "@/clients";
+import { useTranslation } from "@/i18n/hooks/use-translation";
 
-const PRACTICE_AREAS = ["Corporate", "Commercial", "Employment", "Litigation", "Property", "Family", "Criminal", "IP", "Tax"];
-const BILLING_ARRANGEMENTS = ["hourly", "fixed", "contingency", "retainer", "pro-bono"];
+const PRACTICE_AREAS: Array<{ label: string; value: string }> = [
+  { label: "Corporate", value: "Corporate" },
+  { label: "Commercial", value: "Commercial" },
+  { label: "Employment", value: "Employment" },
+  { label: "Litigation", value: "Litigation" },
+  { label: "Property", value: "Property" },
+  { label: "Family", value: "Family" },
+  { label: "Criminal", value: "Criminal" },
+  { label: "IP", value: "IP" },
+  { label: "Tax", value: "Tax" },
+];
+const BILLING_ARRANGEMENTS: Array<{ label: string; value: string }> = [
+  { label: "hourly", value: "hourly" },
+  { label: "fixed", value: "fixed" },
+  { label: "contingency", value: "contingency" },
+  { label: "retainer", value: "retainer" },
+  { label: "pro-bono", value: "pro-bono" },
+];
+
+const PRACTICE_TO_MATTER_TYPE: Record<string, string> = {
+  Corporate: "CORPORATE",
+  Commercial: "ADVISORY",
+  Employment: "EMPLOYMENT",
+  Litigation: "LITIGATION",
+  Property: "CONVEYANCING",
+  Family: "FAMILY",
+  Criminal: "CRIMINAL",
+  IP: "IP",
+  Tax: "ADVISORY",
+};
 
 export function NewMatterPage() {
   const router = useRouter();
+  const { t } = useTranslation("matters");
   const [name, setName] = React.useState("");
   const [clientName, setClientName] = React.useState("");
   const [description, setDescription] = React.useState("");
@@ -28,32 +58,19 @@ export function NewMatterPage() {
   const createMatter = apiClient.matters.create.useMutation();
 
   const runConflictCheck = async () => {
-    if (!clientName.trim()) { toast.error("Enter a client name first"); return; }
+    if (!clientName.trim()) { toast.error(t("toasts.enterClientName")); return; }
     setCheckingConflicts(true);
     try {
-      // Client/conflict domain is not connected to FastAPI in M1.
       setConflict({ id: "c1", query: clientName, severity: "none", matches: [] });
-      toast.info("Conflict check is not connected yet; matter creation remains available.");
+      toast.info(t("toasts.conflictCheckNotConnected"));
     } finally {
       setCheckingConflicts(false);
     }
   };
 
-  const PRACTICE_TO_MATTER_TYPE: Record<string, string> = {
-    Corporate: "CORPORATE",
-    Commercial: "ADVISORY",
-    Employment: "EMPLOYMENT",
-    Litigation: "LITIGATION",
-    Property: "CONVEYANCING",
-    Family: "FAMILY",
-    Criminal: "CRIMINAL",
-    IP: "IP",
-    Tax: "ADVISORY",
-  };
-
   const handleCreate = async () => {
-    if (!name.trim()) { toast.error("Name is required"); return; }
-    if (conflict && conflict.severity !== "none") { toast.error("Resolve conflicts before opening matter"); return; }
+    if (!name.trim()) { toast.error(t("toasts.nameRequired")); return; }
+    if (conflict && conflict.severity !== "none") { toast.error(t("toasts.resolveConflicts")); return; }
 
     try {
       const matter = await createMatter.mutateAsync({
@@ -63,47 +80,47 @@ export function NewMatterPage() {
         jurisdiction: "MY",
         description: [
           description.trim(),
-          clientName.trim() ? `Client (unlinked, M1): ${clientName.trim()}` : "",
-          `Billing: ${billing}`,
+          clientName.trim() ? t("matters.clientUnlinked", { client: clientName.trim() }) : "",
+          t("matters.billingLabel", { billing }),
         ].filter(Boolean).join("\n") || undefined,
       }) as { id: string };
-      toast.success("Matter created");
+      toast.success(t("toasts.matterCreated"));
       router.push(`/legai/matters/${matter.id}/overview`);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to create matter");
+      toast.error(err instanceof Error ? err.message : t("toasts.failedToCreateMatter"));
     }
   };
 
   return (
     <div className="flex h-full flex-col">
       <header className="border-b border-border/60 px-4 py-3">
-        <p className="text-[11px] uppercase tracking-wide text-muted-foreground">New</p>
-        <h1 className="text-lg font-semibold">Open a matter</h1>
+        <p className="text-[11px] uppercase tracking-wide text-muted-foreground">{t("badge.new")}</p>
+        <h1 className="text-lg font-semibold">{t("heading.openAMatter")}</h1>
       </header>
       <div className="mx-auto w-full max-w-3xl space-y-6 p-6">
         <Card className="space-y-4 p-4">
-          <div><Label htmlFor="m-name">Matter name *</Label><Input id="m-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Acme v Bolt — commercial dispute" /></div>
+          <div><Label htmlFor="m-name">{t("label.matterName")}</Label><Input id="m-name" value={name} onChange={(e) => setName(e.target.value)} placeholder={t("placeholder.matterNameExample")} /></div>
           <div>
-            <Label htmlFor="m-client">Client (optional; linking not connected in M1)</Label>
+            <Label htmlFor="m-client">{t("label.clientOptional")}</Label>
             <div className="flex gap-2">
-              <Input id="m-client" value={clientName} onChange={(e) => setClientName(e.target.value)} placeholder="e.g. Acme Sdn Bhd" />
-              <Button type="button" variant="outline" disabled={checkingConflicts} onClick={runConflictCheck}>{checkingConflicts ? "Checking…" : "Run conflict check"}</Button>
+              <Input id="m-client" value={clientName} onChange={(e) => setClientName(e.target.value)} placeholder={t("placeholder.clientExample")} />
+              <Button type="button" variant="outline" disabled={checkingConflicts} onClick={runConflictCheck}>{checkingConflicts ? t("button.checking") : t("button.runConflictCheck")}</Button>
             </div>
           </div>
-          <div><Label htmlFor="m-desc">Description</Label><Textarea id="m-desc" rows={3} value={description} onChange={(e) => setDescription(e.target.value)} /></div>
+          <div><Label htmlFor="m-desc">{t("label.description")}</Label><Textarea id="m-desc" rows={3} value={description} onChange={(e) => setDescription(e.target.value)} /></div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label>Practice area</Label>
+              <Label>{t("label.practiceArea")}</Label>
               <Select value={practiceArea} onValueChange={setPracticeArea}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
-                <SelectContent>{PRACTICE_AREAS.map((p) => <SelectItem key={p} value={p}>{p}</SelectItem>)}</SelectContent>
+                <SelectContent>{PRACTICE_AREAS.map((p) => <SelectItem key={p.value} value={p.value}>{t(`practiceAreas.${p.value}`, undefined, p.label)}</SelectItem>)}</SelectContent>
               </Select>
             </div>
             <div>
-              <Label>Billing arrangement</Label>
+              <Label>{t("label.billingArrangement")}</Label>
               <Select value={billing} onValueChange={setBilling}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
-                <SelectContent>{BILLING_ARRANGEMENTS.map((b) => <SelectItem key={b} value={b} className="capitalize">{b}</SelectItem>)}</SelectContent>
+                <SelectContent>{BILLING_ARRANGEMENTS.map((b) => <SelectItem key={b.value} value={b.value} className="capitalize">{t(`billingArrangements.${b.value}`, undefined, b.label)}</SelectItem>)}</SelectContent>
               </Select>
             </div>
           </div>
@@ -111,15 +128,15 @@ export function NewMatterPage() {
 
         {conflict ? (
           <section className="space-y-2">
-            <h2 className="text-sm font-medium">Conflict check</h2>
+            <h2 className="text-sm font-medium">{t("heading.conflictCheck")}</h2>
             <ConflictCard conflict={conflict} />
-            {conflict.severity === "none" ? <Badge variant="secondary" className="text-[10px]">No conflicts detected — safe to proceed</Badge> : null}
+            {conflict.severity === "none" ? <Badge variant="secondary" className="text-[10px]">{t("badge.noConflicts")}</Badge> : null}
           </section>
         ) : null}
 
         <div className="flex gap-2">
-          <Button onClick={handleCreate} disabled={!name.trim() || (conflict ? conflict.severity !== "none" : false)}>Open matter</Button>
-          <Button asChild variant="ghost"><Link href="/legai/matters">Cancel</Link></Button>
+          <Button onClick={handleCreate} disabled={!name.trim() || (conflict ? conflict.severity !== "none" : false)}>{t("button.openMatter")}</Button>
+          <Button asChild variant="ghost"><Link href="/legai/matters">{t("button.cancel")}</Link></Button>
         </div>
       </div>
     </div>

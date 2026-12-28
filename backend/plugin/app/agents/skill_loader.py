@@ -108,6 +108,8 @@ class SkillRegistry:
             "master": [],
             "core_pipeline": [],
             "domains": [],
+            "integrations": [],
+            "dev": [],
         }
 
     def load_all(self) -> dict[str, Skill]:
@@ -142,6 +144,24 @@ class SkillRegistry:
                 if skill:
                     self._skills[skill.skill_id] = skill
                     self._by_category["domains"].append(skill)
+
+        # Load integration skills
+        integrations_dir = self.skills_root / "03_integrations"
+        if integrations_dir.exists():
+            for f in integrations_dir.glob("*.SKILL.md"):
+                skill = parse_skill_file(f)
+                if skill:
+                    self._skills[skill.skill_id] = skill
+                    self._by_category["integrations"].append(skill)
+
+        # Load dev workflow skills
+        dev_dir = self.skills_root / "04_dev"
+        if dev_dir.exists():
+            for f in dev_dir.glob("*.SKILL.md"):
+                skill = parse_skill_file(f)
+                if skill:
+                    self._skills[skill.skill_id] = skill
+                    self._by_category["dev"].append(skill)
 
         return self._skills
 

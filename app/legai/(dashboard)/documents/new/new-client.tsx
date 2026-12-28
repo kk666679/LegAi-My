@@ -12,6 +12,7 @@ import type { DocumentTemplate } from "@/components/documents/types";
 import { DocumentDropzone } from "@/components/documents/upload/document-dropzone";
 import { useDocumentMutations, type CreateDocumentInput } from "@/hooks/useDocuments";
 import { toast } from "sonner";
+import { useTranslation } from "@/i18n/hooks/use-translation";
 
 const DOC_TYPE_BY_ID: Record<string, CreateDocumentInput["docType"]> = {
   contract: "CONTRACT",
@@ -22,6 +23,7 @@ const DOC_TYPE_BY_ID: Record<string, CreateDocumentInput["docType"]> = {
 
 export function NewDocumentPage() {
   const router = useRouter();
+  const { t } = useTranslation("documents");
   const docMutations = useDocumentMutations();
   const [isPending, startTransition] = React.useTransition();
   const [tab, setTab] = React.useState<"type" | "template" | "upload">("type");
@@ -34,41 +36,41 @@ export function NewDocumentPage() {
   const [templates] = React.useState<DocumentTemplate[]>([]);
 
   const handleCreate = () => {
-    if (!values.name.trim()) { toast.error("Name is required"); return; }
+    if (!values.name.trim()) { toast.error(t("toasts.nameRequired")); return; }
     startTransition(async () => {
       try {
         const created = await docMutations.create({
           title: values.name.trim(),
-          content: values.description?.trim() || "New document",
+          content: values.description?.trim() || t("documents.newDocument"),
           docType: DOC_TYPE_BY_ID[typeId] ?? "OTHER",
           ...(values.jurisdiction ? { jurisdiction: values.jurisdiction } : {}),
         });
-        toast.success("Document created");
+        toast.success(t("toasts.documentCreated"));
         router.push(`/legai/documents/${created.id}/preview`);
       } catch (err) {
-        toast.error(err instanceof Error ? err.message : "Failed to create document");
+        toast.error(err instanceof Error ? err.message : t("toasts.failedToCreateDocument"));
       }
     });
   };
 
   const handleUpload = () => {
-    if (files.length === 0) { toast.error("Choose at least one file to upload"); return; }
-    toast.error("Select a matter before uploading (M2 requires matter-scoped ingestion).");
+    if (files.length === 0) { toast.error(t("toasts.chooseAtLeastOneFile")); return; }
+    toast.error(t("toasts.selectMatterBeforeUploading"));
     router.push("/legai/matters");
   };
 
   return (
     <div className="flex h-full flex-col">
       <header className="border-b border-border/60 px-4 py-3">
-        <p className="text-[11px] uppercase tracking-wide text-muted-foreground">New</p>
-        <h1 className="text-lg font-semibold">Create document</h1>
+        <p className="text-[11px] uppercase tracking-wide text-muted-foreground">{t("badge.new")}</p>
+        <h1 className="text-lg font-semibold">{t("heading.createDocument")}</h1>
       </header>
       <div className="mx-auto w-full max-w-5xl space-y-6 p-6">
         <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)}>
           <TabsList>
-            <TabsTrigger value="type">Choose type</TabsTrigger>
-            <TabsTrigger value="template">Use template</TabsTrigger>
-            <TabsTrigger value="upload">Upload</TabsTrigger>
+            <TabsTrigger value="type">{t("tabs.chooseType")}</TabsTrigger>
+            <TabsTrigger value="template">{t("tabs.useTemplate")}</TabsTrigger>
+            <TabsTrigger value="upload">{t("tabs.upload")}</TabsTrigger>
           </TabsList>
           <TabsContent value="type" className="mt-4"><DocumentTypeSelector value={typeId} onChange={setTypeId} /></TabsContent>
           <TabsContent value="template" className="mt-4">
@@ -94,9 +96,9 @@ export function NewDocumentPage() {
             onClick={tab === "upload" ? handleUpload : handleCreate}
             disabled={isPending || (tab === "upload" ? files.length === 0 : !values.name.trim())}
           >
-            {isPending ? "Saving..." : tab === "upload" ? "Upload files" : "Create document"}
+            {isPending ? t("button.saving") : tab === "upload" ? t("button.uploadFiles") : t("button.createDocument")}
           </Button>
-          <Button variant="ghost" onClick={() => router.push("/legai/documents")}>Cancel</Button>
+          <Button variant="ghost" onClick={() => router.push("/legai/documents")}>{t("button.cancel")}</Button>
         </div>
       </div>
     </div>

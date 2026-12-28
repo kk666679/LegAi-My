@@ -9,6 +9,15 @@ import {
   type AIClassification,
   InsufficientEvidence,
 } from "@/components/ai/legal";
+import {
+  Message,
+  MessageContent,
+} from "@/components/ai-elements/message";
+import { Reasoning, ReasoningTrigger, ReasoningContent } from "@/components/ai-elements/reasoning";
+import { Sources, SourcesTrigger, SourcesContent, Source } from "@/components/ai-elements/sources";
+import { Suggestions, Suggestion } from "@/components/ai-elements/suggestion";
+import { Artifact, ArtifactHeader, ArtifactTitle, ArtifactContent } from "@/components/ai-elements/artifact";
+import { InlineCitation } from "@/components/ai-elements/inline-citation";
 
 function isAIClassification(value: string): value is AIClassification {
   return (
@@ -23,11 +32,21 @@ export interface StudioAIMessage {
   id: string;
   role: "assistant" | "user";
   content: string;
+  reasoning?: string;
+  sources?: { title: string; href?: string }[];
+  citations?: { label: string; excerpt?: string }[];
 }
 
 export interface StudioAIAction {
   id: string;
   label: string;
+}
+
+export interface StudioQualityScore {
+  coverage: number;
+  citationCount: number;
+  wordCount: number;
+  unsupportedAssertions: string[];
 }
 
 export function StudioAIPanel({
@@ -40,6 +59,7 @@ export function StudioAIPanel({
   onClassificationChange,
   documentTitle,
   documentBody,
+  quality,
 }: {
   messages: StudioAIMessage[];
   running?: string | null;
@@ -50,7 +70,15 @@ export function StudioAIPanel({
   onClassificationChange?: (classification: AIClassification) => void;
   documentTitle?: string;
   documentBody?: string;
+  quality?: StudioQualityScore;
 }) {
+  const suggestions = [
+    "Summarise payment terms",
+    "Flag playbook deviations",
+    "Draft counter-proposal for clause 3",
+    "Verify all citations",
+  ];
+
   return (
     <section className="flex h-full flex-col gap-3">
       <header className="flex items-center justify-between gap-2">
@@ -92,6 +120,50 @@ export function StudioAIPanel({
           service.
         </p>
       </div>
+
+      {/* Quality scoring */}
+      {quality ? (
+        <Artifact>
+          <ArtifactHeader>
+            <ArtifactTitle>Quality score</ArtifactTitle>
+          </ArtifactHeader>
+          <ArtifactContent>
+            <div className="grid grid-cols-3 gap-2 text-xs">
+              <div className="rounded-md bg-muted/40 p-2 text-center">
+                <div className="text-lg font-semibold tabular-nums">{Math.round(quality.coverage * 100)}%</div>
+                <div className="text-muted-foreground">Coverage</div>
+              </div>
+              <div className="rounded-md bg-muted/40 p-2 text-center">
+                <div className="text-lg font-semibold tabular-nums">{quality.citationCount}</div>
+                <div className="text-muted-foreground">Citations</div>
+              </div>
+              <div className="rounded-md bg-muted/40 p-2 text-center">
+                <div className="text-lg font-semibold tabular-nums">{quality.wordCount}</div>
+                <div className="text-muted-foreground">Words</div>
+              </div>
+            </div>
+            {quality.unsupportedAssertions.length > 0 ? (
+              <ul className="mt-2 space-y-1 text-[11px] text-amber-600 dark:text-amber-400">
+                {quality.unsupportedAssertions.map((a, i) => (
+                  <li key={i}>• {a}</li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-2 text-[11px] text-emerald-600 dark:text-emerald-400">
+                All assertions supported by citations.
+              </p>
+            )}
+          </ArtifactContent>
+        </Artifact>
+      ) : null}
+
+      {/* Suggestions */}
+      <Suggestions>
+        {suggestions.map((s) => (
+          <Suggestion key={s} suggestion={s} onClick={() => onAction?.("suggest", s)} />
+        ))}
+      </Suggestions>
+
       <div className="min-h-0 flex-1 space-y-3 overflow-y-auto">
         {messages.length === 0 ? (
           <InsufficientEvidence
@@ -99,10 +171,36 @@ export function StudioAIPanel({
           />
         ) : null}
         {messages.map((message) => (
-          <div key={message.id} className="rounded-md bg-muted/50 p-3 text-sm">
-            <p className="mb-1 text-xs font-medium capitalize text-muted-foreground">{message.role}</p>
-            <p className="whitespace-pre-wrap">{message.content}</p>
-          </div>
+          <Message key={message.id} from={message.role === "user" ? "user" : "assistant"}>
+            <MessageContent>
+              {message.reasoning ? (
+                <Reasoning defaultOpen={false}>
+                  <ReasoningTrigger />
+                  <ReasoningContent>{message.reasoning}</ReasoningContent>
+                </Reasoning>
+              ) : null}
+              <p className="whitespace-pre-wrap">{message.content}</p>
+              {message.citations && message.citations.length > 0 ? (
+                <div className="mt-2 flex flex-wrap gap-1">
+                  {message.citations.map((c, i) => (
+                    <InlineCitation key={i}>
+                      <span className="text-[10px] text-muted-foreground">[{c.label}]</span>
+                    </InlineCitation>
+                  ))}
+                </div>
+              ) : null}
+              {message.sources && message.sources.length > 0 ? (
+                <Sources>
+                  <SourcesTrigger count={message.sources.length} />
+                  <SourcesContent>
+                    {message.sources.map((src, i) => (
+                      <Source key={i} href={src.href} title={src.title} />
+                    ))}
+                  </SourcesContent>
+                </Sources>
+              ) : null}
+            </MessageContent>
+          </Message>
         ))}
         {documentBody?.trim() ? (
           <ArtifactCard

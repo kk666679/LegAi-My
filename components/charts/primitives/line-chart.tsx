@@ -48,7 +48,6 @@ export function LineChart({
   onSelect,
 }: LineChartProps) {
   const [tooltip, setTooltip] = React.useState<ChartTooltipState | null>(null);
-  const [width, setWidth] = React.useState(0);
   const [hoverIndex, setHoverIndex] = React.useState<number | null>(null);
 
   if (data.length === 0 || series.length === 0) return null;
@@ -60,7 +59,6 @@ export function LineChart({
   return (
     <ChartContainer height={height} ariaLabel={ariaLabel}>
       {({ width: w, height: h }) => {
-        setWidth(w);
         const plotW = w - PAD.left - PAD.right;
         const plotH = h - PAD.top - PAD.bottom;
 
@@ -195,7 +193,7 @@ export function LineChart({
                 );
               })}
             </svg>
-            <ChartTooltip state={tooltip} containerWidth={width} />
+            <ChartTooltip state={tooltip} containerWidth={w} />
           </div>
         );
       }}

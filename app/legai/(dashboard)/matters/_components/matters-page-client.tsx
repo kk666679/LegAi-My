@@ -7,6 +7,7 @@ import { Plus, Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CreateMatterDialog } from "@/components/lawmate/CreateMatterDialog";
+import { useTranslation } from "@/i18n/hooks/use-translation";
 import {
   MatterLibrary,
   MatterSearch,
@@ -39,6 +40,7 @@ function parseFilters(sp: URLSearchParams): MatterFilters {
 export function MattersPageClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { t } = useTranslation("matters");
   const [createOpen, setCreateOpen] = React.useState(false);
   const [view, setView] = React.useState<MatterViewMode>("grid");
   const [filters, setFilters] = React.useState<MatterFilters>(() => parseFilters(new URLSearchParams(searchParams.toString())));
@@ -74,20 +76,20 @@ export function MattersPageClient() {
       <MattersShell
         header={
           <MattersHeader
-            title="Matters"
-            description="Manage client engagements across their full lifecycle."
+            title={t("title")}
+            description={t("subtitle")}
             actions={
               <>
                 {hasActiveFilters ? (
                   <Button variant="outline" size="sm" onClick={() => router.push("/legai/matters")} className="gap-1.5">
-                    <X className="size-3.5" /> Clear filters
+                    <X className="size-3.5" /> {t("buttons.clearFilters")}
                   </Button>
                 ) : null}
                 <Button variant="outline" size="sm" className="gap-1.5" onClick={() => { /* upload handled elsewhere */ }}>
-                  <Upload className="size-3.5" /> Import
+                  <Upload className="size-3.5" /> {t("buttons.import")}
                 </Button>
                 <Button onClick={() => setCreateOpen(true)} size="sm" className="gap-1.5">
-                  <Plus className="size-3.5" /> New matter
+                  <Plus className="size-3.5" /> {t("matters.newMatter")}
                 </Button>
               </>
             }
@@ -113,7 +115,7 @@ export function MattersPageClient() {
 
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-medium">All matters</h2>
+              <h2 className="text-sm font-medium">{t("scopes.all")}</h2>
             </div>
             <MatterSearch
               filters={filters}
@@ -130,7 +132,7 @@ export function MattersPageClient() {
             />
             {error ? (
               <div role="alert" className="rounded-md border border-destructive/40 bg-destructive/5 p-3 text-xs text-destructive">
-                {error} <Button variant="link" size="sm" className="h-auto p-0 text-xs" onClick={reload}>Retry</Button>
+                {error} <Button variant="link" size="sm" className="h-auto p-0 text-xs" onClick={reload}>{t("messages.retry")}</Button>
               </div>
             ) : null}
             <MatterLibrary
@@ -146,7 +148,7 @@ export function MattersPageClient() {
                 void next;
                 void m;
               }}
-              emptyAction={{ label: "Create matter", onClick: () => setCreateOpen(true) }}
+              emptyAction={{ label: t("newMatter"), onClick: () => setCreateOpen(true) }}
             />
           </div>
         </div>

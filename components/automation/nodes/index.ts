@@ -12,3 +12,13 @@ export const nodeTypes: NodeTypes = {
 
 export { WorkflowNodeComponent } from "./workflow-node";
 export * from "./node-icons";
+export {
+  NODE_LIBRARY,
+  getNodeEntry,
+  getNodeEntryByKindSubtype,
+  getNodeLibraryByCategory,
+  getNodeLibraryCategories,
+  searchNodeLibrary,
+  nodeEntryToPaletteItem,
+  type NodeLibraryEntry,
+} from "./node-library";

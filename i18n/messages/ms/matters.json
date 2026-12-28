@@ -41,7 +41,8 @@
     "permissions": "Kebenaran",
     "ai": "AI",
     "activity": "Aktiviti",
-    "analytics": "Analitik"
+    "analytics": "Analitik",
+    "matters": "Kes"
   },
   "tasks": {
     "title": "Tugasan",
@@ -64,7 +65,20 @@
     "addDeadline": "Tambah tarikh akhir",
     "upcoming": "Akan datang",
     "completed": "Selesai",
-    "overdue": "Lewat"
+    "overdue": "Lewat",
+    "titlePrefix": "Tarikh akhir · {{number}} · {{title}}",
+    "description": "Tarikh akhir perkara terkini. Sejarah peristiwa dan status tamatkan tidak tersedia dalam paparan ini.",
+    "dialogTitle": "Tambah tarikh akhir perkara",
+    "dialogDescription": "Tambah peristiwa tarikh akhir dan tetapkan tarikh akhir terkini perkara.",
+    "loadingMatters": "Memuatkan perkara…",
+    "selectMatter": "Pilih perkara",
+    "couldNotLoadMatters": "Tidak dapat memuatkan perkara",
+    "currentDeadline": "Tarikh akhir terkini",
+    "tabOpen": "Terbuka ({{count}})",
+    "tabCompleted": "Selesai (tidak tersedia)",
+    "loading": "Memuatkan tarikh akhir perkara…",
+    "completedUnavailable": "Status tamatkan tidak disimpan pada tarikh akhir perkara, jadi tarikh akhir yang tamatkan tidak boleh disenaraikan di sini.",
+    "couldNotLoadDeadlineDates": "Tidak dapat memuatkan tarikh akhir perkara"
   },
   "time": {
     "title": "Penjejakan masa",
@@ -88,10 +102,13 @@
     "addMember": "Tambah ahli"
   },
   "conflicts": {
-    "title": "Konflik",
+    "title": "Semakan konflik",
     "runCheck": "Jalankan semakan konflik",
     "noConflicts": "Tiada konflik dikesan",
-    "flagged": "Konflik ditandakan"
+    "flagged": "Konflik ditandakan",
+    "description": "Cari perkara, pelanggan, dan pihak berlawan yang wujud.",
+    "clearsAgainst": "Bersih atas perkara, pelanggan, dan pihak berlawan",
+    "noChecksYet": "Belum ada semakan konflik yang dijalankan."
   },
   "empty": {
     "noMatters": "Belum ada kes",
@@ -102,7 +119,8 @@
     "closed": "Kes ditutup",
     "reopened": "Kes dibuka semula",
     "taskCreated": "Tugasan dicipta",
-    "timeLogged": "Masa direkodkan"
+    "timeLogged": "Masa direkodkan",
+    "retry": "Cuba lagi"
   },
   "description": "Urus perkara undang-undang dengan pandangan berkuasa AI.",
   "activeMatters": "Perkara aktif",
@@ -128,5 +146,94 @@
   "prioritySuffix": "keutamaan {{p}}",
   "docs": "{{n}} dok",
   "chats": "{{n}} sembang",
-  "taskCount": "{{n}} tugasan"
+  "taskCount": "{{n}} tugasan",
+  "badge": {
+    "new": "Baharu",
+    "noConflicts": "Tiada konflik dikesan — selamat untuk meneruskan"
+  },
+  "heading": {
+    "openAMatter": "Buka kes",
+    "conflictCheck": "Semakan konflik"
+  },
+  "label": {
+    "matterName": "Nama kes *",
+    "clientOptional": "Pelanggan (pilihan; pautan tidak tersambung dalam M1)",
+    "description": "Keterangan",
+    "practiceArea": "Bidang amalan",
+    "billingArrangement": "Susunan bil",
+    "matter": "Perkara",
+    "deadlineTitle": "Tajuk tarikh akhir",
+    "dueDate": "Tarikh akhir",
+    "notesOptional": "Nota (pilihan)"
+  },
+  "placeholder": {
+    "matterNameExample": "e.g. Acme v Bolt — perselisihan komersial",
+    "clientExample": "e.g. Acme Sdn Bhd"
+  },
+  "button": {
+    "checking": "Memeriksa…",
+    "runConflictCheck": "Jalankan semakan konflik",
+    "openMatter": "Buka kes",
+    "cancel": "Batal",
+    "saving": "Menyimpan…",
+    "runCheck": "Jalankan semakan"
+  },
+  "toasts": {
+    "enterClientName": "Masukkan nama pelanggan terlebih dahulu",
+    "conflictCheckNotConnected": "Semakan konflik tidak tersambung lagi; penciptaan kekal tetap tersedia.",
+    "nameRequired": "Nama diperlukan",
+    "resolveConflicts": "Selesaikan konflik sebelum membuka perkara",
+    "matterCreated": "Kes dicipta",
+    "failedToCreateMatter": "Gagal mencipta kes",
+    "enterNameToCheck": "Masukkan nama untuk semak",
+    "couldNotAddDeadline": "Tidak dapat menambah tarikh akhir",
+    "pleaseTryAgain": "Sila cuba lagi",
+    "deadlineEventCreatedButDateFailed": "Acara tarikh akhir dicipta, tetapi tarikh gagal",
+    "refreshAndTryAgain": "Muat semula dan cuba lagi",
+    "deadlineDataCouldNotRefresh": "Data tarikh akhir tidak dapat dimuat semula",
+    "refreshToSeeLatestData": "Muat semula untuk melihat data terkini",
+    "deadlineAdded": "Tarikh akhir ditambah",
+    "deadlineAddedButDataCouldNotRefresh": "Tarikh akhir ditambah, tetapi data tidak dapat dimuat semula",
+    "refreshToSeeIt": "Muat semula untuk melihatnya"
+  },
+  "matters": {
+    "clientUnlinked": "Pelanggan (tidak ditautkan, M1): {{client}}",
+    "billingLabel": "Bil: {{billing}}",
+    "newMatter": "Kes baharu"
+  },
+  "practiceAreas": {
+    "Corporate": "Korporat",
+    "Commercial": "Komersial",
+    "Employment": "Pekerjaan",
+    "Litigation": "Rayuan",
+    "Property": "Harta",
+    "Family": "Keluarga",
+    "Criminal": "Kriminal",
+    "IP": "HIKA",
+    "Tax": "Cukai"
+  },
+  "billingArrangements": {
+    "hourly": "berjam",
+    "fixed": "tetap",
+    "contingency": "kontinjensi",
+    "retainer": "retainer",
+    "pro-bono": "pro-bono"
+  },
+  "analytics": {
+    "title": "Analitik perkara",
+    "description": "Pipeline, beban kerja, dan kecerdasan pendapatan."
+  },
+  "placeholders": {
+    "searchByName": "Cari menurut nama…"
+  },
+  "aria": {
+    "searchConflicts": "Cari untuk konflik"
+  },
+  "quickActions": "Tindakan pantas",
+  "timeline": "Garis masa",
+  "documents": "Dokumen",
+  "buttons": {
+    "clearFilters": "Kosongkan penapis",
+    "import": "Import"
+  }
 }

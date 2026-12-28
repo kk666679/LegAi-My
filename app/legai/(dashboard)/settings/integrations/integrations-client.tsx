@@ -414,6 +414,7 @@ export function IntegrationsSettings() {
         toast.success(`${meta.name} connection OK`);
         if (res?.gmailProfile?.emailAddress) toast.message(`Gmail: ${res.gmailProfile.emailAddress}`);
         if (res?.profile?.mail || res?.profile?.userPrincipalName) toast.message(`Microsoft: ${res.profile.mail || res.profile.userPrincipalName}`);
+        if (res?.modelCount !== undefined) toast.message(`${meta.name}: ${res.modelCount} models available`);
         await load();
       } catch (err) {
         toast.error(err instanceof Error ? err.message : `Failed to test ${meta.name}`);
